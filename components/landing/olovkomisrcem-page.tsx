@@ -961,7 +961,7 @@ export function OlovkomISrcemPage({
             language === "sr" ? "Paket" : "Package"
           }: ${selectedPackage.label}; ${language === "sr" ? "Izbor" : "Selection"}: ${summaryChoice}; ${
             language === "sr" ? "PDF dodaci" : "PDF add-ons"
-          }: ${workbookAddonSummary}; ${language === "sr" ? "Cena" : "Price"}: ${workbookTotalPriceLabel}`,
+          }: ${workbookAddonSummary}`,
         }),
       });
 
@@ -2403,10 +2403,18 @@ export function OlovkomISrcemPage({
                 </section>
               </Reveal>
 
-              <div className="flex items-center justify-center gap-4 pt-1 text-sm text-[#7085a0]">
+              <div className="flex flex-col items-center justify-center gap-2 pt-1 text-sm text-[#7085a0]">
                 <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2">
                   <Mail className="h-4 w-4" />
                   {siteConfig.email}
+                </a>
+                <a
+                  href={siteConfig.studioBookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[12px] font-medium text-[#8aa0bc] transition hover:text-[#5f7899]"
+                >
+                  Web dizajn i izrada: <span className="font-semibold">StudioBooking</span>
                 </a>
               </div>
             </div>

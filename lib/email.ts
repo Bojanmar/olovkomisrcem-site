@@ -103,6 +103,7 @@ export function renderEmailShell(options: {
     options.logoUrl || `${siteConfig.siteUrl}/olovkomisrcem-logo.jpg`,
   );
   const safeSiteUrl = escapeHtml(siteConfig.siteUrl);
+  const safeStudioBookingUrl = escapeHtml(siteConfig.studioBookingUrl);
   const safeEyebrow = escapeHtml(options.eyebrow);
   const safeTitle = escapeHtml(options.title);
   const safeIntro = options.intro ? escapeHtml(options.intro) : "";
@@ -157,6 +158,10 @@ export function renderEmailShell(options: {
                       <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:${theme.footerText};">${safeFooterBrand}</p>
                       <img src="${safeLogoUrl}" alt="${safeLogoAlt}" style="display:block;margin:0 auto 10px;max-width:118px;width:100%;height:auto;" />
                       <a href="${safeSiteUrl}" target="_blank" rel="noopener noreferrer" style="font-size:13px;line-height:1.6;color:${theme.accent};text-decoration:none;">${safeSiteUrl}</a>
+                      <p style="margin:12px 0 0;font-size:12px;line-height:1.6;color:${theme.footerText};">
+                        Powered by
+                        <a href="${safeStudioBookingUrl}" target="_blank" rel="noopener noreferrer" style="color:${theme.accent};text-decoration:none;font-weight:700;">StudioBooking</a>
+                      </p>
                     </div>
                   </td>
                 </tr>
