@@ -263,7 +263,7 @@ const workbookContentSr: WorkbookLandingContent = {
     title:
       "Nezan korak ka skoli za male predskolce i mirnije roditelje.",
     description:
-      "Dobro dosli na Olovkom i srcem - mesto pazljivo osmisljenih edukativnih materijala koji podrzavaju deciji razvoj, a ucenje pretvaraju u zabavu. Program Ovo moras da znas deo je brenda Olovkom i srcem i donosi sadrzaje koji deci pomazu da se kroz igru i pazljivo osmisljene zadatke pripreme za prvi razred.",
+      "Dobro dosli na Olovkom i srcem - mesto pazljivo osmisljenih edukativnih materijala koji podrzavaju deciji razvoj, a ucenje pretvaraju u zabavu.",
     primaryCta: "Pogledaj pakete",
     secondaryCta: "Poruci ili posalji upit",
     details: [
