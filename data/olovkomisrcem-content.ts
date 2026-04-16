@@ -248,9 +248,9 @@ const fullPackageSr: WorkbookPackage[] = [
 
 const workbookContentSr: WorkbookLandingContent = {
   metadata: {
-    title: "Olovkom i srcem | Radne sveske za pripremu predskolaca",
+    title: "Olovkom i srcem | Radne sveske za pripremu predškolaca",
     description:
-      "Topla i moderna landing stranica za radne sveske brenda Olovkom i srcem. Roditelji lako mogu da upoznaju ponudu, pregledaju pakete i posalju upit za porudzbinu.",
+      "Topla i moderna landing stranica za radne sveske brenda Olovkom i srcem. Roditelji lako mogu da upoznaju ponudu, pregledaju pakete i pošalju upit za porudžbinu.",
   },
   brand: {
     name: "Olovkom i srcem",
@@ -259,55 +259,55 @@ const workbookContentSr: WorkbookLandingContent = {
     badge: "Edukativne radne sveske",
   },
   hero: {
-    kicker: "Priprema za prvi razred kroz igru, toplinu i sigurnost",
+    kicker: "Program „Ovo moraš da znaš“",
     title:
-      "Nezan korak ka skoli za male predskolce i mirnije roditelje.",
+      "Nežan korak ka školi za male predškolce i mirnije roditelje.",
     description:
-      "Dobro dosli na Olovkom i srcem - mesto pazljivo osmisljenih edukativnih materijala koji podrzavaju deciji razvoj, a ucenje pretvaraju u zabavu.",
+      "Dobro došli na Olovkom i srcem – mesto pažljivo osmišljenih edukativnih materijala iz programa „Ovo moraš da znaš“, koji podržavaju dečiji razvoj, a učenje pretvaraju u zabavu.",
     primaryCta: "Pogledaj pakete",
-    secondaryCta: "Poruci ili posalji upit",
+    secondaryCta: "Poruči ili pošalji upit",
     details: [
-      "Za predskolski uzrast",
+      "Za predškolski uzrast",
       "Priprema za prvi razred",
       "Toplo i pregledno za roditelje",
     ],
   },
   benefits: {
-    label: "Zasto roditelji biraju ovaj pristup",
-    title: "Materijali koji deci prijaju, a roditeljima olaksavaju pripremu.",
+    label: "Zašto roditelji biraju ovaj pristup",
+    title: "Materijali koji deci prijaju, a roditeljima olakšavaju pripremu.",
     description:
-      "Sadrzaj je osmisljen tako da ucenje bude blisko, lepo organizovano i dovoljno jasno da dete moze da napreduje bez pritiska.",
+      "Sadržaj je osmišljen tako da učenje bude blisko, lepo organizovano i dovoljno jasno da dete može da napreduje bez pritiska.",
     items: [
       {
-        title: "Vezbanje kroz igru",
+        title: "Vežbanje kroz igru",
         description:
-          "Zadaci podsticu radoznalost i koncentraciju kroz aktivnosti koje deluju prirodno i prijatno.",
+          "Zadaci podstiču radoznalost i koncentraciju kroz aktivnosti koje deluju prirodno i prijatno.",
       },
       {
-        title: "Postepena priprema za skolu",
+        title: "Postepena priprema za školu",
         description:
-          "Vestine se uvode lagano, tako da dete gradi sigurnost pre prvih skolskih obaveza.",
+          "Veštine se uvode lagano, tako da dete gradi sigurnost pre prvih školskih obaveza.",
       },
       {
-        title: "Pazljivo osmisljen materijal",
+        title: "Pažljivo osmišljen materijal",
         description:
-          "Svaka sveska je postavljena tako da prati razvojni ritam predskolskog uzrasta.",
+          "Svaka sveska je postavljena tako da prati razvojni ritam predškolskog uzrasta.",
       },
       {
-        title: "Podrska i roditeljima",
+        title: "Podrška i roditeljima",
         description:
-          "Lak izbor paketa i pregledna struktura pomazu roditeljima da lako odaberu ono sto njihovom detetu najvise odgovara.",
+          "Lak izbor paketa i pregledna struktura pomažu roditeljima da lako odaberu ono što njihovom detetu najviše odgovara.",
       },
     ],
   },
   packages: {
     label: "Paketi radnih svezaka",
-    title: "Izaberite paket koji najbolje prati dete na putu ka skoli.",
+    title: "Izaberite paket koji najbolje prati dete na putu ka školi.",
     description:
-      "Najpre odaberite grupu paketa, a zatim lagano prevucite kroz opcije. Sve je organizovano tako da pregled ostane jednostavan i na telefonu i na vecem ekranu.",
+      "Najpre odaberite grupu paketa, a zatim lagano prevucite kroz opcije. Sve je organizovano tako da pregled ostane jednostavan i na telefonu i na većem ekranu.",
     selectorLabel: "Grupa paketa",
     helper:
-      "Sav sadrzaj je povezan kroz jednostavan data model, pa su nazivi, cene, opisi i kombinacije veoma laki za kasnije menjanje.",
+      "Sav sadržaj je povezan kroz jednostavan data model, pa su nazivi, cene, opisi i kombinacije veoma laki za kasnije menjanje.",
     groups: [
       {
         id: "single",
@@ -320,9 +320,9 @@ const workbookContentSr: WorkbookLandingContent = {
       {
         id: "double",
         label: "2 radne sveske",
-        eyebrow: "3 pazljivo slozene kombinacije",
+        eyebrow: "3 pažljivo složene kombinacije",
         description:
-          "Za malo siri obuhvat pripreme, uz kombinacije koje prate razlicite potrebe i tempo deteta.",
+          "Za malo širi obuhvat pripreme, uz kombinacije koje prate različite potrebe i tempo deteta.",
         packages: doublePackagesSr,
       },
       {
@@ -330,26 +330,26 @@ const workbookContentSr: WorkbookLandingContent = {
         label: "Kompletan set",
         eyebrow: "Sve 3 radne sveske",
         description:
-          "Za roditelje koji zele najpotpuniju pripremu na jednom mestu, bez dodatnog razmisljanja oko kombinovanja.",
+          "Za roditelje koji žele najpotpuniju pripremu na jednom mestu, bez dodatnog razmišljanja oko kombinovanja.",
         packages: fullPackageSr,
       },
     ],
   },
   trust: {
     label: "Za roditelje",
-    title: "Sadrzaj kreiran sa merom, paznjom i razumevanjem decjeg ritma.",
+    title: "Sadržaj kreiran sa merom, pažnjom i razumevanjem dečjeg ritma.",
     description:
-      "Olovkom i srcem donosi materijale koji ne deluju prenatrpano, vec podsticu dete da kroz prijatan rad postepeno gradi samopouzdanje pred polazak u skolu.",
+      "Olovkom i srcem donosi materijale koji ne deluju prenatrpano, već podstiču dete da kroz prijatan rad postepeno gradi samopouzdanje pred polazak u školu.",
     quote:
-      "Kada je priprema bliska detetu, a jasna roditelju, ucenje postaje mirniji i lepsi deo svakodnevice.",
+      "Kada je priprema bliska detetu, a jasna roditelju, učenje postaje mirniji i lepši deo svakodnevice.",
     note:
-      "Ova stranica je osmisljena tako da roditelji brzo razumeju ponudu, uporede pakete i posalju porudzbinu bez lutanja kroz previse koraka.",
+      "Ova stranica je osmišljena tako da roditelji brzo razumeju ponudu, uporede pakete i pošalju porudžbinu bez lutanja kroz previše koraka.",
   },
   order: {
-    label: "Porudzbina / upit",
-    title: "Posaljite upit i izaberite paket koji zelite.",
+    label: "Porudžbina / upit",
+    title: "Pošaljite upit i izaberite paket koji želite.",
     description:
-      "Ako ste kliknuli na paket, on je vec unapred odabran u formi. Ostavite osnovne podatke i kratku napomenu ako zelite dodatne informacije pre porudzbine.",
+      "Ako ste kliknuli na paket, on je već unapred odabran u formi. Ostavite osnovne podatke i kratku napomenu ako želite dodatne informacije pre porudžbine.",
     fields: {
       parentName: "Ime roditelja",
       phone: "Telefon",
@@ -362,23 +362,23 @@ const workbookContentSr: WorkbookLandingContent = {
       phone: "npr. 06x xxx xxxx",
       email: "Opcioni email za odgovor",
       message:
-        "Napomena, pitanje ili dodatna informacija koju zelite da podelite.",
+        "Napomena, pitanje ili dodatna informacija koju želite da podelite.",
       selectPackage: "Izaberite paket",
     },
-    submitLabel: "Posalji upit",
+    submitLabel: "Pošalji upit",
     submittingLabel: "Slanje u toku...",
-    successBadge: "Upit je uspesno poslat",
-    successTitle: "Hvala vam, javicemo se uskoro.",
+    successBadge: "Upit je uspešno poslat",
+    successTitle: "Hvala vam, javićemo se uskoro.",
     successDescription:
-      "Vas odabrani paket i kontakt podaci su uspesno prosledjeni. Mozete poslati novi upit ili sacekati odgovor.",
-    resetLabel: "Posalji jos jedan upit",
+      "Vaš odabrani paket i kontakt podaci su uspešno prosleđeni. Možete poslati novi upit ili sačekati odgovor.",
+    resetLabel: "Pošalji još jedan upit",
     helper:
-      "Najbrze odgovaramo na poruke koje sadrze izabran paket i broj telefona.",
+      "Najbrže odgovaramo na poruke koje sadrže izabran paket i broj telefona.",
     optionalLabel: "opciono",
   },
   faq: {
-    label: "Cesta pitanja",
-    title: "Kratki odgovori za roditelje pre porudzbine.",
+    label: "Česta pitanja",
+    title: "Kratki odgovori za roditelje pre porudžbine.",
     description:
       "Sadrzaj FAQ sekcije je jednostavan za kasnije menjanje i dopunu kako ponuda bude rasla.",
     items: [

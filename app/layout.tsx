@@ -14,19 +14,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: "Olovkom i srcem | Radne sveske i PDF materijali",
   description:
-    "Radne sveske i PDF materijali za pripremu dece pred skolu. Pregledajte pakete, izaberite materijal i posaljite porudzbinu online.",
+    "Radne sveske i PDF materijali za pripremu dece pred školu. Pregledajte pakete, izaberite materijal i pošaljite porudžbinu online.",
   applicationName: siteConfig.brand,
   keywords: [
     "olovkom i srcem",
     "radne sveske",
-    "priprema za skolu",
+    "priprema za školu",
     "pdf materijali",
-    "predskolski zadaci",
+    "predškolski zadaci",
   ],
   openGraph: {
     title: "Olovkom i srcem | Radne sveske i PDF materijali",
     description:
-      "Topla i moderna landing stranica za radne sveske i PDF materijale, sa jednostavnim online porucivanjem.",
+      "Topla i moderna landing stranica za radne sveske i PDF materijale, sa jednostavnim online poručivanjem.",
     type: "website",
     url: siteConfig.siteUrl,
     siteName: siteConfig.brand,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Olovkom i srcem | Radne sveske i PDF materijali",
     description:
-      "Paket radnih svezaka i PDF materijala za pripremu dece pred skolu.",
+      "Paket radnih svezaka i PDF materijala za pripremu dece pred školu.",
     images: [siteConfig.ogImagePath],
   },
   icons: {

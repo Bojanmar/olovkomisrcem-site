@@ -80,41 +80,43 @@ const pdfCategoryMeta: Record<
       "radial-gradient(circle at 18% 18%, rgba(226,184,92,0.2), transparent 44%), radial-gradient(circle at 78% 72%, rgba(233,116,142,0.1), transparent 46%)",
   },
 };
+const selectedPdfAccent = "#2f9e62";
+const selectedPdfTone = "rgba(232, 248, 238, 0.98)";
 
 const uiCopy = {
   sr: {
-    packagesTitle: "Izaberi paket za porucivanje",
-    packagesHint: "Prvo izaberi ponudu, zatim odaberi knjigu ili kombinaciju i ostavi podatke za porudzbinu.",
+    packagesTitle: "Izaberi paket za poručivanje",
+    packagesHint: "Prvo izaberi ponudu, zatim odaberi knjigu ili kombinaciju i ostavi podatke za porudžbinu.",
     pdfTitle: "Dopunski PDF materijali",
-    pdfHint: "Mozete poruciti i dodatne PDF materijale za vezbu i stampu.",
+    pdfHint: "Možete poručiti i dodatne PDF materijale za vežbu i štampu.",
     pdfOrderHint: "",
     pdfEmailLabel: "Email adresa",
     pdfEmailPlaceholder: "ime@email.com",
-    pdfSubmit: "Posalji zahtev",
+    pdfSubmit: "Pošalji zahtev",
     pdfSubmitting: "Slanje...",
     pdfSuccessTitle: "Instrukcije za uplatu su poslate",
     pdfSuccessText:
-      "Na vas email su poslate instrukcije za uplatu sa QR kodom. Nakon potvrde uplate saljemo odgovarajuci PDF materijal.",
+      "Na vaš email su poslate instrukcije za uplatu sa QR kodom. Nakon potvrde uplate šaljemo odgovarajući PDF materijal.",
     pdfError: "Unesite ispravnu email adresu.",
     pdfFormRequired: "Popuni ime i prezime, adresu, email i broj telefona.",
     pdfRequired: "Izaberi bar jedan PDF materijal.",
-    pdfOrderButton: "Naruci PDF",
+    pdfOrderButton: "Naruči PDF",
     selected: "Odabrano",
-    order: "Poruci",
+    order: "Poruči",
     choose: "Izaberi",
     groupLabel: "Ponuda",
     pdfBadge: "PDF dodatak",
-    included: "Sta dobijate",
+    included: "Šta dobijate",
     optionLabel: "Izaberi knjigu ili kombinaciju",
-    singleEyebrow: "Pojedinacna ponuda",
-    doubleEyebrow: "Najtrazenije",
+    singleEyebrow: "Pojedinačna ponuda",
+    doubleEyebrow: "Najtraženije",
     fullEyebrow: "Kompletna kolekcija",
     quickFactOne: "1 sveska - 2.400 RSD",
     quickFactTwo: "2 sveske - 4.500 RSD",
     quickFactThree: "3 sveske - 6.000 RSD",
-    subjectBadge: "Sadrzaj",
-    orderStepTitle: "Porucivanje",
-    orderStepHint: "Izaberi opciju i ostavi osnovne podatke. Upit stize odmah na email.",
+    subjectBadge: "Sadržaj",
+    orderStepTitle: "Poručivanje",
+    orderStepHint: "Izaberi opciju i ostavi osnovne podatke. Upit stiže odmah na email.",
     fullName: "Ime i prezime",
     address: "Adresa",
     email: "Email adresa",
@@ -123,19 +125,19 @@ const uiCopy = {
     addressPlaceholder: "Ulica i broj, grad",
     emailPlaceholder: "ime@email.com",
     phonePlaceholder: "06x xxx xxxx",
-    submit: "Posalji porudzbinu",
+    submit: "Pošalji porudžbinu",
     submitting: "Slanje...",
-    successTitle: "Upit je uspesno poslat",
+    successTitle: "Upit je uspešno poslat",
     successText:
-      "Na vas email su poslate instrukcije za uplatu sa QR kodom. Nakon potvrde uplate stize novi email da je paket potvrdjen i spreman za slanje.",
+      "Na vaš email su poslate instrukcije za uplatu sa QR kodom. Nakon potvrde uplate stiže novi email da je paket potvrđen i spreman za slanje.",
     close: "Zatvori",
     continue: "Nastavi",
     changeOffer: "Promeni ponudu",
     changeSelection: "Promeni izbor",
     selectedOffer: "Izabrana ponuda",
-    confirmationTitle: "Potvrda porudzbine",
+    confirmationTitle: "Potvrda porudžbine",
     confirmationText: "",
-    successReset: "Nova porudzbina",
+    successReset: "Nova porudžbina",
     packageRequired: "Izaberi knjigu ili kombinaciju.",
     formRequired: "Popuni ime i prezime, adresu, email i broj telefona.",
   },
@@ -1293,6 +1295,10 @@ export function OlovkomISrcemPage({
                     />
                   </div>
 
+                  <p className="relative mx-auto mt-4 inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2f9e62]">
+                    {content.hero.kicker}
+                  </p>
+
                   <h1 className="relative mx-auto mt-5 max-w-[11ch] text-[2.08rem] leading-[0.92] font-semibold tracking-[-0.08em] text-[#21354f] [font-family:var(--font-outfit)] sm:max-w-none sm:text-[2.5rem]">
                     {content.brand.name}
                   </h1>
@@ -1768,11 +1774,14 @@ export function OlovkomISrcemPage({
                                       className="flex items-center gap-3 rounded-[18px] border px-3 py-2.5 shadow-[0_14px_28px_-24px_rgba(32,50,79,0.18)]"
                                       style={{
                                         borderColor: isSelected
-                                          ? `${categoryMeta.accent}48`
+                                          ? `${selectedPdfAccent}a8`
                                           : "rgba(198,211,230,0.34)",
                                         background: isSelected
-                                          ? `linear-gradient(180deg, ${categoryMeta.tone} 0%, rgba(255,255,255,0.96) 100%)`
+                                          ? `linear-gradient(180deg, ${selectedPdfTone} 0%, rgba(255,255,255,0.98) 100%)`
                                           : "rgba(255,255,255,0.86)",
+                                        boxShadow: isSelected
+                                          ? `0 0 0 2px ${selectedPdfAccent}24, 0 18px 34px -26px ${selectedPdfAccent}66`
+                                          : "0 14px 28px -24px rgba(32,50,79,0.18)",
                                       }}
                                     >
                                       <span
@@ -1796,16 +1805,16 @@ export function OlovkomISrcemPage({
                                               className="inline-flex min-h-7 items-center rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
                                               style={{
                                                 backgroundColor: isSelected
-                                                  ? `${categoryMeta.accent}16`
+                                                  ? `${selectedPdfAccent}16`
                                                   : "rgba(255,255,255,0.82)",
-                                                color: isSelected ? categoryMeta.accent : "#6c84a2",
+                                                color: isSelected ? selectedPdfAccent : "#6c84a2",
                                                 border: `1px solid ${
                                                   isSelected
-                                                    ? `${categoryMeta.accent}42`
+                                                    ? `${selectedPdfAccent}54`
                                                     : "rgba(187,202,226,0.32)"
                                                 }`,
                                                 boxShadow: isSelected
-                                                  ? `0 10px 22px -18px ${categoryMeta.accent}70`
+                                                  ? `0 10px 22px -18px ${selectedPdfAccent}70`
                                                   : "inset 0 1px 0 rgba(255,255,255,0.7)",
                                               }}
                                             >
@@ -1823,9 +1832,9 @@ export function OlovkomISrcemPage({
                                               <span
                                                 className="rounded-full border px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.16em]"
                                                 style={{
-                                                  backgroundColor: `${categoryMeta.accent}16`,
-                                                  borderColor: `${categoryMeta.accent}3d`,
-                                                  color: categoryMeta.accent,
+                                                  backgroundColor: `${selectedPdfAccent}14`,
+                                                  borderColor: `${selectedPdfAccent}4f`,
+                                                  color: selectedPdfAccent,
                                                 }}
                                               >
                                                 {copy.selected}
@@ -2254,17 +2263,21 @@ export function OlovkomISrcemPage({
                             : "border-white/80"
                         }`}
                         style={{
-                          backgroundColor: card.tone,
+                          backgroundColor: isSelected ? selectedPdfTone : card.tone,
                           borderColor: isActiveCard
-                            ? `${card.accent}66`
+                            ? isSelected
+                              ? `${selectedPdfAccent}cc`
+                              : `${card.accent}66`
                             : isSelected
-                              ? `${card.accent}38`
+                              ? `${selectedPdfAccent}a8`
                               : undefined,
                           boxShadow:
                             isActiveCard
-                              ? `0 0 0 1.5px ${card.accent}40, 0 18px 26px -20px rgba(255,255,255,0.72), 0 42px 62px -36px ${card.accent}55, 0 22px 44px -34px rgba(32,50,79,0.24)`
+                              ? isSelected
+                                ? `0 0 0 2px ${selectedPdfAccent}55, 0 18px 26px -20px rgba(255,255,255,0.72), 0 42px 62px -36px ${selectedPdfAccent}66, 0 22px 44px -34px rgba(32,50,79,0.24)`
+                                : `0 0 0 1.5px ${card.accent}40, 0 18px 26px -20px rgba(255,255,255,0.72), 0 42px 62px -36px ${card.accent}55, 0 22px 44px -34px rgba(32,50,79,0.24)`
                               : isSelected
-                                ? `0 0 0 1px ${card.accent}26, 0 18px 38px -30px rgba(32,50,79,0.18)`
+                                ? `0 0 0 2px ${selectedPdfAccent}35, 0 20px 42px -30px ${selectedPdfAccent}44`
                                 : undefined,
                           transform: coverflowStyle.transform,
                           opacity: coverflowStyle.opacity,
@@ -2324,9 +2337,9 @@ export function OlovkomISrcemPage({
                             style={
                               isSelected
                                 ? {
-                                    backgroundColor: `${card.accent}26`,
-                                    color: card.accent,
-                                    boxShadow: `0 10px 24px -18px ${card.accent}88`,
+                                    backgroundColor: `${selectedPdfAccent}18`,
+                                    color: selectedPdfAccent,
+                                    boxShadow: `0 10px 24px -18px ${selectedPdfAccent}88`,
                                   }
                                 : undefined
                             }
@@ -2342,9 +2355,9 @@ export function OlovkomISrcemPage({
                             <span
                               className="inline-flex rounded-full border px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em]"
                               style={{
-                                backgroundColor: `${card.accent}16`,
-                                borderColor: `${card.accent}38`,
-                                color: card.accent,
+                                backgroundColor: `${selectedPdfAccent}14`,
+                                borderColor: `${selectedPdfAccent}54`,
+                                color: selectedPdfAccent,
                               }}
                             >
                               {copy.selected}
