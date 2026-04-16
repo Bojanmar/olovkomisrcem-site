@@ -21,6 +21,7 @@ const outfit = Outfit({
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = getOlovkomISrcemContent("sr");
+  const ogImage = siteConfig.ogImagePath;
 
   return {
     title: content.metadata.title,
@@ -37,8 +38,23 @@ export async function generateMetadata(): Promise<Metadata> {
       title: content.metadata.title,
       description: content.metadata.description,
       url: siteConfig.siteUrl,
+      siteName: siteConfig.brand,
       type: "website",
       locale: "sr_RS",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: "Olovkom i srcem preview",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: content.metadata.title,
+      description: content.metadata.description,
+      images: [ogImage],
     },
   };
 }

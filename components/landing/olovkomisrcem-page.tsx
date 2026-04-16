@@ -402,17 +402,6 @@ export function OlovkomISrcemPage({
     return accumulator;
   }, []);
   const hasPdfSelection = selectedPdfProducts.length > 0;
-  const selectedBundleAddons = selectedBundleAddonIds.reduce<
-    NonNullable<ReturnType<typeof getOlovkomPdfProductById>>[]
-  >((accumulator, productId) => {
-    const product = getOlovkomPdfProductById(productId);
-
-    if (product) {
-      accumulator.push(product);
-    }
-
-    return accumulator;
-  }, []);
   const selectedBookLabels = workbookOptions
     .filter((item) => selectedBooks.includes(item.id))
     .map((item) => item.label);
@@ -476,6 +465,10 @@ export function OlovkomISrcemPage({
         return card.category === bundlePdfFilter;
       }),
     [availableAddonCategories, bundlePdfFilter, pdfCards],
+  );
+  const selectedBundleAddons = useMemo(
+    () => availableBundleAddons.filter((addon) => allSelectedPdfIds.includes(addon.id)),
+    [allSelectedPdfIds, availableBundleAddons],
   );
 
   useEffect(() => {
@@ -754,15 +747,26 @@ export function OlovkomISrcemPage({
   };
 
   const handleBundleAddonToggle = (productId: string) => {
+    if (allSelectedPdfIds.includes(productId)) {
+      setSelectedBundleAddonIds((current) => current.filter((item) => item !== productId));
+      setSelectedPdfIds((current) => current.filter((item) => item !== productId));
+      setPdfError("");
+      setIsPdfSuccess(false);
+      return;
+    }
+
     setSelectedBundleAddonIds((current) =>
-      current.includes(productId)
-        ? current.filter((item) => item !== productId)
-        : [...current, productId],
+      current.includes(productId) ? current : [...current, productId],
     );
+    setPdfError("");
+    setIsPdfSuccess(false);
   };
 
   const handleBundleAddonRemove = (productId: string) => {
     setSelectedBundleAddonIds((current) => current.filter((item) => item !== productId));
+    setSelectedPdfIds((current) => current.filter((item) => item !== productId));
+    setPdfError("");
+    setIsPdfSuccess(false);
   };
 
   const handlePdfRemoveFromCart = (productId: string) => {
@@ -1005,18 +1009,22 @@ export function OlovkomISrcemPage({
   };
 
   const handlePdfToggle = (productId: string) => {
-    setSelectedPdfIds((current) =>
-      current.includes(productId)
-        ? current.filter((item) => item !== productId)
-        : [...current, productId],
-    );
+    if (allSelectedPdfIds.includes(productId)) {
+      setSelectedBundleAddonIds((current) => current.filter((item) => item !== productId));
+      setSelectedPdfIds((current) => current.filter((item) => item !== productId));
+    } else {
+      setSelectedPdfIds((current) =>
+        current.includes(productId) ? current : [...current, productId],
+      );
+    }
+
     setPdfError("");
     setIsPdfSuccess(false);
     focusPdfCard(productId);
   };
 
   const continuePdfToForm = () => {
-    if (!selectedPdfIds.length) {
+    if (!allSelectedPdfIds.length) {
       setPdfError(copy.pdfRequired);
       return;
     }
@@ -1166,7 +1174,7 @@ export function OlovkomISrcemPage({
   const handlePdfSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!selectedPdfIds.length) {
+    if (!allSelectedPdfIds.length) {
       setPdfError(copy.pdfRequired);
       return;
     }
@@ -1751,7 +1759,7 @@ export function OlovkomISrcemPage({
 
                               <div className="mt-3 grid gap-2">
                                 {availableBundleAddons.map((addon) => {
-                                  const isSelected = selectedBundleAddonIds.includes(addon.id);
+                                  const isSelected = allSelectedPdfIds.includes(addon.id);
                                   const categoryMeta = pdfCategoryMeta[addon.category];
 
                                   return (
@@ -1810,16 +1818,30 @@ export function OlovkomISrcemPage({
                                                   : "Add"}
                                             </button>
                                           </div>
-                                          <span
-                                            className="rounded-full border px-2 py-0.5 text-[8px] font-medium uppercase tracking-[0.16em]"
-                                            style={{
-                                              backgroundColor: `${categoryMeta.accent}0d`,
-                                              borderColor: `${categoryMeta.accent}22`,
-                                              color: `${categoryMeta.accent}dd`,
-                                            }}
-                                          >
-                                            {categoryMeta.label}
-                                          </span>
+                                          <div className="flex items-center gap-2">
+                                            {isSelected ? (
+                                              <span
+                                                className="rounded-full border px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.16em]"
+                                                style={{
+                                                  backgroundColor: `${categoryMeta.accent}16`,
+                                                  borderColor: `${categoryMeta.accent}3d`,
+                                                  color: categoryMeta.accent,
+                                                }}
+                                              >
+                                                {copy.selected}
+                                              </span>
+                                            ) : null}
+                                            <span
+                                              className="rounded-full border px-2 py-0.5 text-[8px] font-medium uppercase tracking-[0.16em]"
+                                              style={{
+                                                backgroundColor: `${categoryMeta.accent}0d`,
+                                                borderColor: `${categoryMeta.accent}22`,
+                                                color: `${categoryMeta.accent}dd`,
+                                              }}
+                                            >
+                                              {categoryMeta.label}
+                                            </span>
+                                          </div>
                                         </div>
                                       </div>
                                     </div>
@@ -2212,7 +2234,7 @@ export function OlovkomISrcemPage({
                     className="-mx-1 mt-4 flex gap-2.5 overflow-x-auto px-[10%] py-4 [scrollbar-width:none] snap-x snap-mandatory [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:py-0 lg:grid-cols-3"
                   >
                     {filteredPdfCards.map((card, index) => {
-                      const isSelected = selectedPdfIds.includes(card.id);
+                      const isSelected = allSelectedPdfIds.includes(card.id);
                       const isActiveCard = activePdfCardId === card.id;
                       const coverflowStyle = getPdfCardTransform(card.id);
                       const parallaxStyle = getPdfCardParallax(card.id);
@@ -2315,6 +2337,20 @@ export function OlovkomISrcemPage({
                         <p className="relative mt-2 min-h-[62px] line-clamp-3 text-[12px] leading-5 text-[#5f7390]">
                           {card.description}
                         </p>
+                        <div className="relative mt-2 min-h-5">
+                          {isSelected ? (
+                            <span
+                              className="inline-flex rounded-full border px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em]"
+                              style={{
+                                backgroundColor: `${card.accent}16`,
+                                borderColor: `${card.accent}38`,
+                                color: card.accent,
+                              }}
+                            >
+                              {copy.selected}
+                            </span>
+                          ) : null}
+                        </div>
                         <div className="relative mt-3 flex items-end justify-end gap-2">
                           <span
                             className="inline-flex min-h-9 items-center rounded-full border border-white/80 bg-white/84 px-3.5 text-[1rem] font-semibold text-[#233750] shadow-[0_10px_24px_-20px_rgba(32,50,79,0.35)] backdrop-blur-sm transition-transform duration-300"

@@ -18,7 +18,7 @@ import { createIpsQrCodePngFromDetails } from "@/lib/ips";
 import { olovkomPaymentConfig } from "@/lib/olovkomisrcem-payment";
 
 const olovkomTestRecipient =
-  process.env.WORKBOOK_INQUIRY_EMAIL || "olovkomisrcem@gmail.com";
+  process.env.WORKBOOK_INQUIRY_EMAIL || "info@olovkomisrcem.com";
 
 const olovkomEmailTheme: Partial<EmailTheme> = {
   accent: "#e48aac",
