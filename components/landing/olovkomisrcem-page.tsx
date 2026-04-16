@@ -1295,7 +1295,7 @@ export function OlovkomISrcemPage({
                     />
                   </div>
 
-                  <p className="relative mx-auto mt-4 inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2f9e62]">
+                  <p className="relative mx-auto mt-4 inline-flex rounded-full border border-[rgba(47,158,98,0.16)] bg-[rgba(232,248,238,0.92)] px-3 py-1 text-[10px] font-semibold tracking-[0.08em] text-[#2f9e62]">
                     {content.hero.kicker}
                   </p>
 
@@ -1384,6 +1384,11 @@ export function OlovkomISrcemPage({
                           }}
                         />
                         <div className="relative">
+                          <div className="mb-2 flex justify-center">
+                            <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
+                              Ovo moraš da znaš
+                            </span>
+                          </div>
                           <div className="flex justify-center">
                             <h3
                               className="text-center text-[1rem] font-semibold leading-[1.02] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300"
@@ -1649,6 +1654,11 @@ export function OlovkomISrcemPage({
                                             }
                                       }
                                     >
+                                      <div className="pointer-events-none absolute left-3 top-3 z-10">
+                                        <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.94)] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62] shadow-[0_10px_20px_-18px_rgba(47,158,98,0.42)]">
+                                          Ovo moraš da znaš
+                                        </span>
+                                      </div>
                                       {isActive ? (
                                         <div
                                           className="pointer-events-none absolute inset-x-0 top-0 h-1.5 z-10"
