@@ -1,0 +1,16 @@
+export const siteConfig = {
+  brand: process.env.NEXT_PUBLIC_BRAND || "Olovkom i srcem",
+  legalName: process.env.NEXT_PUBLIC_LEGAL_NAME || "Olovkom i srcem",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://olovkomisrcem.rs",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "olovkomisrcem@gmail.com",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "",
+  instagram: process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE || "@olovkomisrcem",
+  instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
+  whatsappUrl: process.env.NEXT_PUBLIC_WHATSAPP_URL || "",
+  linkedInUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || "",
+  googleCalendarUrl: process.env.NEXT_PUBLIC_GOOGLE_CALENDAR_URL || "",
+  paymentUrl: process.env.NEXT_PUBLIC_PAYMENT_URL || "",
+  ogImagePath: process.env.NEXT_PUBLIC_OG_IMAGE_PATH || "/olovkomisrcem-logo.jpg",
+} as const;

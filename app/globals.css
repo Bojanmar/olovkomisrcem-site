@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --primary: #0b1f3b;
+  --accent: #22c55e;
+  --muted: #64748b;
+  --border: #dbe4f0;
+  --surface: #f8fbff;
+  --surface-strong: #eff6ff;
+  --blush: #fff3f7;
+  --lavender: #f4f0ff;
+  --peach: #fff3e7;
+  --mint: #eefaf2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 92.5%;
+  }
+}
+
+@media (min-width: 1440px) {
+  html {
+    font-size: 90%;
+  }
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(236, 185, 206, 0.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(11, 31, 59, 0.08), transparent 34%),
+    radial-gradient(circle at 20% 80%, rgba(255, 224, 197, 0.18), transparent 22%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  color: var(--foreground);
+}
+
+::selection {
+  background: rgba(34, 197, 94, 0.2);
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+a[href],
+button,
+label[for],
+[role="button"],
+summary,
+select,
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+@layer base {
+  * {
+    @apply border-[color:var(--border)];
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-[106rem] px-4 sm:px-6 lg:px-8 2xl:px-12;
+  }
+
+  .section-padding {
+    @apply py-12 sm:py-18 lg:py-20;
+  }
+
+  .surface-card {
+    @apply rounded-[28px] border border-white/70 bg-white/85 shadow-[0_20px_80px_-45px_rgba(11,31,59,0.32)] backdrop-blur;
+  }
+
+  .section-label {
+    @apply inline-flex items-center rounded-full border border-[rgba(11,31,59,0.08)] bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--primary)] sm:px-3 sm:text-xs sm:tracking-[0.22em];
+  }
+
+  .soft-grid {
+    background-image:
+      linear-gradient(rgba(11, 31, 59, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 31, 59, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}

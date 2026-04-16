@@ -1,0 +1,44 @@
+export type PdfOrderStatus = "pending_payment" | "paid" | "sent" | "canceled";
+
+export type WorkbookInquiryStatus =
+  | "pending_payment"
+  | "paid"
+  | "confirmed"
+  | "canceled";
+
+export type PdfOrderRecord = {
+  id: string;
+  orderId: string;
+  brandSlug: string;
+  customerEmail: string;
+  productId: string;
+  productTitle: string;
+  productPrice: number;
+  productFilePath: string;
+  status: PdfOrderStatus;
+  approvalToken: string;
+  createdAt: string;
+  updatedAt: string;
+  paidAt: string | null;
+  sentAt: string | null;
+};
+
+export type WorkbookInquiryRecord = {
+  id: string;
+  brandSlug: string;
+  brandName: string;
+  parentName: string;
+  address: string;
+  phone: string;
+  email: string;
+  selectedPackage: string;
+  priceRsd: number;
+  orderId: string;
+  status: WorkbookInquiryStatus;
+  approvalToken: string;
+  message: string | null;
+  createdAt: string;
+  updatedAt: string;
+  paidAt: string | null;
+  confirmedAt: string | null;
+};
