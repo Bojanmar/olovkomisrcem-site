@@ -1830,14 +1830,16 @@ export function OlovkomISrcemPage({
                                           <div className="flex items-center gap-2">
                                             {isSelected ? (
                                               <span
-                                                className="rounded-full border px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.16em]"
+                                                className="inline-flex h-5 w-5 items-center justify-center rounded-full border"
                                                 style={{
                                                   backgroundColor: `${selectedPdfAccent}14`,
                                                   borderColor: `${selectedPdfAccent}4f`,
                                                   color: selectedPdfAccent,
                                                 }}
+                                                aria-label={copy.selected}
+                                                title={copy.selected}
                                               >
-                                                {copy.selected}
+                                                <Check className="h-3 w-3" />
                                               </span>
                                             ) : null}
                                             <span
@@ -2350,20 +2352,6 @@ export function OlovkomISrcemPage({
                         <p className="relative mt-2 min-h-[62px] line-clamp-3 text-[12px] leading-5 text-[#5f7390]">
                           {card.description}
                         </p>
-                        <div className="relative mt-2 min-h-5">
-                          {isSelected ? (
-                            <span
-                              className="inline-flex rounded-full border px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em]"
-                              style={{
-                                backgroundColor: `${selectedPdfAccent}14`,
-                                borderColor: `${selectedPdfAccent}54`,
-                                color: selectedPdfAccent,
-                              }}
-                            >
-                              {copy.selected}
-                            </span>
-                          ) : null}
-                        </div>
                         <div className="relative mt-3 flex items-end justify-end gap-2">
                           <span
                             className="inline-flex min-h-9 items-center rounded-full border border-white/80 bg-white/84 px-3.5 text-[1rem] font-semibold text-[#233750] shadow-[0_10px_24px_-20px_rgba(32,50,79,0.35)] backdrop-blur-sm transition-transform duration-300"
