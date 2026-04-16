@@ -1295,10 +1295,6 @@ export function OlovkomISrcemPage({
                     />
                   </div>
 
-                  <p className="relative mx-auto mt-4 inline-flex rounded-full border border-[rgba(47,158,98,0.16)] bg-[rgba(232,248,238,0.92)] px-3 py-1 text-[10px] font-semibold tracking-[0.08em] text-[#2f9e62]">
-                    {content.hero.kicker}
-                  </p>
-
                   <h1 className="relative mx-auto mt-5 max-w-[11ch] text-[2.08rem] leading-[0.92] font-semibold tracking-[-0.08em] text-[#21354f] [font-family:var(--font-outfit)] sm:max-w-none sm:text-[2.5rem]">
                     {content.brand.name}
                   </h1>
@@ -1311,6 +1307,16 @@ export function OlovkomISrcemPage({
 
               <Reveal delay={0.05}>
                 <section className="px-1 py-1 sm:px-0 sm:py-0">
+                  <div className="mb-3 flex flex-col items-start gap-2">
+                    <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
+                      {content.hero.kicker}
+                    </span>
+                    <p className="text-[12px] leading-5 text-[#6a809d]">
+                      {language === "sr"
+                        ? "Sve tri sveske pripadaju istom programu i zajedno čine zaokruženu pripremu za školu."
+                        : "All three workbooks belong to the same program and together form a complete school-readiness set."}
+                    </p>
+                  </div>
                   <h2 className="text-[1.28rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)]">
                     {language === "sr"
                       ? "Zavirite u prve strane svezaka"
@@ -1384,11 +1390,6 @@ export function OlovkomISrcemPage({
                           }}
                         />
                         <div className="relative">
-                          <div className="mb-2 flex justify-center">
-                            <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
-                              Ovo moraš da znaš
-                            </span>
-                          </div>
                           <div className="flex justify-center">
                             <h3
                               className="text-center text-[1rem] font-semibold leading-[1.02] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300"
@@ -1654,11 +1655,6 @@ export function OlovkomISrcemPage({
                                             }
                                       }
                                     >
-                                      <div className="pointer-events-none absolute left-3 top-3 z-10">
-                                        <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.94)] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62] shadow-[0_10px_20px_-18px_rgba(47,158,98,0.42)]">
-                                          Ovo moraš da znaš
-                                        </span>
-                                      </div>
                                       {isActive ? (
                                         <div
                                           className="pointer-events-none absolute inset-x-0 top-0 h-1.5 z-10"
