@@ -1317,12 +1317,6 @@ export function OlovkomISrcemPage({
                         : "All three workbooks belong to the same program and together form a complete school-readiness set."}
                     </p>
                   </div>
-                  <h2 className="text-[1.22rem] leading-tight font-medium tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
-                    {language === "sr"
-                      ? "Zavirite u prve tri strane"
-                      : "Take a look inside the workbooks"}
-                  </h2>
-
                   <div
                     ref={workbookPreviewCarouselRef}
                     onScroll={syncActiveWorkbookPreviewCard}
