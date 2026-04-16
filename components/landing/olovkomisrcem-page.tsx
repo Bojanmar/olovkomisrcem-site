@@ -1307,19 +1307,19 @@ export function OlovkomISrcemPage({
 
               <Reveal delay={0.05}>
                 <section className="px-1 py-1 sm:px-0 sm:py-0">
-                  <div className="mb-3 flex flex-col items-start gap-2">
+                  <div className="mb-3 flex flex-col items-center gap-2 text-center">
                     <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
                       {content.hero.kicker}
                     </span>
-                    <p className="text-[12px] leading-5 text-[#6a809d]">
+                    <p className="max-w-[34rem] text-[12px] leading-5 text-[#6a809d]">
                       {language === "sr"
-                        ? "Sve tri sveske pripadaju istom programu i zajedno čine zaokruženu pripremu za školu."
+                        ? "Sve tri sveske pripadaju istom programu i zajedno čine zaokruženu pripremu za školu. Zavirite u prve tri strane."
                         : "All three workbooks belong to the same program and together form a complete school-readiness set."}
                     </p>
                   </div>
-                  <h2 className="text-[1.28rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)]">
+                  <h2 className="text-[1.22rem] leading-tight font-medium tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
                     {language === "sr"
-                      ? "Zavirite u prve strane svezaka"
+                      ? "Zavirite u prve tri strane"
                       : "Take a look inside the workbooks"}
                   </h2>
 
