@@ -2249,124 +2249,179 @@ export function OlovkomISrcemPage({
                       const isActiveCard = activePdfCardId === card.id;
                       const coverflowStyle = getPdfCardTransform(card.id);
                       const parallaxStyle = getPdfCardParallax(card.id);
+                      const hasPreviewImage = Boolean(card.previewImagePath);
 
                       return (
-                      <button
-                        key={card.id}
-                        ref={(node) => {
-                          pdfCardRefs.current[index] = node;
-                        }}
-                        type="button"
-                        onClick={() => handlePdfToggle(card.id)}
-                        aria-pressed={isSelected}
-                        className={`relative w-[78%] max-w-[14.25rem] shrink-0 snap-center overflow-hidden rounded-[26px] border px-3 pb-3 pt-3 text-left shadow-[0_18px_40px_-28px_rgba(32,50,79,0.22)] transition-[transform,opacity,box-shadow,border-color,filter] duration-300 sm:w-auto sm:max-w-none sm:min-w-0 sm:shrink sm:snap-start ${
-                          isActiveCard
-                            ? "shadow-[0_28px_54px_-32px_rgba(32,50,79,0.3)]"
-                            : "border-white/80"
-                        }`}
-                        style={{
-                          backgroundColor: isSelected ? selectedPdfTone : card.tone,
-                          borderColor: isActiveCard
-                            ? isSelected
-                              ? `${selectedPdfAccent}cc`
-                              : `${card.accent}66`
-                            : isSelected
-                              ? `${selectedPdfAccent}a8`
-                              : undefined,
-                          boxShadow:
+                        <button
+                          key={card.id}
+                          ref={(node) => {
+                            pdfCardRefs.current[index] = node;
+                          }}
+                          type="button"
+                          onClick={() => handlePdfToggle(card.id)}
+                          aria-pressed={isSelected}
+                          aria-label={`${card.shortTitle} - ${card.priceLabel}`}
+                          className={`relative w-[78%] max-w-[14.25rem] shrink-0 snap-center overflow-hidden rounded-[26px] border text-left shadow-[0_18px_40px_-28px_rgba(32,50,79,0.22)] transition-[transform,opacity,box-shadow,border-color,filter] duration-300 sm:w-auto sm:max-w-none sm:min-w-0 sm:shrink sm:snap-start ${
                             isActiveCard
+                              ? "shadow-[0_28px_54px_-32px_rgba(32,50,79,0.3)]"
+                              : "border-white/80"
+                          }`}
+                          style={{
+                            backgroundColor:
+                              hasPreviewImage && !isSelected
+                                ? "#ffffff"
+                                : isSelected
+                                  ? selectedPdfTone
+                                  : card.tone,
+                            borderColor: isActiveCard
                               ? isSelected
-                                ? `0 0 0 2px ${selectedPdfAccent}55, 0 18px 26px -20px rgba(255,255,255,0.72), 0 42px 62px -36px ${selectedPdfAccent}66, 0 22px 44px -34px rgba(32,50,79,0.24)`
-                                : `0 0 0 1.5px ${card.accent}40, 0 18px 26px -20px rgba(255,255,255,0.72), 0 42px 62px -36px ${card.accent}55, 0 22px 44px -34px rgba(32,50,79,0.24)`
+                                ? `${selectedPdfAccent}cc`
+                                : `${card.accent}66`
                               : isSelected
-                                ? `0 0 0 2px ${selectedPdfAccent}35, 0 20px 42px -30px ${selectedPdfAccent}44`
+                                ? `${selectedPdfAccent}a8`
                                 : undefined,
-                          transform: coverflowStyle.transform,
-                          opacity: coverflowStyle.opacity,
-                          zIndex: coverflowStyle.zIndex,
-                          filter: coverflowStyle.filter,
-                        }}
-                      >
-                        <div
-                          className="pointer-events-none absolute inset-x-6 -bottom-6 h-10 rounded-full blur-2xl"
-                          style={{
-                            background: isActiveCard
-                              ? `radial-gradient(circle, ${card.accent}3d 0%, rgba(255,255,255,0) 72%)`
-                              : "transparent",
-                            opacity: isActiveCard ? 1 : 0,
+                            boxShadow:
+                              isActiveCard
+                                ? isSelected
+                                  ? `0 0 0 2px ${selectedPdfAccent}55, 0 18px 26px -20px rgba(255,255,255,0.72), 0 42px 62px -36px ${selectedPdfAccent}66, 0 22px 44px -34px rgba(32,50,79,0.24)`
+                                  : `0 0 0 1.5px ${card.accent}40, 0 18px 26px -20px rgba(255,255,255,0.72), 0 42px 62px -36px ${card.accent}55, 0 22px 44px -34px rgba(32,50,79,0.24)`
+                                : isSelected
+                                  ? `0 0 0 2px ${selectedPdfAccent}35, 0 20px 42px -30px ${selectedPdfAccent}44`
+                                  : undefined,
+                            transform: coverflowStyle.transform,
+                            opacity: coverflowStyle.opacity,
+                            zIndex: coverflowStyle.zIndex,
+                            filter: coverflowStyle.filter,
                           }}
-                        />
-                        <div
-                          className="pointer-events-none absolute inset-x-3 top-0 h-24 rounded-b-[22px] opacity-90 blur-[2px]"
-                          style={{
-                            background: `linear-gradient(180deg, ${card.accent}22 0%, rgba(255,255,255,0) 100%)`,
-                          }}
-                        />
-                        <div
-                          className="pointer-events-none absolute -left-[16%] top-3 h-28 w-24 rotate-[18deg] rounded-full blur-2xl"
-                          style={{
-                            background: `linear-gradient(180deg, rgba(255,255,255,${parallaxStyle.highlightOpacity}) 0%, rgba(255,255,255,0) 100%)`,
-                            opacity: isActiveCard ? 1 : 0.72,
-                          }}
-                        />
-                        <div
-                          className="pointer-events-none absolute inset-x-0 top-0 h-px"
-                          style={{
-                            background: `linear-gradient(90deg, rgba(255,255,255,0) 0%, ${card.accent}55 50%, rgba(255,255,255,0) 100%)`,
-                          }}
-                        />
-                        <div className="relative flex items-start justify-between gap-2">
-                          <div className="max-w-[78%]">
-                            <span
-                              className="inline-flex rounded-full border border-white/80 bg-white/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6f84a1] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-sm transition-transform duration-300"
-                              style={{ transform: parallaxStyle.badgeTransform }}
-                            >
-                              {copy.pdfBadge}
-                            </span>
-                            <h3
-                              className="mt-3 min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300"
-                              style={{ transform: parallaxStyle.titleTransform }}
-                            >
-                              {card.shortTitle}
-                            </h3>
-                          </div>
-                          <span
-                            className={`mt-0.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full border text-[11px] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-sm ${
-                              isSelected
-                                ? "border-transparent"
-                                : "border-white/70 bg-white/82 text-[#6c84a2]"
-                            }`}
-                            style={
-                              isSelected
-                                ? {
-                                    backgroundColor: `${selectedPdfAccent}18`,
-                                    color: selectedPdfAccent,
-                                    boxShadow: `0 10px 24px -18px ${selectedPdfAccent}88`,
-                                  }
-                                : undefined
-                            }
-                          >
-                            {isSelected ? <Check className="h-3.5 w-3.5" /> : "+"}
-                          </span>
-                        </div>
-                        <p className="relative mt-2 min-h-[62px] line-clamp-3 text-[12px] leading-5 text-[#5f7390]">
-                          {card.description}
-                        </p>
-                        <div className="relative mt-3 flex items-end justify-end gap-2">
-                          <span
-                            className="inline-flex min-h-9 items-center rounded-full border border-white/80 bg-white/84 px-3.5 text-[1rem] font-semibold text-[#233750] shadow-[0_10px_24px_-20px_rgba(32,50,79,0.35)] backdrop-blur-sm transition-transform duration-300"
+                        >
+                          {hasPreviewImage ? (
+                            <>
+                              <div
+                                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                                style={{
+                                  backgroundImage: `url("${card.previewImagePath}")`,
+                                }}
+                              />
+                              <div
+                                className="absolute inset-0"
+                                style={{
+                                  background:
+                                    "linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 38%, rgba(24,39,58,0.12) 100%)",
+                                }}
+                              />
+                            </>
+                          ) : null}
+                          <div
+                            className="pointer-events-none absolute inset-x-6 -bottom-6 h-10 rounded-full blur-2xl"
                             style={{
-                              boxShadow: isSelected
-                                ? `0 12px 28px -22px ${card.accent}99`
-                                : undefined,
-                              transform: parallaxStyle.priceTransform,
+                              background: isActiveCard
+                                ? `radial-gradient(circle, ${card.accent}3d 0%, rgba(255,255,255,0) 72%)`
+                                : "transparent",
+                              opacity: isActiveCard ? 1 : 0,
                             }}
+                          />
+                          {!hasPreviewImage ? (
+                            <>
+                              <div
+                                className="pointer-events-none absolute inset-x-3 top-0 h-24 rounded-b-[22px] opacity-90 blur-[2px]"
+                                style={{
+                                  background: `linear-gradient(180deg, ${card.accent}22 0%, rgba(255,255,255,0) 100%)`,
+                                }}
+                              />
+                              <div
+                                className="pointer-events-none absolute -left-[16%] top-3 h-28 w-24 rotate-[18deg] rounded-full blur-2xl"
+                                style={{
+                                  background: `linear-gradient(180deg, rgba(255,255,255,${parallaxStyle.highlightOpacity}) 0%, rgba(255,255,255,0) 100%)`,
+                                  opacity: isActiveCard ? 1 : 0.72,
+                                }}
+                              />
+                              <div
+                                className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                                style={{
+                                  background: `linear-gradient(90deg, rgba(255,255,255,0) 0%, ${card.accent}55 50%, rgba(255,255,255,0) 100%)`,
+                                }}
+                              />
+                            </>
+                          ) : null}
+                          <div
+                            className={`relative flex items-start justify-between gap-2 ${
+                              hasPreviewImage ? "min-h-[19.5rem] p-3" : "px-3 pb-3 pt-3"
+                            }`}
                           >
-                            {card.priceLabel}
-                          </span>
-                        </div>
-                      </button>
-                    )})}
+                            <div className="max-w-[78%]">
+                              <span
+                                className="inline-flex rounded-full border border-white/80 bg-white/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6f84a1] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-sm transition-transform duration-300"
+                                style={{ transform: parallaxStyle.badgeTransform }}
+                              >
+                                {copy.pdfBadge}
+                              </span>
+                              {hasPreviewImage ? (
+                                <span className="sr-only">{card.shortTitle}</span>
+                              ) : (
+                                <h3
+                                  className="mt-3 min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300"
+                                  style={{ transform: parallaxStyle.titleTransform }}
+                                >
+                                  {card.shortTitle}
+                                </h3>
+                              )}
+                            </div>
+                            <span
+                              className={`mt-0.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full border text-[11px] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-sm ${
+                                isSelected
+                                  ? "border-transparent"
+                                  : "border-white/70 bg-white/82 text-[#6c84a2]"
+                              }`}
+                              style={
+                                isSelected
+                                  ? {
+                                      backgroundColor: `${selectedPdfAccent}18`,
+                                      color: selectedPdfAccent,
+                                      boxShadow: `0 10px 24px -18px ${selectedPdfAccent}88`,
+                                    }
+                                  : undefined
+                              }
+                            >
+                              {isSelected ? <Check className="h-3.5 w-3.5" /> : "+"}
+                            </span>
+                            {hasPreviewImage ? (
+                              <div className="absolute inset-x-3 bottom-3 flex items-end justify-end gap-2">
+                                <span
+                                  className="inline-flex min-h-9 items-center rounded-full border border-white/80 bg-white/92 px-3.5 text-[1rem] font-semibold text-[#233750] shadow-[0_10px_24px_-20px_rgba(32,50,79,0.35)] backdrop-blur-sm transition-transform duration-300"
+                                  style={{
+                                    boxShadow: isSelected
+                                      ? `0 12px 28px -22px ${card.accent}99`
+                                      : undefined,
+                                    transform: parallaxStyle.priceTransform,
+                                  }}
+                                >
+                                  {card.priceLabel}
+                                </span>
+                              </div>
+                            ) : null}
+                          </div>
+                          {!hasPreviewImage ? (
+                            <>
+                              <p className="relative min-h-[62px] px-3 pt-2 line-clamp-3 text-[12px] leading-5 text-[#5f7390]">
+                                {card.description}
+                              </p>
+                              <div className="relative mt-3 flex items-end justify-end gap-2 px-3 pb-3">
+                                <span
+                                  className="inline-flex min-h-9 items-center rounded-full border border-white/80 bg-white/84 px-3.5 text-[1rem] font-semibold text-[#233750] shadow-[0_10px_24px_-20px_rgba(32,50,79,0.35)] backdrop-blur-sm transition-transform duration-300"
+                                  style={{
+                                    boxShadow: isSelected
+                                      ? `0 12px 28px -22px ${card.accent}99`
+                                      : undefined,
+                                    transform: parallaxStyle.priceTransform,
+                                  }}
+                                >
+                                  {card.priceLabel}
+                                </span>
+                              </div>
+                            </>
+                          ) : null}
+                        </button>
+                      )})}
                   </div>
 
                   <div className="mt-1 flex items-center justify-center gap-2 sm:hidden">
