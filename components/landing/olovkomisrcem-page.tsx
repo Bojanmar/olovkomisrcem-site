@@ -392,13 +392,13 @@ export function OlovkomISrcemPage({
         ? [
             { href: "#o-programu", label: "O programu" },
             { href: "#sveske", label: "Sveske" },
-            { href: "#pdf-dodaci", label: "PDF dodaci" },
+            { href: "#porucivanje", label: "PDF dodaci" },
             { href: "#kontakt", label: "Kontakt" },
           ]
         : [
             { href: "#o-programu", label: "About program" },
             { href: "#sveske", label: "Workbooks" },
-            { href: "#pdf-dodaci", label: "PDF extras" },
+            { href: "#porucivanje", label: "PDF extras" },
             { href: "#kontakt", label: "Contact" },
           ],
     [language],
@@ -825,6 +825,25 @@ export function OlovkomISrcemPage({
     setSelectedPdfIds((current) => current.filter((item) => item !== productId));
     setPdfError("");
     setIsPdfSuccess(false);
+  };
+
+  const handleDesktopWorkbookToggle = (bookId: string) => {
+    setSelectedBooks((current) => {
+      const nextSelection = current.includes(bookId)
+        ? current.filter((item) => item !== bookId)
+        : [...current, bookId];
+      const orderedSelection = allWorkbookIds.filter((id) => nextSelection.includes(id));
+      const nextCount = orderedSelection.length;
+
+      setSelectedPackageId(
+        nextCount === 0 ? null : nextCount === 1 ? "single" : nextCount === 2 ? "double" : "full",
+      );
+      setBookError("");
+      setSubmitError("");
+      setIsSuccess(false);
+
+      return orderedSelection;
+    });
   };
 
   const handlePdfRemoveFromCart = (productId: string) => {
@@ -1425,18 +1444,13 @@ export function OlovkomISrcemPage({
                             <p className="text-sm font-semibold text-[#233750]">
                               {language === "sr" ? "3 sveske, 1 program" : "3 workbooks, 1 program"}
                             </p>
-                            <p className="mt-1 max-w-[15rem] text-[13px] leading-5 text-[#607693]">
-                              {language === "sr"
-                                ? "Jasan i topao put kroz pripremu za skolu, sa preglednim izborom paketa."
-                                : "A warm, clear path into school readiness with an easy package overview."}
-                            </p>
                           </div>
                         </div>
                       </div>
                     </div>
 
                     <div className="relative">
-                      <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
+                      <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62] lg:hidden">
                         {content.hero.kicker}
                       </span>
 
@@ -1448,29 +1462,12 @@ export function OlovkomISrcemPage({
                         {content.hero.description}
                       </p>
 
-                      <div className="mt-6 hidden flex-wrap gap-2.5 lg:flex">
-                        {content.hero.details.map((detail) => (
-                          <span
-                            key={detail}
-                            className="rounded-full border border-white/80 bg-white/78 px-4 py-2.5 text-[0.95rem] font-semibold text-[#607693] shadow-[0_18px_38px_-30px_rgba(32,50,79,0.18)]"
-                          >
-                            {detail}
-                          </span>
-                        ))}
-                      </div>
-
                       <div className="mt-7 hidden items-center gap-3.5 lg:flex">
                         <a
                           href={orderSectionHref}
                           className="inline-flex min-h-12 items-center justify-center rounded-full bg-[linear-gradient(135deg,#e88db1,#df7e9f)] px-6 text-base font-semibold text-white shadow-[0_24px_38px_-24px_rgba(223,126,159,0.54)]"
                         >
                           {content.hero.primaryCta}
-                        </a>
-                        <a
-                          href="#kontakt"
-                          className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/80 bg-white/82 px-6 text-base font-semibold text-[#5f7899] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.2)]"
-                        >
-                          {content.hero.secondaryCta}
                         </a>
                       </div>
                     </div>
@@ -1488,7 +1485,7 @@ export function OlovkomISrcemPage({
                       <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#91a3bb]">
                         {language === "sr" ? "O programu" : "About the program"}
                       </p>
-                      <h2 className="mt-2 text-[1.6rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:max-w-[12ch] lg:text-[2.2rem]">
+                      <h2 className="mt-2 text-[1.6rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:max-w-[18ch] lg:text-[1.95rem]">
                         {content.benefits.title}
                       </h2>
                       <p className="mt-3 max-w-[36rem] text-sm leading-6 text-[#607693] lg:text-[1rem]">
@@ -1693,8 +1690,412 @@ export function OlovkomISrcemPage({
                       {copy.packagesHint}
                     </p>
                   </div>
+                  <div className="mt-5 hidden lg:grid lg:gap-5">
+                    <section className="sticky top-28 z-10 rounded-[24px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.95))] p-4 shadow-[0_18px_40px_-30px_rgba(32,50,79,0.18)] backdrop-blur-sm">
+                      <div className="flex items-end justify-between gap-4">
+                        <div>
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+                            {language === "sr" ? "Cenovnik paketa" : "Package pricing"}
+                          </p>
+                          <h3 className="mt-2 text-[1.2rem] font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
+                            {language === "sr"
+                              ? "Cena se menja automatski prema broju izabranih svezaka"
+                              : "The price updates automatically based on selected workbooks"}
+                          </h3>
+                        </div>
+                      </div>
 
-                  <div className="mt-5 rounded-[24px] bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(249,251,255,0.82))] px-1 py-1.5 sm:px-2 lg:bg-transparent lg:px-0 lg:py-0">
+                      <div className="mt-4 grid gap-3 xl:grid-cols-3">
+                        {packageChoices.map((item) => {
+                          const isActive = selectedBooks.length === item.selectionCount;
+
+                          return (
+                            <div
+                              key={`desktop-pricing-${item.id}`}
+                              className="rounded-[22px] border px-4 py-3"
+                              style={{
+                                borderColor: isActive ? `${item.accent}66` : "rgba(198,211,230,0.34)",
+                                background: isActive
+                                  ? `linear-gradient(180deg, ${item.tone} 0%, rgba(255,255,255,0.98) 100%)`
+                                  : "rgba(255,255,255,0.84)",
+                                boxShadow: isActive
+                                  ? `0 20px 38px -28px ${item.accent}66`
+                                  : "0 18px 34px -28px rgba(32,50,79,0.14)",
+                              }}
+                            >
+                              <div className="flex items-center justify-between gap-3">
+                                <div>
+                                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+                                    {item.selectionCount === 1
+                                      ? language === "sr"
+                                        ? "1 sveska"
+                                        : "1 workbook"
+                                      : item.selectionCount === 2
+                                        ? language === "sr"
+                                          ? "2 sveske"
+                                          : "2 workbooks"
+                                        : language === "sr"
+                                          ? "3 sveske"
+                                          : "3 workbooks"}
+                                  </p>
+                                  <p className="mt-1 text-[1.05rem] font-semibold text-[#233750]">
+                                    {item.label}
+                                  </p>
+                                </div>
+                                <span
+                                  className="rounded-full px-3 py-1.5 text-sm font-semibold text-white"
+                                  style={{ backgroundColor: item.accent }}
+                                >
+                                  {item.price}
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+
+                    <div className="grid gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(24rem,0.92fr)]">
+                      <div className="grid gap-5">
+                        <section className="rounded-[24px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(248,251,255,0.94))] p-4 shadow-[0_18px_40px_-30px_rgba(32,50,79,0.18)]">
+                          <div className="flex items-end justify-between gap-4">
+                            <div>
+                              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+                                {language === "sr" ? "Izaberi sveske" : "Choose workbooks"}
+                              </p>
+                              <h3 className="mt-2 text-[1.3rem] font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
+                                {language === "sr"
+                                  ? "Sve je na jednom mestu: sveske, dodaci i podaci"
+                                  : "Everything in one place: workbooks, add-ons, and details"}
+                              </h3>
+                            </div>
+                            <span className="rounded-full bg-white/82 px-3 py-1.5 text-[11px] font-semibold text-[#7388a4] shadow-[0_12px_24px_-20px_rgba(32,50,79,0.18)]">
+                              {selectedBooks.length}/3
+                            </span>
+                          </div>
+
+                          <div className="mt-4 grid gap-4 xl:grid-cols-3">
+                            {workbookOptions.map((item) => {
+                              const isActive = selectedBooks.includes(item.id);
+
+                              return (
+                                <button
+                                  key={`desktop-book-${item.id}`}
+                                  type="button"
+                                  onClick={() => handleDesktopWorkbookToggle(item.id)}
+                                  aria-pressed={isActive}
+                                  className="group text-left transition duration-300 hover:-translate-y-0.5"
+                                >
+                                  <div
+                                    className="relative overflow-hidden rounded-[28px] border bg-white p-2 shadow-[0_20px_42px_-28px_rgba(32,50,79,0.24)] transition duration-300"
+                                    style={{
+                                      borderColor: isActive ? `${activeAccent}95` : "rgba(198,211,230,0.34)",
+                                      background: isActive
+                                        ? `linear-gradient(180deg, ${selectedPackage?.tone ?? "rgba(255,249,252,0.95)"} 0%, rgba(255,255,255,1) 100%)`
+                                        : "rgba(255,255,255,0.96)",
+                                      boxShadow: isActive
+                                        ? `0 28px 54px -30px rgba(32,50,79,0.34), 0 0 0 4px ${activeAccent}36`
+                                        : "0 20px 42px -28px rgba(32,50,79,0.24)",
+                                    }}
+                                  >
+                                    <div className="pointer-events-none absolute right-4 top-4 z-10">
+                                      <span
+                                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border bg-white/94 shadow-[0_10px_22px_-18px_rgba(32,50,79,0.3)]"
+                                        style={{
+                                          borderColor: isActive ? `${activeAccent}70` : "rgba(198,211,230,0.3)",
+                                          color: isActive ? activeAccent : "transparent",
+                                        }}
+                                      >
+                                        {isActive ? <Check className="h-4.5 w-4.5" /> : "."}
+                                      </span>
+                                    </div>
+                                    <div
+                                      className="aspect-[0.78] w-full rounded-[22px] bg-cover bg-center bg-no-repeat"
+                                      style={{
+                                        backgroundImage: `url("${workbookPreviewMap[item.id as keyof typeof workbookPreviewMap]}")`,
+                                      }}
+                                    />
+                                  </div>
+                                  <div className="px-2 pt-3 text-center">
+                                    <span className="block text-[1rem] font-semibold leading-5 text-[#233750]">
+                                      {item.label}
+                                    </span>
+                                  </div>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </section>
+
+                        <section className="rounded-[24px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(248,251,255,0.93))] p-4 shadow-[0_18px_40px_-30px_rgba(32,50,79,0.18)]">
+                          <div className="flex items-end justify-between gap-4">
+                            <div>
+                              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+                                {language === "sr" ? "PDF dodaci" : "PDF add-ons"}
+                              </p>
+                              <h3 className="mt-2 text-[1.18rem] font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
+                                {language === "sr"
+                                  ? "Dodaj materijale koji ulaze u istu porudzbinu"
+                                  : "Add materials that go into the same order"}
+                              </h3>
+                            </div>
+                          </div>
+
+                          {availableBundleAddons.length ? (
+                            <div className="mt-4 grid gap-3 xl:grid-cols-2">
+                              {availableBundleAddons.map((addon) => {
+                                const isSelected = allSelectedPdfIds.includes(addon.id);
+                                const categoryMeta = pdfCategoryMeta[addon.category];
+
+                                return (
+                                  <button
+                                    key={`desktop-addon-${addon.id}`}
+                                    type="button"
+                                    onClick={() => handleBundleAddonToggle(addon.id)}
+                                    className="flex items-center gap-3 rounded-[20px] border px-4 py-3 text-left shadow-[0_14px_28px_-24px_rgba(32,50,79,0.18)] transition"
+                                    style={{
+                                      borderColor: isSelected ? `${selectedPdfAccent}88` : "rgba(198,211,230,0.34)",
+                                      background: isSelected
+                                        ? `linear-gradient(180deg, ${selectedPdfTone} 0%, rgba(255,255,255,0.98) 100%)`
+                                        : "rgba(255,255,255,0.86)",
+                                    }}
+                                  >
+                                    <span
+                                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                                      style={{ backgroundColor: categoryMeta.accent }}
+                                    />
+                                    <div className="min-w-0 flex-1">
+                                      <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
+                                        {addon.shortTitle}
+                                      </p>
+                                      <div className="mt-1 flex items-center justify-between gap-3">
+                                        <span className="text-[12px] text-[#6d83a0]">
+                                          {addon.priceLabel}
+                                        </span>
+                                        <span
+                                          className="rounded-full px-3 py-1 text-[10px] font-semibold"
+                                          style={{
+                                            backgroundColor: isSelected
+                                              ? `${selectedPdfAccent}16`
+                                              : "rgba(255,255,255,0.82)",
+                                            color: isSelected ? selectedPdfAccent : "#6c84a2",
+                                          }}
+                                        >
+                                          {isSelected
+                                            ? language === "sr"
+                                              ? "Ukloni"
+                                              : "Remove"
+                                            : language === "sr"
+                                              ? "Dodaj"
+                                              : "Add"}
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <div className="mt-4 rounded-[20px] border border-dashed border-[rgba(187,202,226,0.35)] bg-white/70 px-4 py-5 text-sm leading-6 text-[#6d83a0]">
+                              {language === "sr"
+                                ? "PDF dodaci se prikazuju kada izaberes sveske iz oblasti za koje postoje dodatni materijali."
+                                : "PDF add-ons appear after you choose workbooks from categories with extra materials."}
+                            </div>
+                          )}
+                        </section>
+                      </div>
+
+                      <div className="grid gap-5 lg:sticky lg:top-28 lg:self-start">
+                        <section
+                          className="rounded-[22px] border p-4 shadow-[0_18px_38px_-24px_rgba(32,50,79,0.16)]"
+                          style={{
+                            borderColor: `${activeAccent}26`,
+                            background:
+                              "linear-gradient(180deg, rgba(255,255,255,0.985) 0%, rgba(246,250,255,0.96) 100%)",
+                          }}
+                        >
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7d93af]">
+                            {language === "sr" ? "Tvoja porudzbina" : "Your order"}
+                          </p>
+                          <div className="mt-3 grid gap-2.5 text-sm text-[#4e6483]">
+                            <div className="flex items-center justify-between gap-3 rounded-[16px] bg-white/76 px-3 py-2.5">
+                              <span className="text-[#7388a4]">{language === "sr" ? "Broj svezaka" : "Workbook count"}</span>
+                              <span className="font-semibold text-[#233750]">
+                                {selectedBooks.length
+                                  ? language === "sr"
+                                    ? `${selectedBooks.length} knjiga`
+                                    : `${selectedBooks.length} workbooks`
+                                  : language === "sr"
+                                    ? "Nije izabrano"
+                                    : "Nothing selected"}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between gap-3 rounded-[16px] bg-white/66 px-3 py-2.5">
+                              <span className="text-[#7388a4]">{language === "sr" ? "Izbor" : "Selection"}</span>
+                              <span className="max-w-[65%] text-right font-semibold text-[#233750]">
+                                {selectedBookLabels.length
+                                  ? selectedBookLabels.join(" + ")
+                                  : language === "sr"
+                                    ? "Odaberi sveske"
+                                    : "Choose workbooks"}
+                              </span>
+                            </div>
+                            {hasPdfSelection ? (
+                              <div className="rounded-[16px] bg-white/62 px-3 py-2.5">
+                                <div className="flex items-start justify-between gap-3">
+                                  <span className="text-[#7388a4]">
+                                    {language === "sr" ? "PDF dodaci" : "PDF add-ons"}
+                                  </span>
+                                  <span className="max-w-[68%] text-right font-semibold text-[#233750]">
+                                    {workbookAddonSummary}
+                                  </span>
+                                </div>
+                              </div>
+                            ) : null}
+                            <div className="flex items-center justify-between gap-3 rounded-[16px] bg-white/58 px-3 py-2.5">
+                              <span className="text-[#7388a4]">{language === "sr" ? "Cena" : "Price"}</span>
+                              <span
+                                className="rounded-full px-3 py-1 text-[15px] font-semibold text-[#233750] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]"
+                                style={{ backgroundColor: `${activeAccent}14` }}
+                              >
+                                {selectedBooks.length
+                                  ? workbookTotalPriceLabel
+                                  : language === "sr"
+                                    ? "Izaberi sveske"
+                                    : "Choose workbooks"}
+                              </span>
+                            </div>
+                          </div>
+                        </section>
+
+                        <div>
+                          {(isPdfOnlyCheckout ? isPdfSuccess : isSuccess) ? (
+                            <section
+                              role="status"
+                              aria-live="polite"
+                              className="grid justify-items-center gap-3 rounded-[20px] bg-white/88 px-4 py-6 text-center shadow-[0_12px_28px_-24px_rgba(32,50,79,0.18)]"
+                            >
+                              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ef8eaf,#df7e9f)] text-white">
+                                <Check className="h-7 w-7" />
+                              </div>
+                              <div className="grid gap-1">
+                                <p className="text-base font-semibold text-[#233750]">
+                                  {copy.successTitle}
+                                </p>
+                                <p className="text-sm leading-6 text-[#607693]">
+                                  {copy.successText}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={resetCheckout}
+                                className="inline-flex rounded-full border border-[rgba(187,202,226,0.35)] bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6c84a2]"
+                              >
+                                {copy.successReset}
+                              </button>
+                            </section>
+                          ) : (
+                            <form
+                              onSubmit={handleInquirySubmit}
+                              className="relative overflow-hidden rounded-[24px] border p-4 shadow-[0_22px_50px_-32px_rgba(32,50,79,0.2)]"
+                              style={{
+                                borderColor: `${activeAccent}2c`,
+                                background:
+                                  "linear-gradient(180deg, rgba(255,255,255,0.985) 0%, rgba(248,251,255,0.96) 48%, rgba(255,255,255,0.95) 100%)",
+                              }}
+                            >
+                              <div
+                                className="pointer-events-none absolute inset-x-6 top-0 h-20 rounded-b-[26px] blur-2xl"
+                                style={{ background: `${activeAccent}18` }}
+                              />
+                              <div className="relative">
+                                <h3 className="text-[1.1rem] font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)]">
+                                  {language === "sr" ? "Unesi podatke i posalji upit" : "Enter details and send inquiry"}
+                                </h3>
+                              </div>
+
+                              <div className="relative mt-4 grid gap-3">
+                                <label className="grid gap-2">
+                                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+                                    {copy.fullName}
+                                  </span>
+                                  <input
+                                    type="text"
+                                    value={formValues.parentName}
+                                    onChange={(event) => handleFormValueChange("parentName", event.target.value)}
+                                    placeholder={copy.fullNamePlaceholder}
+                                    className="min-h-13 rounded-[18px] border border-[rgba(198,211,230,0.34)] bg-white/88 px-4 py-3 text-sm text-[#233750] outline-none placeholder:text-[#9aaac0] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] transition focus:shadow-[0_0_0_4px_rgba(223,126,159,0.08)]"
+                                    style={{ caretColor: activeAccent }}
+                                  />
+                                </label>
+
+                                <label className="grid gap-2">
+                                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+                                    {copy.phone}
+                                  </span>
+                                  <input
+                                    type="tel"
+                                    value={formValues.phone}
+                                    onChange={(event) => handleFormValueChange("phone", event.target.value)}
+                                    placeholder={copy.phonePlaceholder}
+                                    className="min-h-13 rounded-[18px] border border-[rgba(198,211,230,0.34)] bg-white/88 px-4 py-3 text-sm text-[#233750] outline-none placeholder:text-[#9aaac0] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] transition focus:shadow-[0_0_0_4px_rgba(223,126,159,0.08)]"
+                                    style={{ caretColor: activeAccent }}
+                                  />
+                                </label>
+
+                                <label className="grid gap-2">
+                                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+                                    {copy.email}
+                                  </span>
+                                  <input
+                                    type="email"
+                                    value={formValues.email}
+                                    onChange={(event) => handleFormValueChange("email", event.target.value)}
+                                    placeholder={copy.emailPlaceholder}
+                                    className="min-h-13 rounded-[18px] border border-[rgba(198,211,230,0.34)] bg-white/88 px-4 py-3 text-sm text-[#233750] outline-none placeholder:text-[#9aaac0] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] transition focus:shadow-[0_0_0_4px_rgba(223,126,159,0.08)]"
+                                    style={{ caretColor: activeAccent }}
+                                  />
+                                </label>
+
+                                <label className="grid gap-2">
+                                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+                                    {copy.address}
+                                  </span>
+                                  <input
+                                    type="text"
+                                    value={formValues.address}
+                                    onChange={(event) => handleFormValueChange("address", event.target.value)}
+                                    placeholder={copy.addressPlaceholder}
+                                    className="min-h-13 rounded-[18px] border border-[rgba(198,211,230,0.34)] bg-white/88 px-4 py-3 text-sm text-[#233750] outline-none placeholder:text-[#9aaac0] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] transition focus:shadow-[0_0_0_4px_rgba(223,126,159,0.08)]"
+                                    style={{ caretColor: activeAccent }}
+                                  />
+                                </label>
+
+                                <button
+                                  type="submit"
+                                  disabled={isSubmitting || selectedBooks.length === 0}
+                                  className="inline-flex min-h-14 items-center justify-center rounded-full px-5 py-3 text-base font-semibold text-white shadow-[0_20px_38px_-20px_rgba(32,50,79,0.24)] transition duration-200 disabled:cursor-not-allowed disabled:opacity-75"
+                                  style={{
+                                    background: `linear-gradient(135deg, ${activeAccent}, #df7e9f)`,
+                                  }}
+                                >
+                                  {isSubmitting ? copy.submitting : language === "sr" ? "Poruci odmah" : "Order now"}
+                                </button>
+
+                                {submitError ? (
+                                  <p className="rounded-[16px] border border-[rgba(180,35,24,0.12)] bg-[rgba(180,35,24,0.04)] px-4 py-3 text-center text-sm leading-6 text-[#b42318]">
+                                    {submitError}
+                                  </p>
+                                ) : null}
+                              </div>
+                            </form>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 rounded-[24px] bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(249,251,255,0.82))] px-1 py-1.5 sm:px-2 lg:hidden lg:bg-transparent lg:px-0 lg:py-0">
                     <div className="grid gap-2.5 lg:grid-cols-[minmax(0,1.5fr)_minmax(20rem,0.9fr)] lg:items-start lg:gap-5">
                       <div className="grid gap-2.5">
                       <section className="hidden rounded-[24px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(250,252,255,0.94))] p-4 shadow-[0_18px_40px_-30px_rgba(32,50,79,0.18)] lg:block">
@@ -2579,7 +2980,7 @@ export function OlovkomISrcemPage({
               <Reveal delay={0.09}>
                 <section
                   id="pdf-dodaci"
-                  className="landing-anchor rounded-[28px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(248,251,255,0.95))] px-3 py-4 shadow-[0_20px_48px_-34px_rgba(32,50,79,0.24)] sm:p-4 lg:px-6 lg:py-6"
+                  className="landing-anchor rounded-[28px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(248,251,255,0.95))] px-3 py-4 shadow-[0_20px_48px_-34px_rgba(32,50,79,0.24)] sm:p-4 lg:hidden lg:px-6 lg:py-6"
                 >
                   <div className="lg:flex lg:items-end lg:justify-between lg:gap-8">
                     <div>
