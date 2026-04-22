@@ -122,4 +122,14 @@ textarea:disabled {
       linear-gradient(90deg, rgba(11, 31, 59, 0.04) 1px, transparent 1px);
     background-size: 32px 32px;
   }
+
+  .landing-anchor {
+    scroll-margin-top: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .landing-anchor {
+      scroll-margin-top: 6.75rem;
+    }
+  }
 }
