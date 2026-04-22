@@ -1394,7 +1394,7 @@ export function OlovkomISrcemPage({
               <Reveal>
                 <section
                   id="pocetna"
-                  className="landing-anchor relative overflow-hidden rounded-[30px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.93),rgba(255,248,246,0.95)_52%,rgba(247,250,255,0.97))] px-4 pb-5 pt-4 text-center shadow-[0_26px_64px_-40px_rgba(32,50,79,0.3)] backdrop-blur-sm lg:px-10 lg:py-10 lg:text-left"
+                  className="landing-anchor relative overflow-hidden rounded-[30px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.93),rgba(255,248,246,0.95)_52%,rgba(247,250,255,0.97))] px-4 pb-5 pt-4 text-center shadow-[0_26px_64px_-40px_rgba(32,50,79,0.3)] backdrop-blur-sm lg:px-10 lg:py-6 lg:text-left"
                 >
                   <div className="pointer-events-none absolute inset-0 rounded-[30px] border-[7px] border-transparent [background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.02))_padding-box,linear-gradient(135deg,rgba(229,121,138,0.5),rgba(255,219,98,0.5),rgba(112,190,124,0.38),rgba(103,171,232,0.5))_border-box]" />
                   <div className="pointer-events-none absolute inset-x-8 top-0 h-28 rounded-b-[34px] bg-[linear-gradient(180deg,rgba(255,255,255,0.72),rgba(255,255,255,0))]" />
@@ -1403,8 +1403,8 @@ export function OlovkomISrcemPage({
                   <div className="pointer-events-none absolute left-1/2 top-16 h-24 w-24 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(112,190,124,0.18),rgba(255,255,255,0))]" />
                   <div className="pointer-events-none absolute -right-8 top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(103,171,232,0.24),rgba(255,255,255,0))]" />
 
-                  <div className="relative grid gap-5 lg:grid-cols-[minmax(30rem,42rem)_minmax(0,1fr)] lg:items-center lg:gap-16">
-                    <div className="relative mx-auto flex h-30 w-30 items-center justify-center rounded-[34px] border border-white/90 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.9))] p-3.5 shadow-[0_22px_46px_-28px_rgba(32,50,79,0.32)] lg:h-[34rem] lg:w-full lg:max-w-[39rem] lg:items-start lg:justify-start lg:rounded-[40px] lg:p-8 lg:shadow-[0_34px_60px_-34px_rgba(32,50,79,0.34)]">
+                  <div className="relative grid gap-5 lg:grid-cols-[minmax(28rem,38rem)_minmax(0,1fr)] lg:items-center lg:gap-12">
+                    <div className="relative mx-auto flex h-30 w-30 items-center justify-center rounded-[34px] border border-white/90 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.9))] p-3.5 shadow-[0_22px_46px_-28px_rgba(32,50,79,0.32)] lg:h-[26rem] lg:w-full lg:max-w-[37rem] lg:items-start lg:justify-start lg:rounded-[40px] lg:p-6 lg:shadow-[0_34px_60px_-34px_rgba(32,50,79,0.34)]">
                       <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-[linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.9),rgba(255,255,255,0))]" />
                       <div
                         className="h-full w-full rounded-[26px] bg-contain bg-center bg-no-repeat lg:hidden lg:rounded-[32px]"
@@ -1421,8 +1421,8 @@ export function OlovkomISrcemPage({
                             {content.brand.badge}
                           </span>
                         </div>
-                        <div className="relative mt-4 h-[30.5rem] w-full">
-                          <div className="absolute left-[1%] top-[16%] w-[58%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
+                        <div className="relative mt-3 h-[22rem] w-full">
+                          <div className="absolute left-[-1%] top-[14%] w-[66%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
                             <Image
                               src={workbookPreviewMap.srpski}
                               alt={language === "sr" ? "Naslovnica sveske srpski jezik" : "Serbian workbook cover"}
@@ -1432,7 +1432,7 @@ export function OlovkomISrcemPage({
                               priority
                             />
                           </div>
-                          <div className="absolute left-[21%] top-[4%] z-10 w-[62%] rounded-[32px] border border-white/85 bg-white/96 p-4 shadow-[0_36px_62px_-30px_rgba(32,50,79,0.28)]">
+                          <div className="absolute left-[18%] top-[0%] z-10 w-[72%] rounded-[32px] border border-white/85 bg-white/96 p-4 shadow-[0_36px_62px_-30px_rgba(32,50,79,0.28)]">
                             <Image
                               src={workbookPreviewMap.matematika}
                               alt={language === "sr" ? "Naslovnica sveske matematika" : "Math workbook cover"}
@@ -1442,7 +1442,7 @@ export function OlovkomISrcemPage({
                               priority
                             />
                           </div>
-                          <div className="absolute right-[1%] top-[17%] w-[58%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
+                          <div className="absolute right-[-1%] top-[14%] w-[66%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
                             <Image
                               src={workbookPreviewMap.svet}
                               alt={language === "sr" ? "Naslovnica sveske svet oko nas" : "World around us workbook cover"}
@@ -1452,7 +1452,7 @@ export function OlovkomISrcemPage({
                               priority
                             />
                           </div>
-                          <div className="absolute bottom-[2%] left-1/2 -translate-x-1/2 rounded-[24px] border border-white/80 bg-[rgba(255,255,255,0.9)] px-5 py-3.5 shadow-[0_22px_40px_-26px_rgba(32,50,79,0.22)]">
+                          <div className="absolute bottom-[1%] left-1/2 -translate-x-1/2 rounded-[24px] border border-white/80 bg-[rgba(255,255,255,0.9)] px-5 py-3 shadow-[0_22px_40px_-26px_rgba(32,50,79,0.22)]">
                             <p className="text-sm font-semibold text-[#233750]">
                               {language === "sr" ? "3 sveske, 1 program" : "3 workbooks, 1 program"}
                             </p>
@@ -1466,15 +1466,15 @@ export function OlovkomISrcemPage({
                         {content.hero.kicker}
                       </span>
 
-                      <h1 className="relative mx-auto mt-5 max-w-[11ch] text-[2.08rem] leading-[0.92] font-semibold tracking-[-0.08em] text-[#21354f] [font-family:var(--font-outfit)] sm:max-w-none sm:text-[2.5rem] lg:mx-0 lg:mt-5 lg:max-w-[11ch] lg:text-[4.35rem] lg:leading-[0.9]">
+                      <h1 className="relative mx-auto mt-5 max-w-[11ch] text-[2.08rem] leading-[0.92] font-semibold tracking-[-0.08em] text-[#21354f] [font-family:var(--font-outfit)] sm:max-w-none sm:text-[2.5rem] lg:mx-0 lg:mt-4 lg:max-w-[11ch] lg:text-[4rem] lg:leading-[0.9]">
                         {content.brand.name}
                       </h1>
 
-                      <p className="relative mx-auto mt-3 max-w-[30rem] text-[0.98rem] leading-[1.28] text-[#5c718f] lg:mx-0 lg:mt-5 lg:max-w-[40rem] lg:text-[1.14rem] lg:leading-8">
+                      <p className="relative mx-auto mt-3 max-w-[30rem] text-[0.98rem] leading-[1.28] text-[#5c718f] lg:mx-0 lg:mt-4 lg:max-w-[38rem] lg:text-[1.08rem] lg:leading-7">
                         {content.hero.description}
                       </p>
 
-                      <div className="mt-7 hidden items-center gap-3.5 lg:flex">
+                      <div className="mt-5 hidden items-center gap-3.5 lg:flex">
                         <a
                           href={orderSectionHref}
                           className="inline-flex min-h-12 items-center justify-center rounded-full bg-[linear-gradient(135deg,#e88db1,#df7e9f)] px-6 text-base font-semibold text-white shadow-[0_24px_38px_-24px_rgba(223,126,159,0.54)]"
