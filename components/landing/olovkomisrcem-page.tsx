@@ -393,14 +393,12 @@ export function OlovkomISrcemPage({
             { href: "#o-programu", label: "O programu" },
             { href: "#sveske", label: "Sveske" },
             { href: "#pdf-dodaci", label: "PDF dodaci" },
-            { href: "#o-nama", label: "O nama" },
             { href: "#kontakt", label: "Kontakt" },
           ]
         : [
             { href: "#o-programu", label: "About program" },
             { href: "#sveske", label: "Workbooks" },
             { href: "#pdf-dodaci", label: "PDF extras" },
-            { href: "#o-nama", label: "About us" },
             { href: "#kontakt", label: "Contact" },
           ],
     [language],
@@ -419,37 +417,6 @@ export function OlovkomISrcemPage({
             "Learning through play, rhythm, and gentle small steps",
             "Supports attention, logic, language, and world awareness",
           ],
-    [language],
-  );
-  const aboutAuthors = useMemo(
-    () =>
-      language === "sr"
-        ? {
-            label: "O nama",
-            title: "Topao autorski pristup iza materijala Olovkom i srcem.",
-            description:
-              "Program je nastao iz zelje da priprema za skolu bude smislena, pregledna i bliska deci. Materijali su osmisljeni tako da roditeljima donesu sigurnost, a deci prijatan osecaj da kroz igru i istrazivanje napreduju svojim tempom.",
-            points: [
-              "Materijali su kreirani kao celina, tako da se oblasti prirodno nadovezuju jedna na drugu.",
-              "Fokus je na mirnoj, strukturisanoj pripremi bez preopterecenja i bez nepotrebnog pritiska.",
-              "Vizuelni identitet, ton i zadaci ostaju blagi, podsticajni i prijatni za zajednicki rad kod kuce.",
-            ],
-            placeholderPrimary: "Mesto za fotografiju autora",
-            placeholderSecondary: "Mesto za dodatnu fotografiju ili timsku sliku",
-          }
-        : {
-            label: "About us",
-            title: "A warm author-led approach behind Olovkom i srcem.",
-            description:
-              "The program was created with the wish to make school preparation feel meaningful, structured, and close to children. The materials are designed to give parents clarity and give children a calm, playful space to grow at their own pace.",
-            points: [
-              "The workbooks are designed as one connected system, so each area supports the next one naturally.",
-              "The focus stays on calm, structured preparation without overload or unnecessary pressure.",
-              "The visual tone and activities remain soft, encouraging, and pleasant for at-home work together.",
-            ],
-            placeholderPrimary: "Author photo placeholder",
-            placeholderSecondary: "Secondary photo or team photo placeholder",
-          },
     [language],
   );
   const packageDesktopSummaries = useMemo(
@@ -1574,14 +1541,14 @@ export function OlovkomISrcemPage({
                         : "All three workbooks belong to the same program and together form a complete school-readiness set."}
                     </p>
                   </div>
-                  <div className="mb-5 hidden flex-col gap-4 text-center lg:flex lg:flex-row lg:items-end lg:justify-between lg:text-left">
+                  <div className="mb-5 hidden items-end justify-between gap-6 lg:flex">
                     <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.16)] bg-[rgba(232,248,238,0.86)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
-                      {language === "sr" ? "Pregled svezaka" : "Workbook preview"}
+                      {language === "sr" ? "Sveske programa" : "Program workbooks"}
                     </span>
-                    <h2 className="mt-1 text-[1.5rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:mr-auto lg:max-w-[12ch] lg:text-[2.15rem]">
-                      {language === "sr" ? "Ovo moras da znas" : "What you should know"}
+                    <h2 className="mt-2 text-[1.5rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[2.15rem]">
+                      {language === "sr" ? "Prelistaj svaku svesku" : "Preview each workbook"}
                     </h2>
-                    <p className="mx-auto max-w-[34rem] text-[12px] leading-5 text-[#6a809d] lg:mx-0 lg:max-w-[28rem] lg:text-[1rem] lg:leading-7">
+                    <p className="hidden max-w-[26rem] text-right text-[0.98rem] leading-7 text-[#6a809d]">
                       {language === "sr"
                         ? "Sve tri sveske pripadaju istom programu i zajedno čine zaokruženu pripremu za školu. Zavirite u prve tri strane."
                         : "All three workbooks belong to the same program and together form a complete school-readiness set."}
@@ -1734,12 +1701,12 @@ export function OlovkomISrcemPage({
                         <div className="flex items-end justify-between gap-4">
                           <div>
                             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
-                              {language === "sr" ? "Brz pregled ponude" : "Quick offer overview"}
+                              {language === "sr" ? "Cenovnik paketa" : "Package pricing"}
                             </p>
                             <h3 className="mt-2 text-[1.35rem] font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
                               {language === "sr"
-                                ? "Lak izbor paketa za desktop pregled"
-                                : "A clearer package comparison for desktop"}
+                                ? "Izaberi paket i odmah vidi ukupnu cenu"
+                                : "Choose a package and see the total right away"}
                             </h3>
                           </div>
                           <a
@@ -1825,7 +1792,7 @@ export function OlovkomISrcemPage({
                       </section>
 
                       {currentStep === 1 ? (
-                      <section className="rounded-[20px] bg-white/78 p-3.5 shadow-[0_12px_28px_-24px_rgba(32,50,79,0.18)] sm:p-4">
+                      <section className="rounded-[20px] bg-white/78 p-3.5 shadow-[0_12px_28px_-24px_rgba(32,50,79,0.18)] sm:p-4 lg:hidden">
                         <div className="flex items-center justify-between gap-3">
                           <div>
                             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
@@ -1930,9 +1897,11 @@ export function OlovkomISrcemPage({
                     </section>
                       ) : null}
 
-                    {selectedPackage && currentStep === 2 ? (
+                    {selectedPackage ? (
                       <section
-                        className="relative overflow-hidden rounded-[24px] border p-3.5 shadow-[0_22px_52px_-32px_rgba(32,50,79,0.24)] sm:p-4"
+                        className={`relative overflow-hidden rounded-[24px] border p-3.5 shadow-[0_22px_52px_-32px_rgba(32,50,79,0.24)] sm:p-4 ${
+                          currentStep === 2 ? "block" : "hidden lg:block"
+                        }`}
                         style={{
                           borderColor: `${selectedPackage.accent}33`,
                           background:
@@ -2308,31 +2277,6 @@ export function OlovkomISrcemPage({
 
                       </div>
                       <div className="grid gap-2.5 lg:sticky lg:top-28">
-                    {!(selectedPackage || hasPdfSelection) ? (
-                      <section className="hidden rounded-[22px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(246,250,255,0.96))] p-4 shadow-[0_18px_38px_-24px_rgba(32,50,79,0.16)] lg:block">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7d93af]">
-                          {language === "sr" ? "Kako porucivanje funkcionise" : "How ordering works"}
-                        </p>
-                        <div className="mt-3 grid gap-3 text-sm leading-6 text-[#607693]">
-                          <div className="rounded-[16px] bg-white/76 px-4 py-3">
-                            {language === "sr"
-                              ? "1. Pregledaj pakete i klikni na onaj koji ti najvise odgovara."
-                              : "1. Review the packages and click the one that fits you best."}
-                          </div>
-                          <div className="rounded-[16px] bg-white/70 px-4 py-3">
-                            {language === "sr"
-                              ? "2. Izaberi jednu ili vise svezaka i po zelji dodaj PDF materijale."
-                              : "2. Choose one or more workbooks and optionally add PDF materials."}
-                          </div>
-                          <div className="rounded-[16px] bg-white/64 px-4 py-3">
-                            {language === "sr"
-                              ? "3. Ostavi podatke i porudzbina odmah ide na email."
-                              : "3. Leave your details and the inquiry is sent immediately by email."}
-                          </div>
-                        </div>
-                      </section>
-                    ) : null}
-                    {selectedPackage || hasPdfSelection ? (
                       <section
                         className="rounded-[22px] border p-3.5 shadow-[0_18px_38px_-24px_rgba(32,50,79,0.16)] sm:p-4"
                         style={{
@@ -2345,22 +2289,24 @@ export function OlovkomISrcemPage({
                           {language === "sr" ? "Tvoja porudzbina" : "Your order"}
                         </p>
                         <div className="mt-3 grid gap-2.5 text-sm text-[#4e6483]">
-                          {selectedPackage ? (
-                            <>
-                              <div className="flex items-center justify-between gap-3 rounded-[16px] bg-white/76 px-3 py-2.5">
-                                <span className="text-[#7388a4]">
-                                  {language === "sr" ? "Paket" : "Package"}
-                                </span>
-                                <span className="font-semibold text-[#233750]">{currentOrderLabel}</span>
-                              </div>
-                              <div className="flex items-center justify-between gap-3 rounded-[16px] bg-white/66 px-3 py-2.5">
-                                <span className="text-[#7388a4]">{language === "sr" ? "Izbor" : "Selection"}</span>
-                                <span className="max-w-[65%] text-right font-semibold text-[#233750]">
-                                  {summaryChoice}
-                                </span>
-                              </div>
-                            </>
-                          ) : null}
+                          <div className="flex items-center justify-between gap-3 rounded-[16px] bg-white/76 px-3 py-2.5">
+                            <span className="text-[#7388a4]">
+                              {language === "sr" ? "Paket" : "Package"}
+                            </span>
+                            <span className="font-semibold text-[#233750]">
+                              {currentOrderLabel ?? (language === "sr" ? "Izaberi paket" : "Choose package")}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between gap-3 rounded-[16px] bg-white/66 px-3 py-2.5">
+                            <span className="text-[#7388a4]">{language === "sr" ? "Izbor" : "Selection"}</span>
+                            <span className="max-w-[65%] text-right font-semibold text-[#233750]">
+                              {selectedPackage
+                                ? summaryChoice
+                                : language === "sr"
+                                  ? "Odaberi sveske"
+                                  : "Choose workbooks"}
+                            </span>
+                          </div>
                           {hasPdfSelection ? (
                             <div className="rounded-[16px] bg-white/62 px-3 py-2.5">
                               <div className="flex items-start justify-between gap-3">
@@ -2404,15 +2350,22 @@ export function OlovkomISrcemPage({
                               className="rounded-full px-3 py-1 text-[15px] font-semibold text-[#233750] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]"
                               style={{ backgroundColor: `${activeAccent}14` }}
                             >
-                              {selectedPackage ? workbookTotalPriceLabel : pdfSummaryPrice}
+                              {selectedPackage
+                                ? workbookTotalPriceLabel
+                                : hasPdfSelection
+                                  ? pdfSummaryPrice
+                                  : language === "sr"
+                                    ? "Izaberi paket"
+                                    : "Choose package"}
                             </span>
                           </div>
                         </div>
                       </section>
-                    ) : null}
 
-                    {(selectedPackage || hasPdfSelection) && currentStep === 3 ? (
-                      <div ref={checkoutDetailsRef}>
+                      <div
+                        ref={checkoutDetailsRef}
+                        className={currentStep === 3 ? "block" : "hidden lg:block"}
+                      >
                       {(isPdfOnlyCheckout ? isPdfSuccess : isSuccess) ? (
                         <section
                           role="status"
@@ -2474,27 +2427,35 @@ export function OlovkomISrcemPage({
                                 {language === "sr" ? "Unesi podatke" : "Enter details"}
                               </h3>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setCurrentStep(isPdfOnlyCheckout ? 1 : 2);
-                                setSubmitError("");
-                                setPdfError("");
-                              }}
-                              className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-sm"
-                              style={{
-                                borderColor: `${activeAccent}38`,
-                                backgroundColor: `${activeAccent}12`,
-                                color: activeAccent,
-                                boxShadow: `0 12px 28px -22px ${activeAccent}5c, inset 0 1px 0 rgba(255,255,255,0.75)`,
-                              }}
-                            >
-                              <ArrowLeft className="h-3.5 w-3.5" />
-                              {copy.changeSelection}
-                            </button>
+                            {selectedPackage || hasPdfSelection ? (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setCurrentStep(isPdfOnlyCheckout ? 1 : 2);
+                                  setSubmitError("");
+                                  setPdfError("");
+                                }}
+                                className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-sm"
+                                style={{
+                                  borderColor: `${activeAccent}38`,
+                                  backgroundColor: `${activeAccent}12`,
+                                  color: activeAccent,
+                                  boxShadow: `0 12px 28px -22px ${activeAccent}5c, inset 0 1px 0 rgba(255,255,255,0.75)`,
+                                }}
+                              >
+                                <ArrowLeft className="h-3.5 w-3.5" />
+                                {copy.changeSelection}
+                              </button>
+                            ) : null}
                           </div>
 
-                          <div className={`relative mt-4 grid gap-3 ${currentStep < 3 ? "pointer-events-none opacity-55" : ""}`}>
+                          <div
+                            className={`relative mt-4 grid gap-3 ${
+                              currentStep < 3
+                                ? "pointer-events-none opacity-55 lg:pointer-events-auto lg:opacity-100"
+                                : ""
+                            }`}
+                          >
                             <label className="grid gap-2">
                               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
                                 {copy.fullName}
@@ -2609,7 +2570,6 @@ export function OlovkomISrcemPage({
                         </form>
                       )}
                       </div>
-                    ) : null}
                       </div>
                   </div>
                 </div>
@@ -2901,57 +2861,6 @@ export function OlovkomISrcemPage({
                       {copy.pdfOrderButton}
                       <ArrowRight className="h-4 w-4" />
                     </button>
-                  </div>
-                </section>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <section
-                  id="o-nama"
-                  className="landing-anchor hidden rounded-[30px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(255,249,252,0.95))] px-4 py-5 shadow-[0_22px_54px_-36px_rgba(32,50,79,0.24)] lg:block lg:px-6 lg:py-6"
-                >
-                  <div className="grid gap-6 lg:grid-cols-[minmax(18rem,0.78fr)_minmax(0,1.12fr)] lg:items-center">
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <div className="rounded-[26px] border border-dashed border-[rgba(223,126,159,0.32)] bg-[linear-gradient(180deg,rgba(255,242,247,0.92),rgba(255,255,255,0.9))] p-4 text-center shadow-[0_18px_36px_-30px_rgba(32,50,79,0.18)]">
-                        <div className="mx-auto flex aspect-[4/5] w-full max-w-[12rem] items-center justify-center rounded-[22px] border border-white/80 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.96),rgba(249,221,230,0.72))] text-[1.8rem] font-semibold tracking-[-0.06em] text-[#d67fa1] [font-family:var(--font-outfit)]">
-                          OI
-                        </div>
-                        <p className="mt-3 text-[12px] leading-5 text-[#6a809d]">
-                          {aboutAuthors.placeholderPrimary}
-                        </p>
-                      </div>
-                      <div className="rounded-[26px] border border-dashed border-[rgba(103,171,232,0.3)] bg-[linear-gradient(180deg,rgba(240,247,255,0.94),rgba(255,255,255,0.9))] p-4 text-center shadow-[0_18px_36px_-30px_rgba(32,50,79,0.18)]">
-                        <div className="mx-auto flex aspect-[4/5] w-full max-w-[12rem] items-center justify-center rounded-[22px] border border-white/80 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.96),rgba(220,238,255,0.74))] text-[1.2rem] font-semibold tracking-[-0.04em] text-[#6b9dd0] [font-family:var(--font-outfit)]">
-                          {language === "sr" ? "Tvoj tim" : "Your team"}
-                        </div>
-                        <p className="mt-3 text-[12px] leading-5 text-[#6a809d]">
-                          {aboutAuthors.placeholderSecondary}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#91a3bb]">
-                        {aboutAuthors.label}
-                      </p>
-                      <h2 className="mt-2 text-[1.6rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:max-w-[14ch] lg:text-[2.1rem]">
-                        {aboutAuthors.title}
-                      </h2>
-                      <p className="mt-3 max-w-[40rem] text-sm leading-6 text-[#607693]">
-                        {aboutAuthors.description}
-                      </p>
-
-                      <div className="mt-5 grid gap-3">
-                        {aboutAuthors.points.map((point) => (
-                          <div
-                            key={point}
-                            className="rounded-[20px] border border-white/80 bg-white/82 px-4 py-3 text-sm leading-6 text-[#607693] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.16)]"
-                          >
-                            {point}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
                   </div>
                 </section>
               </Reveal>
