@@ -1411,8 +1411,8 @@ export function OlovkomISrcemPage({
                         style={{ backgroundImage: `url("${logoUrl}")` }}
                         aria-label={content.brand.name}
                       />
-                      <div className="hidden h-full lg:block">
-                        <div className="inline-flex items-center gap-3 rounded-full border border-white/80 bg-white/86 px-4 py-2 shadow-[0_18px_40px_-30px_rgba(32,50,79,0.2)]">
+                      <div className="hidden h-full lg:flex lg:flex-col lg:items-center">
+                        <div className="inline-flex items-center justify-center gap-3 rounded-full border border-white/80 bg-white/86 px-4 py-2 text-center shadow-[0_18px_40px_-30px_rgba(32,50,79,0.2)]">
                           <span
                             className="h-12 w-12 rounded-full border border-white/80 bg-cover bg-center bg-no-repeat"
                             style={{ backgroundImage: `url("${logoUrl}")` }}
@@ -1421,8 +1421,8 @@ export function OlovkomISrcemPage({
                             {content.brand.badge}
                           </span>
                         </div>
-                        <div className="relative mt-3 h-[22rem] w-full">
-                          <div className="absolute left-[-1%] top-[14%] w-[66%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
+                        <div className="relative mt-3 h-[22rem] w-full max-w-[31rem]">
+                          <div className="absolute left-[2%] top-[13%] w-[70%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
                             <Image
                               src={workbookPreviewMap.srpski}
                               alt={language === "sr" ? "Naslovnica sveske srpski jezik" : "Serbian workbook cover"}
@@ -1432,7 +1432,7 @@ export function OlovkomISrcemPage({
                               priority
                             />
                           </div>
-                          <div className="absolute left-[18%] top-[0%] z-10 w-[72%] rounded-[32px] border border-white/85 bg-white/96 p-4 shadow-[0_36px_62px_-30px_rgba(32,50,79,0.28)]">
+                          <div className="absolute left-1/2 top-[0%] z-10 w-[76%] -translate-x-1/2 rounded-[32px] border border-white/85 bg-white/96 p-4 shadow-[0_36px_62px_-30px_rgba(32,50,79,0.28)]">
                             <Image
                               src={workbookPreviewMap.matematika}
                               alt={language === "sr" ? "Naslovnica sveske matematika" : "Math workbook cover"}
@@ -1442,7 +1442,7 @@ export function OlovkomISrcemPage({
                               priority
                             />
                           </div>
-                          <div className="absolute right-[-1%] top-[14%] w-[66%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
+                          <div className="absolute right-[2%] top-[13%] w-[70%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
                             <Image
                               src={workbookPreviewMap.svet}
                               alt={language === "sr" ? "Naslovnica sveske svet oko nas" : "World around us workbook cover"}
@@ -1451,11 +1451,6 @@ export function OlovkomISrcemPage({
                               className="block h-auto w-full rounded-[22px] object-cover object-center"
                               priority
                             />
-                          </div>
-                          <div className="absolute bottom-[1%] left-1/2 -translate-x-1/2 rounded-[24px] border border-white/80 bg-[rgba(255,255,255,0.9)] px-5 py-3 shadow-[0_22px_40px_-26px_rgba(32,50,79,0.22)]">
-                            <p className="text-sm font-semibold text-[#233750]">
-                              {language === "sr" ? "3 sveske, 1 program" : "3 workbooks, 1 program"}
-                            </p>
                           </div>
                         </div>
                       </div>
