@@ -1410,7 +1410,7 @@ export function OlovkomISrcemPage({
                         style={{ backgroundImage: `url("${logoUrl}")` }}
                         aria-label={content.brand.name}
                       />
-                      <div className="hidden lg:block">
+                      <div className="hidden h-full lg:block">
                         <div className="inline-flex items-center gap-3 rounded-full border border-white/80 bg-white/86 px-4 py-2 shadow-[0_18px_40px_-30px_rgba(32,50,79,0.2)]">
                           <span
                             className="h-12 w-12 rounded-full border border-white/80 bg-cover bg-center bg-no-repeat"
@@ -1420,26 +1420,26 @@ export function OlovkomISrcemPage({
                             {content.brand.badge}
                           </span>
                         </div>
-                        <div className="relative mt-6 h-[27rem]">
-                          <div className="absolute left-[1%] top-[14%] w-[49%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3 shadow-[0_28px_50px_-26px_rgba(32,50,79,0.24)]">
+                        <div className="relative mt-4 h-[29rem] w-full">
+                          <div className="absolute left-[3%] top-[18%] w-[54%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
                             <div
                               className="aspect-[0.78] w-full rounded-[22px] bg-cover bg-center bg-no-repeat"
                               style={{ backgroundImage: `url("${workbookPreviewMap.srpski}")` }}
                             />
                           </div>
-                          <div className="absolute left-[24%] top-[2%] z-10 w-[54%] rounded-[32px] border border-white/85 bg-white/96 p-3.5 shadow-[0_34px_58px_-28px_rgba(32,50,79,0.26)]">
+                          <div className="absolute left-[23%] top-[6%] z-10 w-[58%] rounded-[32px] border border-white/85 bg-white/96 p-4 shadow-[0_36px_62px_-30px_rgba(32,50,79,0.28)]">
                             <div
                               className="aspect-[0.78] w-full rounded-[24px] bg-cover bg-center bg-no-repeat"
                               style={{ backgroundImage: `url("${workbookPreviewMap.matematika}")` }}
                             />
                           </div>
-                          <div className="absolute right-[1%] top-[16%] w-[49%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3 shadow-[0_28px_50px_-26px_rgba(32,50,79,0.24)]">
+                          <div className="absolute right-[3%] top-[19%] w-[54%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
                             <div
                               className="aspect-[0.78] w-full rounded-[22px] bg-cover bg-center bg-no-repeat"
                               style={{ backgroundImage: `url("${workbookPreviewMap.svet}")` }}
                             />
                           </div>
-                          <div className="absolute bottom-[3%] left-1/2 -translate-x-1/2 rounded-[24px] border border-white/80 bg-[rgba(255,255,255,0.9)] px-5 py-3.5 shadow-[0_22px_40px_-26px_rgba(32,50,79,0.22)]">
+                          <div className="absolute bottom-[2%] left-1/2 -translate-x-1/2 rounded-[24px] border border-white/80 bg-[rgba(255,255,255,0.9)] px-5 py-3.5 shadow-[0_22px_40px_-26px_rgba(32,50,79,0.22)]">
                             <p className="text-sm font-semibold text-[#233750]">
                               {language === "sr" ? "3 sveske, 1 program" : "3 workbooks, 1 program"}
                             </p>
