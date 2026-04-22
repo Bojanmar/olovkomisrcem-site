@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, Check, Mail } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
@@ -1420,23 +1421,35 @@ export function OlovkomISrcemPage({
                             {content.brand.badge}
                           </span>
                         </div>
-                        <div className="relative mt-4 h-[29rem] w-full">
-                          <div className="absolute left-[3%] top-[18%] w-[54%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
-                            <div
-                              className="aspect-[0.78] w-full rounded-[22px] bg-cover bg-center bg-no-repeat"
-                              style={{ backgroundImage: `url("${workbookPreviewMap.srpski}")` }}
+                        <div className="relative mt-4 h-[30.5rem] w-full">
+                          <div className="absolute left-[1%] top-[16%] w-[58%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
+                            <Image
+                              src={workbookPreviewMap.srpski}
+                              alt={language === "sr" ? "Naslovnica sveske srpski jezik" : "Serbian workbook cover"}
+                              width={720}
+                              height={920}
+                              className="block h-auto w-full rounded-[22px] object-cover object-center"
+                              priority
                             />
                           </div>
-                          <div className="absolute left-[23%] top-[6%] z-10 w-[58%] rounded-[32px] border border-white/85 bg-white/96 p-4 shadow-[0_36px_62px_-30px_rgba(32,50,79,0.28)]">
-                            <div
-                              className="aspect-[0.78] w-full rounded-[24px] bg-cover bg-center bg-no-repeat"
-                              style={{ backgroundImage: `url("${workbookPreviewMap.matematika}")` }}
+                          <div className="absolute left-[21%] top-[4%] z-10 w-[62%] rounded-[32px] border border-white/85 bg-white/96 p-4 shadow-[0_36px_62px_-30px_rgba(32,50,79,0.28)]">
+                            <Image
+                              src={workbookPreviewMap.matematika}
+                              alt={language === "sr" ? "Naslovnica sveske matematika" : "Math workbook cover"}
+                              width={720}
+                              height={920}
+                              className="block h-auto w-full rounded-[24px] object-cover object-center"
+                              priority
                             />
                           </div>
-                          <div className="absolute right-[3%] top-[19%] w-[54%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
-                            <div
-                              className="aspect-[0.78] w-full rounded-[22px] bg-cover bg-center bg-no-repeat"
-                              style={{ backgroundImage: `url("${workbookPreviewMap.svet}")` }}
+                          <div className="absolute right-[1%] top-[17%] w-[58%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
+                            <Image
+                              src={workbookPreviewMap.svet}
+                              alt={language === "sr" ? "Naslovnica sveske svet oko nas" : "World around us workbook cover"}
+                              width={720}
+                              height={920}
+                              className="block h-auto w-full rounded-[22px] object-cover object-center"
+                              priority
                             />
                           </div>
                           <div className="absolute bottom-[2%] left-1/2 -translate-x-1/2 rounded-[24px] border border-white/80 bg-[rgba(255,255,255,0.9)] px-5 py-3.5 shadow-[0_22px_40px_-26px_rgba(32,50,79,0.22)]">
