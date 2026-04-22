@@ -452,6 +452,27 @@ export function OlovkomISrcemPage({
           },
     [language],
   );
+  const packageDesktopSummaries = useMemo(
+    () =>
+      language === "sr"
+        ? {
+            single:
+              "Idealno ako zelis da krenes od jedne oblasti i vidis sta detetu trenutno najvise prija.",
+            double:
+              "Najbolji balans za roditelje koji zele konkretniju pripremu, ali i dalje jednostavan izbor.",
+            full:
+              "Najpotpuniji paket za porodice koje zele zaokruzen program bez dodatnog kombinovanja.",
+          }
+        : {
+            single:
+              "Ideal if you want to begin with one area and see what your child responds to best right now.",
+            double:
+              "The clearest balance for parents who want a fuller preparation path with an easy decision.",
+            full:
+              "The most complete package for families who want the full program without extra combining.",
+          },
+    [language],
+  );
   const contactLabel = language === "sr" ? "Kontakt" : "Contact";
   const instagramUrl = siteConfig.instagramUrl || content.brand.instagramUrl;
 
@@ -1341,7 +1362,7 @@ export function OlovkomISrcemPage({
     >
       <header className="sticky top-0 z-40 hidden border-b border-white/50 bg-[rgba(255,253,251,0.78)] backdrop-blur-xl lg:block">
         <div className="container-shell">
-          <div className="mx-auto flex max-w-[78rem] items-center justify-between gap-6 py-3">
+          <div className="mx-auto flex max-w-[92rem] items-center justify-between gap-8 py-3.5 xl:max-w-[98rem]">
             <a
               href="#pocetna"
               className="inline-flex items-center gap-3 rounded-full border border-white/70 bg-white/72 px-3 py-2 shadow-[0_18px_38px_-30px_rgba(32,50,79,0.24)]"
@@ -1356,12 +1377,12 @@ export function OlovkomISrcemPage({
               </span>
             </a>
 
-            <nav aria-label="Primary" className="flex items-center gap-1">
+            <nav aria-label="Primary" className="flex items-center gap-1.5">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="rounded-full px-3 py-2 text-sm font-semibold text-[#667c99] hover:bg-white/70 hover:text-[#233750]"
+                  className="rounded-full px-3.5 py-2 text-sm font-semibold text-[#667c99] hover:bg-white/70 hover:text-[#233750]"
                 >
                   {item.label}
                 </a>
@@ -1370,7 +1391,7 @@ export function OlovkomISrcemPage({
 
             <a
               href={orderSectionHref}
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[linear-gradient(135deg,#e88db1,#df7e9f)] px-6 text-base font-semibold text-white shadow-[0_22px_38px_-24px_rgba(223,126,159,0.54)]"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[linear-gradient(135deg,#e88db1,#df7e9f)] px-7 text-base font-semibold text-white shadow-[0_22px_38px_-24px_rgba(223,126,159,0.54)]"
             >
               {language === "sr" ? "Poruci" : "Order"}
             </a>
@@ -1379,7 +1400,7 @@ export function OlovkomISrcemPage({
       </header>
 
       <div className="container-shell py-4 sm:py-6 lg:py-8">
-        <div className="mx-auto max-w-[50rem] lg:max-w-[78rem]">
+        <div className="mx-auto max-w-[50rem] lg:max-w-[92rem] xl:max-w-[98rem]">
           <div className="relative overflow-hidden rounded-[36px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(255,249,250,0.96))] px-3 py-4 shadow-[0_28px_90px_-54px_rgba(32,50,79,0.36)] sm:p-5 lg:px-7 lg:py-7">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(circle_at_top_left,rgba(249,221,230,0.94),transparent_42%),radial-gradient(circle_at_top_right,rgba(220,238,255,0.84),transparent_38%)]" />
 
@@ -1387,7 +1408,7 @@ export function OlovkomISrcemPage({
               <Reveal>
                 <section
                   id="pocetna"
-                  className="landing-anchor relative overflow-hidden rounded-[30px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.93),rgba(255,248,246,0.95)_52%,rgba(247,250,255,0.97))] px-4 pb-5 pt-4 text-center shadow-[0_26px_64px_-40px_rgba(32,50,79,0.3)] backdrop-blur-sm lg:px-8 lg:py-8 lg:text-left"
+                  className="landing-anchor relative overflow-hidden rounded-[30px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.93),rgba(255,248,246,0.95)_52%,rgba(247,250,255,0.97))] px-4 pb-5 pt-4 text-center shadow-[0_26px_64px_-40px_rgba(32,50,79,0.3)] backdrop-blur-sm lg:px-10 lg:py-10 lg:text-left"
                 >
                   <div className="pointer-events-none absolute inset-0 rounded-[30px] border-[7px] border-transparent [background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.02))_padding-box,linear-gradient(135deg,rgba(229,121,138,0.5),rgba(255,219,98,0.5),rgba(112,190,124,0.38),rgba(103,171,232,0.5))_border-box]" />
                   <div className="pointer-events-none absolute inset-x-8 top-0 h-28 rounded-b-[34px] bg-[linear-gradient(180deg,rgba(255,255,255,0.72),rgba(255,255,255,0))]" />
@@ -1396,14 +1417,55 @@ export function OlovkomISrcemPage({
                   <div className="pointer-events-none absolute left-1/2 top-16 h-24 w-24 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(112,190,124,0.18),rgba(255,255,255,0))]" />
                   <div className="pointer-events-none absolute -right-8 top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(103,171,232,0.24),rgba(255,255,255,0))]" />
 
-                  <div className="relative grid gap-5 lg:grid-cols-[minmax(15rem,18rem)_minmax(0,1fr)] lg:items-center lg:gap-10">
-                    <div className="relative mx-auto flex h-30 w-30 items-center justify-center rounded-[34px] border border-white/90 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.9))] p-3.5 shadow-[0_22px_46px_-28px_rgba(32,50,79,0.32)] lg:h-52 lg:w-52 lg:rounded-[40px] lg:p-5 lg:shadow-[0_34px_60px_-34px_rgba(32,50,79,0.34)]">
+                  <div className="relative grid gap-5 lg:grid-cols-[minmax(24rem,32rem)_minmax(0,1fr)] lg:items-center lg:gap-14">
+                    <div className="relative mx-auto flex h-30 w-30 items-center justify-center rounded-[34px] border border-white/90 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.9))] p-3.5 shadow-[0_22px_46px_-28px_rgba(32,50,79,0.32)] lg:h-[28rem] lg:w-full lg:max-w-[31rem] lg:items-start lg:justify-start lg:rounded-[40px] lg:p-6 lg:shadow-[0_34px_60px_-34px_rgba(32,50,79,0.34)]">
                       <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-[linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.9),rgba(255,255,255,0))]" />
                       <div
-                        className="h-full w-full rounded-[26px] bg-contain bg-center bg-no-repeat lg:rounded-[32px]"
+                        className="h-full w-full rounded-[26px] bg-contain bg-center bg-no-repeat lg:hidden lg:rounded-[32px]"
                         style={{ backgroundImage: `url("${logoUrl}")` }}
                         aria-label={content.brand.name}
                       />
+                      <div className="hidden lg:block">
+                        <div className="inline-flex items-center gap-3 rounded-full border border-white/80 bg-white/86 px-4 py-2 shadow-[0_18px_40px_-30px_rgba(32,50,79,0.2)]">
+                          <span
+                            className="h-12 w-12 rounded-full border border-white/80 bg-cover bg-center bg-no-repeat"
+                            style={{ backgroundImage: `url("${logoUrl}")` }}
+                          />
+                          <span className="text-sm font-semibold tracking-[-0.03em] text-[#233750]">
+                            {content.brand.badge}
+                          </span>
+                        </div>
+                        <div className="relative mt-7 h-[20rem]">
+                          <div className="absolute left-0 top-8 w-[40%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-2 shadow-[0_28px_50px_-26px_rgba(32,50,79,0.24)]">
+                            <div
+                              className="aspect-[0.78] w-full rounded-[22px] bg-cover bg-center bg-no-repeat"
+                              style={{ backgroundImage: `url("${workbookPreviewMap.srpski}")` }}
+                            />
+                          </div>
+                          <div className="absolute left-[26%] top-0 z-10 w-[44%] rounded-[30px] border border-white/85 bg-white/96 p-2.5 shadow-[0_34px_58px_-28px_rgba(32,50,79,0.26)]">
+                            <div
+                              className="aspect-[0.78] w-full rounded-[24px] bg-cover bg-center bg-no-repeat"
+                              style={{ backgroundImage: `url("${workbookPreviewMap.matematika}")` }}
+                            />
+                          </div>
+                          <div className="absolute right-0 top-10 w-[40%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-2 shadow-[0_28px_50px_-26px_rgba(32,50,79,0.24)]">
+                            <div
+                              className="aspect-[0.78] w-full rounded-[22px] bg-cover bg-center bg-no-repeat"
+                              style={{ backgroundImage: `url("${workbookPreviewMap.svet}")` }}
+                            />
+                          </div>
+                          <div className="absolute bottom-0 left-[14%] rounded-[24px] border border-white/80 bg-[rgba(255,255,255,0.9)] px-4 py-3 shadow-[0_22px_40px_-26px_rgba(32,50,79,0.22)]">
+                            <p className="text-sm font-semibold text-[#233750]">
+                              {language === "sr" ? "3 sveske, 1 program" : "3 workbooks, 1 program"}
+                            </p>
+                            <p className="mt-1 max-w-[15rem] text-[13px] leading-5 text-[#607693]">
+                              {language === "sr"
+                                ? "Jasan i topao put kroz pripremu za skolu, sa preglednim izborom paketa."
+                                : "A warm, clear path into school readiness with an easy package overview."}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
 
                     <div className="relative">
@@ -1411,35 +1473,35 @@ export function OlovkomISrcemPage({
                         {content.hero.kicker}
                       </span>
 
-                      <h1 className="relative mx-auto mt-5 max-w-[11ch] text-[2.08rem] leading-[0.92] font-semibold tracking-[-0.08em] text-[#21354f] [font-family:var(--font-outfit)] sm:max-w-none sm:text-[2.5rem] lg:mx-0 lg:mt-4 lg:max-w-[12ch] lg:text-[4rem]">
+                      <h1 className="relative mx-auto mt-5 max-w-[11ch] text-[2.08rem] leading-[0.92] font-semibold tracking-[-0.08em] text-[#21354f] [font-family:var(--font-outfit)] sm:max-w-none sm:text-[2.5rem] lg:mx-0 lg:mt-5 lg:max-w-[11ch] lg:text-[4.35rem] lg:leading-[0.9]">
                         {content.brand.name}
                       </h1>
 
-                      <p className="relative mx-auto mt-3 max-w-[30rem] text-[0.98rem] leading-[1.28] text-[#5c718f] lg:mx-0 lg:mt-4 lg:max-w-[36rem] lg:text-[1.08rem] lg:leading-7">
+                      <p className="relative mx-auto mt-3 max-w-[30rem] text-[0.98rem] leading-[1.28] text-[#5c718f] lg:mx-0 lg:mt-5 lg:max-w-[40rem] lg:text-[1.14rem] lg:leading-8">
                         {content.hero.description}
                       </p>
 
-                      <div className="mt-5 hidden flex-wrap gap-2 lg:flex">
+                      <div className="mt-6 hidden flex-wrap gap-2.5 lg:flex">
                         {content.hero.details.map((detail) => (
                           <span
                             key={detail}
-                            className="rounded-full border border-white/80 bg-white/78 px-3.5 py-2 text-sm font-semibold text-[#607693] shadow-[0_18px_38px_-30px_rgba(32,50,79,0.18)]"
+                            className="rounded-full border border-white/80 bg-white/78 px-4 py-2.5 text-[0.95rem] font-semibold text-[#607693] shadow-[0_18px_38px_-30px_rgba(32,50,79,0.18)]"
                           >
                             {detail}
                           </span>
                         ))}
                       </div>
 
-                      <div className="mt-6 hidden items-center gap-3 lg:flex">
+                      <div className="mt-7 hidden items-center gap-3.5 lg:flex">
                         <a
                           href={orderSectionHref}
-                          className="inline-flex min-h-11 items-center justify-center rounded-full bg-[linear-gradient(135deg,#e88db1,#df7e9f)] px-5 text-sm font-semibold text-white shadow-[0_20px_36px_-24px_rgba(223,126,159,0.54)]"
+                          className="inline-flex min-h-12 items-center justify-center rounded-full bg-[linear-gradient(135deg,#e88db1,#df7e9f)] px-6 text-base font-semibold text-white shadow-[0_24px_38px_-24px_rgba(223,126,159,0.54)]"
                         >
                           {content.hero.primaryCta}
                         </a>
                         <a
                           href="#kontakt"
-                          className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/80 bg-white/82 px-5 text-sm font-semibold text-[#5f7899] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.2)]"
+                          className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/80 bg-white/82 px-6 text-base font-semibold text-[#5f7899] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.2)]"
                         >
                           {content.hero.secondaryCta}
                         </a>
@@ -1512,14 +1574,14 @@ export function OlovkomISrcemPage({
                         : "All three workbooks belong to the same program and together form a complete school-readiness set."}
                     </p>
                   </div>
-                  <div className="mb-4 hidden flex-col gap-3 text-center lg:flex lg:flex-row lg:items-end lg:justify-between lg:text-left">
-                    <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
-                      {content.hero.kicker}
+                  <div className="mb-5 hidden flex-col gap-4 text-center lg:flex lg:flex-row lg:items-end lg:justify-between lg:text-left">
+                    <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.16)] bg-[rgba(232,248,238,0.86)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
+                      {language === "sr" ? "Pregled svezaka" : "Workbook preview"}
                     </span>
-                    <h2 className="mt-1 text-[1.5rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:mr-auto lg:text-[2rem]">
+                    <h2 className="mt-1 text-[1.5rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:mr-auto lg:max-w-[12ch] lg:text-[2.15rem]">
                       {language === "sr" ? "Ovo moras da znas" : "What you should know"}
                     </h2>
-                    <p className="mx-auto max-w-[34rem] text-[12px] leading-5 text-[#6a809d] lg:mx-0 lg:max-w-[32rem] lg:text-[0.96rem] lg:leading-6">
+                    <p className="mx-auto max-w-[34rem] text-[12px] leading-5 text-[#6a809d] lg:mx-0 lg:max-w-[28rem] lg:text-[1rem] lg:leading-7">
                       {language === "sr"
                         ? "Sve tri sveske pripadaju istom programu i zajedno čine zaokruženu pripremu za školu. Zavirite u prve tri strane."
                         : "All three workbooks belong to the same program and together form a complete school-readiness set."}
@@ -1528,7 +1590,7 @@ export function OlovkomISrcemPage({
                   <div
                     ref={workbookPreviewCarouselRef}
                     onScroll={syncActiveWorkbookPreviewCard}
-                    className="-mx-1 mt-4 flex gap-2.5 overflow-x-auto px-[10%] py-4 [scrollbar-width:none] snap-x snap-mandatory [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:py-0 lg:gap-5"
+                    className="-mx-1 mt-4 flex gap-2.5 overflow-x-auto px-[10%] py-4 [scrollbar-width:none] snap-x snap-mandatory [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:py-0 lg:gap-6"
                   >
                     {workbookPreviewCards.map((previewCard, index) => {
                       const coverflowStyle = getWorkbookPreviewCardTransform(previewCard.id);
@@ -1551,7 +1613,7 @@ export function OlovkomISrcemPage({
                               workbookInsidePreviewMap[previewCard.id].length,
                           }));
                         }}
-                        className="group relative w-[78%] max-w-[14.5rem] shrink-0 snap-center overflow-hidden rounded-[26px] px-2 pb-2 pt-2 text-left shadow-[0_20px_44px_-30px_rgba(32,50,79,0.22)] transition-[transform,opacity,box-shadow,border-color,filter] duration-300 sm:h-full sm:w-auto sm:max-w-none sm:min-w-0 sm:shrink sm:snap-start"
+                        className="group relative w-[78%] max-w-[14.5rem] shrink-0 snap-center overflow-hidden rounded-[26px] px-2 pb-2 pt-2 text-left shadow-[0_20px_44px_-30px_rgba(32,50,79,0.22)] transition-[transform,opacity,box-shadow,border-color,filter] duration-300 sm:h-full sm:w-auto sm:max-w-none sm:min-w-0 sm:shrink sm:snap-start lg:rounded-[32px] lg:bg-white/44 lg:p-3"
                         style={{
                           backgroundColor: "rgba(255,255,255,0.28)",
                           boxShadow: isActiveCard
@@ -1594,7 +1656,7 @@ export function OlovkomISrcemPage({
                         <div className="relative">
                           <div className="flex justify-center">
                             <h3
-                              className="text-center text-[1rem] font-semibold leading-[1.02] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300"
+                              className="text-center text-[1rem] font-semibold leading-[1.02] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 lg:text-[1.15rem]"
                               style={{ transform: parallaxStyle.titleTransform }}
                             >
                               {previewCard.title}
@@ -1602,7 +1664,7 @@ export function OlovkomISrcemPage({
                           </div>
                         </div>
                         <div
-                          className="relative mt-3 overflow-hidden rounded-[20px] border border-white/80 bg-white/96 transition-transform duration-300"
+                          className="relative mt-3 overflow-hidden rounded-[20px] border border-white/80 bg-white/96 transition-transform duration-300 lg:mt-4 lg:rounded-[26px]"
                           style={{
                             transform: parallaxStyle.frameTransform,
                             boxShadow: isActiveCard
@@ -1625,7 +1687,7 @@ export function OlovkomISrcemPage({
                             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0.82))]" />
                           </div>
                         </div>
-                        <div className="relative mt-3 flex items-center justify-end gap-3">
+                        <div className="relative mt-3 flex items-center justify-end gap-3 lg:mt-4">
                           <div className="flex items-center gap-1.5">
                             {workbookInsidePreviewMap[previewCard.id].map((_, frameIndex) => (
                               <span
@@ -1668,6 +1730,100 @@ export function OlovkomISrcemPage({
                   <div className="mt-5 rounded-[24px] bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(249,251,255,0.82))] px-1 py-1.5 sm:px-2 lg:bg-transparent lg:px-0 lg:py-0">
                     <div className="grid gap-2.5 lg:grid-cols-[minmax(0,1.5fr)_minmax(20rem,0.9fr)] lg:items-start lg:gap-5">
                       <div className="grid gap-2.5">
+                      <section className="hidden rounded-[24px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(250,252,255,0.94))] p-4 shadow-[0_18px_40px_-30px_rgba(32,50,79,0.18)] lg:block">
+                        <div className="flex items-end justify-between gap-4">
+                          <div>
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+                              {language === "sr" ? "Brz pregled ponude" : "Quick offer overview"}
+                            </p>
+                            <h3 className="mt-2 text-[1.35rem] font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
+                              {language === "sr"
+                                ? "Lak izbor paketa za desktop pregled"
+                                : "A clearer package comparison for desktop"}
+                            </h3>
+                          </div>
+                          <a
+                            href="#pdf-dodaci"
+                            className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/80 bg-white/86 px-4 text-sm font-semibold text-[#5f7899] shadow-[0_14px_28px_-22px_rgba(32,50,79,0.18)]"
+                          >
+                            {language === "sr" ? "Pogledaj PDF" : "See PDF extras"}
+                          </a>
+                        </div>
+
+                        <div className="mt-4 grid gap-3 xl:grid-cols-3">
+                          {packageChoices.map((item) => (
+                            <button
+                              key={`desktop-summary-${item.id}`}
+                              type="button"
+                              onClick={() => handlePackageSelect(item.id)}
+                              aria-pressed={selectedPackageId === item.id}
+                              className={`rounded-[22px] border p-4 text-left shadow-[0_18px_34px_-28px_rgba(32,50,79,0.18)] transition ${
+                                selectedPackageId === item.id
+                                  ? "bg-white ring-2 ring-[rgba(223,126,159,0.18)] ring-offset-2 ring-offset-[#fff9fb]"
+                                  : "bg-white/80"
+                              }`}
+                              style={{
+                                borderColor:
+                                  selectedPackageId === item.id
+                                    ? `${item.accent}66`
+                                    : "rgba(198,211,230,0.34)",
+                                boxShadow:
+                                  selectedPackageId === item.id
+                                    ? `0 20px 38px -28px ${item.accent}66`
+                                    : undefined,
+                              }}
+                            >
+                              <div className="flex items-start justify-between gap-3">
+                                <div>
+                                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+                                    {item.eyebrow}
+                                  </span>
+                                  <h4 className="mt-2 text-[1.12rem] font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
+                                    {item.label}
+                                  </h4>
+                                </div>
+                                <span
+                                  className="rounded-full px-3 py-1.5 text-sm font-semibold text-white"
+                                  style={{ backgroundColor: item.accent }}
+                                >
+                                  {item.price}
+                                </span>
+                              </div>
+
+                              <p className="mt-3 text-[0.95rem] leading-6 text-[#607693]">
+                                {packageDesktopSummaries[item.id]}
+                              </p>
+
+                              <div className="mt-4 flex items-center justify-between gap-3">
+                                <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#7b90ab]">
+                                  {item.selectionCount === 1
+                                    ? language === "sr"
+                                      ? "1 sveska"
+                                      : "1 workbook"
+                                    : item.selectionCount === 2
+                                      ? language === "sr"
+                                        ? "2 sveske"
+                                        : "2 workbooks"
+                                      : language === "sr"
+                                        ? "3 sveske"
+                                        : "3 workbooks"}
+                                </span>
+                                <span
+                                  className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold"
+                                  style={{
+                                    backgroundColor: `${item.accent}14`,
+                                    color: item.accent,
+                                  }}
+                                >
+                                  {language === "sr" ? "Izaberi" : "Choose"}
+                                  <ArrowRight className="h-3.5 w-3.5" />
+                                </span>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </section>
+
                       {currentStep === 1 ? (
                       <section className="rounded-[20px] bg-white/78 p-3.5 shadow-[0_12px_28px_-24px_rgba(32,50,79,0.18)] sm:p-4">
                         <div className="flex items-center justify-between gap-3">
@@ -1706,7 +1862,7 @@ export function OlovkomISrcemPage({
                                   : "border-[rgba(198,211,230,0.34)] bg-[rgba(255,255,255,0.72)]"
                               }`}
                             >
-                              <div className="grid gap-2">
+                              <div className="grid gap-2.5">
                                 <div className="flex flex-wrap items-center gap-2">
                                   <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
                                     {item.eyebrow}
@@ -1723,7 +1879,7 @@ export function OlovkomISrcemPage({
                                     <p className="text-[1rem] font-semibold leading-none text-[#233750]">
                                       {item.label}
                                     </p>
-                                    <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-[#7a8faa]">
+                                    <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-[#7a8faa] lg:hidden">
                                       {language === "sr" ? "Dodirni za nastavak" : "Tap to continue"}
                                       <ArrowRight className="h-3.5 w-3.5" />
                                     </span>
@@ -1736,6 +1892,35 @@ export function OlovkomISrcemPage({
                                       {item.price}
                                     </span>
                                   </div>
+                                </div>
+
+                                <p className="hidden text-[13px] leading-6 text-[#607693] lg:block">
+                                  {packageDesktopSummaries[item.id]}
+                                </p>
+
+                                <div className="hidden items-center justify-between gap-2 lg:flex">
+                                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8ea3be]">
+                                    {item.selectionCount === 1
+                                      ? language === "sr"
+                                        ? "1 sveska"
+                                        : "1 workbook"
+                                      : item.selectionCount === 2
+                                        ? language === "sr"
+                                          ? "2 sveske"
+                                          : "2 workbooks"
+                                        : language === "sr"
+                                          ? "3 sveske"
+                                          : "3 workbooks"}
+                                  </span>
+                                  <span
+                                    className="rounded-full px-3 py-1.5 text-[11px] font-semibold"
+                                    style={{
+                                      backgroundColor: `${item.accent}12`,
+                                      color: item.accent,
+                                    }}
+                                  >
+                                    {language === "sr" ? "Izaberi" : "Choose"}
+                                  </span>
                                 </div>
                               </div>
                             </button>
@@ -2123,6 +2308,30 @@ export function OlovkomISrcemPage({
 
                       </div>
                       <div className="grid gap-2.5 lg:sticky lg:top-28">
+                    {!(selectedPackage || hasPdfSelection) ? (
+                      <section className="hidden rounded-[22px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(246,250,255,0.96))] p-4 shadow-[0_18px_38px_-24px_rgba(32,50,79,0.16)] lg:block">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7d93af]">
+                          {language === "sr" ? "Kako porucivanje funkcionise" : "How ordering works"}
+                        </p>
+                        <div className="mt-3 grid gap-3 text-sm leading-6 text-[#607693]">
+                          <div className="rounded-[16px] bg-white/76 px-4 py-3">
+                            {language === "sr"
+                              ? "1. Pregledaj pakete i klikni na onaj koji ti najvise odgovara."
+                              : "1. Review the packages and click the one that fits you best."}
+                          </div>
+                          <div className="rounded-[16px] bg-white/70 px-4 py-3">
+                            {language === "sr"
+                              ? "2. Izaberi jednu ili vise svezaka i po zelji dodaj PDF materijale."
+                              : "2. Choose one or more workbooks and optionally add PDF materials."}
+                          </div>
+                          <div className="rounded-[16px] bg-white/64 px-4 py-3">
+                            {language === "sr"
+                              ? "3. Ostavi podatke i porudzbina odmah ide na email."
+                              : "3. Leave your details and the inquiry is sent immediately by email."}
+                          </div>
+                        </div>
+                      </section>
+                    ) : null}
                     {selectedPackage || hasPdfSelection ? (
                       <section
                         className="rounded-[22px] border p-3.5 shadow-[0_18px_38px_-24px_rgba(32,50,79,0.16)] sm:p-4"
@@ -2412,12 +2621,21 @@ export function OlovkomISrcemPage({
                   id="pdf-dodaci"
                   className="landing-anchor rounded-[28px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(248,251,255,0.95))] px-3 py-4 shadow-[0_20px_48px_-34px_rgba(32,50,79,0.24)] sm:p-4 lg:px-6 lg:py-6"
                 >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#91a3bb]">
-                    {copy.pdfTitle}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-[#607693]">
-                    {copy.pdfHint}
-                  </p>
+                  <div className="lg:flex lg:items-end lg:justify-between lg:gap-8">
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#91a3bb]">
+                        {copy.pdfTitle}
+                      </p>
+                      <p className="mt-2 max-w-[42rem] text-sm leading-6 text-[#607693] lg:text-[1rem]">
+                        {copy.pdfHint}
+                      </p>
+                    </div>
+                    <p className="hidden max-w-[24rem] text-sm leading-6 text-[#6b809d] lg:block">
+                      {language === "sr"
+                        ? "Materijali su organizovani tako da se lako uporede i dodaju bez narusavanja glavne porudzbine."
+                        : "The materials are organized to be compared and added quickly without interrupting the main order flow."}
+                    </p>
+                  </div>
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     {(["srpski", "matematika"] as const).map((filterValue) => {
@@ -2461,7 +2679,7 @@ export function OlovkomISrcemPage({
                   <div
                     ref={pdfCarouselRef}
                     onScroll={syncActivePdfCard}
-                    className="-mx-1 mt-4 flex gap-2.5 overflow-x-auto px-[10%] py-4 [scrollbar-width:none] snap-x snap-mandatory [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:py-0 lg:grid-cols-3 xl:grid-cols-4"
+                    className="-mx-1 mt-4 flex gap-2.5 overflow-x-auto px-[10%] py-4 [scrollbar-width:none] snap-x snap-mandatory [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:py-0 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4"
                   >
                     {filteredPdfCards.map((card, index) => {
                       const isSelected = allSelectedPdfIds.includes(card.id);
@@ -2480,7 +2698,7 @@ export function OlovkomISrcemPage({
                           onClick={() => handlePdfToggle(card.id)}
                           aria-pressed={isSelected}
                           aria-label={`${card.shortTitle} - ${card.priceLabel}`}
-                          className={`relative w-[78%] max-w-[14.25rem] shrink-0 snap-center overflow-hidden rounded-[26px] border text-left shadow-[0_18px_40px_-28px_rgba(32,50,79,0.22)] transition-[transform,opacity,box-shadow,border-color,filter] duration-300 sm:w-auto sm:max-w-none sm:min-w-0 sm:shrink sm:snap-start ${
+                          className={`relative w-[78%] max-w-[14.25rem] shrink-0 snap-center overflow-hidden rounded-[26px] border text-left shadow-[0_18px_40px_-28px_rgba(32,50,79,0.22)] transition-[transform,opacity,box-shadow,border-color,filter] duration-300 sm:w-auto sm:max-w-none sm:min-w-0 sm:shrink sm:snap-start lg:min-h-[23rem] lg:rounded-[30px] ${
                             isActiveCard
                               ? "shadow-[0_28px_54px_-32px_rgba(32,50,79,0.3)]"
                               : "border-white/80"
@@ -2569,7 +2787,7 @@ export function OlovkomISrcemPage({
                           >
                             <div className="max-w-[78%]">
                               <span
-                                className="inline-flex rounded-full border border-white/80 bg-white/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6f84a1] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-sm transition-transform duration-300"
+                                className="inline-flex rounded-full border border-white/80 bg-white/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6f84a1] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-sm transition-transform duration-300 lg:hidden"
                                 style={{ transform: parallaxStyle.badgeTransform }}
                               >
                                 {copy.pdfBadge}
@@ -2578,7 +2796,7 @@ export function OlovkomISrcemPage({
                                 <span className="sr-only">{card.shortTitle}</span>
                               ) : (
                                 <h3
-                                  className="mt-3 min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300"
+                                  className="mt-3 min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 lg:mt-0 lg:min-h-[3.5rem] lg:text-[1.08rem] lg:leading-[1.1]"
                                   style={{ transform: parallaxStyle.titleTransform }}
                                 >
                                   {card.shortTitle}
@@ -2586,7 +2804,7 @@ export function OlovkomISrcemPage({
                               )}
                             </div>
                             <span
-                              className={`mt-0.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full border text-[11px] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-sm ${
+                              className={`mt-0.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full border px-0 text-[11px] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-sm lg:min-w-[6rem] lg:px-3 ${
                                 isSelected
                                   ? "border-transparent"
                                   : "border-white/70 bg-white/82 text-[#6c84a2]"
@@ -2601,7 +2819,16 @@ export function OlovkomISrcemPage({
                                   : undefined
                               }
                             >
-                              {isSelected ? <Check className="h-3.5 w-3.5" /> : "+"}
+                              {isSelected ? <Check className="h-3.5 w-3.5 lg:hidden" /> : <span className="lg:hidden">+</span>}
+                              <span className="hidden lg:inline">
+                                {isSelected
+                                  ? language === "sr"
+                                    ? "Odabrano"
+                                    : "Selected"
+                                  : language === "sr"
+                                    ? "Dodaj"
+                                    : "Add"}
+                              </span>
                             </span>
                             {hasPreviewImage ? (
                               <div className="absolute inset-x-3 bottom-3 flex items-end justify-end gap-2">
@@ -2621,7 +2848,7 @@ export function OlovkomISrcemPage({
                           </div>
                           {!hasPreviewImage ? (
                             <>
-                              <p className="relative min-h-[62px] px-3 pt-2 line-clamp-3 text-[12px] leading-5 text-[#5f7390]">
+                              <p className="relative min-h-[62px] px-3 pt-2 line-clamp-3 text-[12px] leading-5 text-[#5f7390] lg:min-h-[4.8rem] lg:text-[13px] lg:leading-6">
                                 {card.description}
                               </p>
                               <div className="relative mt-3 flex items-end justify-end gap-2 px-3 pb-3">
@@ -2732,19 +2959,19 @@ export function OlovkomISrcemPage({
               <Reveal delay={0.11}>
                 <section
                   id="kontakt"
-                  className="landing-anchor hidden rounded-[28px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(247,250,255,0.96))] px-4 py-5 shadow-[0_20px_48px_-34px_rgba(32,50,79,0.24)] lg:block lg:px-6 lg:py-6"
+                  className="landing-anchor hidden rounded-[28px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(247,250,255,0.96))] px-4 py-5 shadow-[0_20px_48px_-34px_rgba(32,50,79,0.24)] lg:mx-auto lg:block lg:max-w-[72rem] lg:px-5 lg:py-4"
                 >
-                  <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+                  <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
                     <div>
                       <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#91a3bb]">
                         {contactLabel}
                       </p>
-                      <h2 className="mt-2 text-[1.5rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[1.9rem]">
+                      <h2 className="mt-2 text-[1.5rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[1.55rem]">
                         {language === "sr"
                           ? "Javite nam se i porucite ono sto detetu najvise odgovara."
                           : "Reach out and order the option that fits your child best."}
                       </h2>
-                      <p className="mt-3 max-w-[38rem] text-sm leading-6 text-[#607693]">
+                      <p className="mt-2 max-w-[36rem] text-sm leading-6 text-[#607693]">
                         {content.trust.description}
                       </p>
                     </div>
@@ -2757,10 +2984,10 @@ export function OlovkomISrcemPage({
                     </a>
                   </div>
 
-                  <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <a
                       href={`mailto:${siteConfig.email}`}
-                      className="flex items-center gap-3 rounded-[22px] border border-white/80 bg-white/84 px-4 py-4 text-sm font-semibold text-[#233750] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.16)]"
+                      className="flex items-center gap-3 rounded-[20px] border border-white/80 bg-white/84 px-4 py-3 text-sm font-semibold text-[#233750] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.16)]"
                     >
                       <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[rgba(223,126,159,0.12)] text-[#d67fa1]">
                         <Mail className="h-4 w-4" />
@@ -2773,7 +3000,7 @@ export function OlovkomISrcemPage({
                         href={instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 rounded-[22px] border border-white/80 bg-white/84 px-4 py-4 text-sm font-semibold text-[#233750] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.16)]"
+                        className="flex items-center gap-3 rounded-[20px] border border-white/80 bg-white/84 px-4 py-3 text-sm font-semibold text-[#233750] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.16)]"
                       >
                         <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[rgba(103,171,232,0.14)] text-[#6b9dd0]">
                           <AtSign className="h-4 w-4" />
@@ -2786,7 +3013,7 @@ export function OlovkomISrcemPage({
                       href={siteConfig.studioBookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-[22px] border border-white/80 bg-white/84 px-4 py-4 text-sm font-semibold text-[#233750] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.16)]"
+                      className="flex items-center gap-3 rounded-[20px] border border-white/80 bg-white/84 px-4 py-3 text-sm font-semibold text-[#233750] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.16)]"
                     >
                       <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[rgba(226,184,92,0.16)] text-[#d4a545]">
                         SB
