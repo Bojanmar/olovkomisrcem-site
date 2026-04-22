@@ -1452,7 +1452,7 @@ export function OlovkomISrcemPage({
               <Reveal delay={0.06}>
                 <section
                   id="o-programu"
-                  className="landing-anchor rounded-[30px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(247,251,255,0.94))] px-4 py-5 shadow-[0_22px_54px_-36px_rgba(32,50,79,0.26)] lg:px-7 lg:py-7"
+                  className="landing-anchor hidden rounded-[30px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(247,251,255,0.94))] px-4 py-5 shadow-[0_22px_54px_-36px_rgba(32,50,79,0.26)] lg:block lg:px-7 lg:py-7"
                 >
                   <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
                     <div>
@@ -1502,7 +1502,17 @@ export function OlovkomISrcemPage({
 
               <Reveal delay={0.06}>
                 <section id="sveske" className="landing-anchor px-1 py-1 sm:px-0 sm:py-0">
-                  <div className="mb-4 flex flex-col gap-3 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
+                  <div className="mb-3 flex flex-col items-center gap-2 text-center lg:hidden">
+                    <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
+                      {content.hero.kicker}
+                    </span>
+                    <p className="max-w-[34rem] text-[12px] leading-5 text-[#6a809d]">
+                      {language === "sr"
+                        ? "Sve tri sveske pripadaju istom programu i zajedno čine zaokruženu pripremu za školu. Zavirite u prve tri strane."
+                        : "All three workbooks belong to the same program and together form a complete school-readiness set."}
+                    </p>
+                  </div>
+                  <div className="mb-4 hidden flex-col gap-3 text-center lg:flex lg:flex-row lg:items-end lg:justify-between lg:text-left">
                     <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.18)] bg-[rgba(232,248,238,0.95)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
                       {content.hero.kicker}
                     </span>
@@ -1650,7 +1660,7 @@ export function OlovkomISrcemPage({
                     <h2 className="mt-2 text-[1.42rem] leading-tight font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[2rem]">
                       {copy.packagesTitle}
                     </h2>
-                    <p className="mt-3 max-w-[40rem] text-sm leading-6 text-[#607693]">
+                    <p className="mt-3 hidden max-w-[40rem] text-sm leading-6 text-[#607693] lg:block">
                       {copy.packagesHint}
                     </p>
                   </div>
@@ -2671,7 +2681,7 @@ export function OlovkomISrcemPage({
               <Reveal delay={0.1}>
                 <section
                   id="o-nama"
-                  className="landing-anchor rounded-[30px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(255,249,252,0.95))] px-4 py-5 shadow-[0_22px_54px_-36px_rgba(32,50,79,0.24)] lg:px-6 lg:py-6"
+                  className="landing-anchor hidden rounded-[30px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(255,249,252,0.95))] px-4 py-5 shadow-[0_22px_54px_-36px_rgba(32,50,79,0.24)] lg:block lg:px-6 lg:py-6"
                 >
                   <div className="grid gap-6 lg:grid-cols-[minmax(18rem,0.78fr)_minmax(0,1.12fr)] lg:items-center">
                     <div className="grid gap-3 sm:grid-cols-2">
@@ -2722,7 +2732,7 @@ export function OlovkomISrcemPage({
               <Reveal delay={0.11}>
                 <section
                   id="kontakt"
-                  className="landing-anchor rounded-[28px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(247,250,255,0.96))] px-4 py-5 shadow-[0_20px_48px_-34px_rgba(32,50,79,0.24)] lg:px-6 lg:py-6"
+                  className="landing-anchor hidden rounded-[28px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(247,250,255,0.96))] px-4 py-5 shadow-[0_20px_48px_-34px_rgba(32,50,79,0.24)] lg:block lg:px-6 lg:py-6"
                 >
                   <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
                     <div>
@@ -2786,6 +2796,21 @@ export function OlovkomISrcemPage({
                   </div>
                 </section>
               </Reveal>
+
+              <div className="flex flex-col items-center justify-center gap-2 pt-1 text-sm text-[#7085a0] lg:hidden">
+                <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2">
+                  <Mail className="h-4 w-4" />
+                  {siteConfig.email}
+                </a>
+                <a
+                  href={siteConfig.studioBookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[12px] font-medium text-[#8aa0bc] transition hover:text-[#5f7899]"
+                >
+                  Web dizajn i izrada: <span className="font-semibold">StudioBooking</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
