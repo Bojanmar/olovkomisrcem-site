@@ -1384,12 +1384,12 @@ export function OlovkomISrcemPage({
         </div>
       </header>
 
-      <div className="container-shell py-4 sm:py-6 lg:py-8">
+      <div className="container-shell py-4 sm:py-6 lg:py-10">
         <div className="mx-auto max-w-[50rem] lg:max-w-[92rem] xl:max-w-[98rem]">
           <div className="relative overflow-hidden rounded-[36px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(255,249,250,0.96))] px-3 py-4 shadow-[0_28px_90px_-54px_rgba(32,50,79,0.36)] sm:p-5 lg:px-7 lg:py-7">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(circle_at_top_left,rgba(249,221,230,0.94),transparent_42%),radial-gradient(circle_at_top_right,rgba(220,238,255,0.84),transparent_38%)]" />
 
-            <div className="relative z-10 flex flex-col gap-4 lg:gap-9">
+            <div className="relative z-10 flex flex-col gap-4 lg:gap-14">
               <Reveal>
                 <section
                   id="pocetna"
@@ -1420,26 +1420,26 @@ export function OlovkomISrcemPage({
                             {content.brand.badge}
                           </span>
                         </div>
-                        <div className="relative mt-7 h-[26rem]">
-                          <div className="absolute left-0 top-11 w-[44%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3 shadow-[0_28px_50px_-26px_rgba(32,50,79,0.24)]">
+                        <div className="relative mt-6 h-[27rem]">
+                          <div className="absolute left-[1%] top-[14%] w-[49%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3 shadow-[0_28px_50px_-26px_rgba(32,50,79,0.24)]">
                             <div
                               className="aspect-[0.78] w-full rounded-[22px] bg-cover bg-center bg-no-repeat"
                               style={{ backgroundImage: `url("${workbookPreviewMap.srpski}")` }}
                             />
                           </div>
-                          <div className="absolute left-[23%] top-0 z-10 w-[50%] rounded-[32px] border border-white/85 bg-white/96 p-3.5 shadow-[0_34px_58px_-28px_rgba(32,50,79,0.26)]">
+                          <div className="absolute left-[24%] top-[2%] z-10 w-[54%] rounded-[32px] border border-white/85 bg-white/96 p-3.5 shadow-[0_34px_58px_-28px_rgba(32,50,79,0.26)]">
                             <div
                               className="aspect-[0.78] w-full rounded-[24px] bg-cover bg-center bg-no-repeat"
                               style={{ backgroundImage: `url("${workbookPreviewMap.matematika}")` }}
                             />
                           </div>
-                          <div className="absolute right-0 top-12 w-[44%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3 shadow-[0_28px_50px_-26px_rgba(32,50,79,0.24)]">
+                          <div className="absolute right-[1%] top-[16%] w-[49%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3 shadow-[0_28px_50px_-26px_rgba(32,50,79,0.24)]">
                             <div
                               className="aspect-[0.78] w-full rounded-[22px] bg-cover bg-center bg-no-repeat"
                               style={{ backgroundImage: `url("${workbookPreviewMap.svet}")` }}
                             />
                           </div>
-                          <div className="absolute bottom-0 left-[18%] rounded-[24px] border border-white/80 bg-[rgba(255,255,255,0.9)] px-5 py-3.5 shadow-[0_22px_40px_-26px_rgba(32,50,79,0.22)]">
+                          <div className="absolute bottom-[3%] left-1/2 -translate-x-1/2 rounded-[24px] border border-white/80 bg-[rgba(255,255,255,0.9)] px-5 py-3.5 shadow-[0_22px_40px_-26px_rgba(32,50,79,0.22)]">
                             <p className="text-sm font-semibold text-[#233750]">
                               {language === "sr" ? "3 sveske, 1 program" : "3 workbooks, 1 program"}
                             </p>
@@ -1576,7 +1576,7 @@ export function OlovkomISrcemPage({
                               workbookInsidePreviewMap[previewCard.id].length,
                           }));
                         }}
-                        className="group relative w-[78%] max-w-[14.5rem] shrink-0 snap-center overflow-hidden rounded-[26px] px-2 pb-2 pt-2 text-left shadow-[0_20px_44px_-30px_rgba(32,50,79,0.22)] transition-[transform,opacity,box-shadow,border-color,filter] duration-300 sm:h-full sm:w-auto sm:max-w-none sm:min-w-0 sm:shrink sm:snap-start lg:mx-auto lg:max-w-[22rem] lg:rounded-[28px] lg:bg-white/40 lg:p-2.5"
+                        className="group relative w-[78%] max-w-[14.5rem] shrink-0 snap-center overflow-hidden rounded-[26px] px-2 pb-2 pt-2 text-left shadow-[0_20px_44px_-30px_rgba(32,50,79,0.22)] transition-[transform,opacity,box-shadow,border-color,filter] duration-300 sm:h-full sm:w-auto sm:max-w-none sm:min-w-0 sm:shrink sm:snap-start lg:mx-auto lg:w-[22.25rem] lg:max-w-[22.25rem] lg:rounded-[28px] lg:bg-white/40 lg:p-3"
                         style={{
                           backgroundColor: "rgba(255,255,255,0.28)",
                           boxShadow: isActiveCard
@@ -1619,7 +1619,7 @@ export function OlovkomISrcemPage({
                         <div className="relative">
                           <div className="flex justify-center">
                             <h3
-                              className="text-center text-[1rem] font-semibold leading-[1.02] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 lg:text-[1.06rem]"
+                              className="text-center text-[1rem] font-semibold leading-[1.02] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 lg:text-[1.12rem]"
                               style={{ transform: parallaxStyle.titleTransform }}
                             >
                               {previewCard.title}
@@ -1627,7 +1627,7 @@ export function OlovkomISrcemPage({
                           </div>
                         </div>
                         <div
-                          className="relative mt-3 overflow-hidden rounded-[20px] border border-white/80 bg-white/96 transition-transform duration-300 lg:mt-3 lg:rounded-[22px]"
+                          className="relative mt-3 overflow-hidden rounded-[20px] border border-white/80 bg-white/96 transition-transform duration-300 lg:mt-3.5 lg:rounded-[24px]"
                           style={{
                             transform: parallaxStyle.frameTransform,
                             boxShadow: isActiveCard
