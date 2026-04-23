@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Check, Instagram, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Mail } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 import { Reveal } from "@/components/ui/reveal";
@@ -35,6 +35,13 @@ const workbookInsidePreviewMap = {
     encodeURI("/svet oko nas .jpeg"),
   ],
 } as const;
+const InstagramIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={className} aria-hidden="true">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+    <circle cx="12" cy="12" r="4.2" />
+    <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+  </svg>
+);
 const olovkomWorkflowStorageKeys = [
   "olovkomisrcem:workflow",
   "olovkomisrcem:step",
@@ -3359,7 +3366,7 @@ export function OlovkomISrcemPage({
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2"
                           >
-                            <Instagram className="h-4 w-4" />
+                            <InstagramIcon className="h-4 w-4" />
                             {content.brand.instagramLabel}
                           </a>
                         ) : null}
