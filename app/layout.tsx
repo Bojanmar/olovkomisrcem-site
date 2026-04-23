@@ -50,11 +50,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/olovkomisrcem-logo.jpg", type: "image/jpeg" },
-      { url: "/favicon.ico" },
       { url: "/favicon.png", type: "image/png" },
+      { url: "/favicon.ico" },
     ],
-    shortcut: "/olovkomisrcem-logo.jpg",
+    shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
 };

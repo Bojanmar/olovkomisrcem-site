@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Check, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Instagram, Mail } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 import { Reveal } from "@/components/ui/reveal";
@@ -405,21 +405,6 @@ export function OlovkomISrcemPage({
     [language],
   );
   const orderSectionHref = "#porucivanje";
-  const programHighlights = useMemo(
-    () =>
-      language === "sr"
-        ? [
-            "Pazljivo osmisljen program pripreme za skolu",
-            "Ucenje kroz igru, ritam i prijatne male korake",
-            "Razvoj paznje, logike, jezika i razumevanja sveta oko nas",
-          ]
-        : [
-            "A carefully designed school-readiness program",
-            "Learning through play, rhythm, and gentle small steps",
-            "Supports attention, logic, language, and world awareness",
-          ],
-    [language],
-  );
   const packageDesktopSummaries = useMemo(
     () =>
       language === "sr"
@@ -1499,41 +1484,23 @@ export function OlovkomISrcemPage({
                     </p>
                   </div>
 
-                  <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
-                    <div className="rounded-[24px] border border-white/85 bg-white/78 p-5 shadow-[0_20px_40px_-32px_rgba(32,50,79,0.14)]">
-                      <h3 className="text-[1.16rem] leading-tight font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
-                        {content.benefits.title}
-                      </h3>
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {programHighlights.map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-full border border-white/80 bg-white/84 px-3 py-2 text-[12px] font-semibold text-[#5f7899] shadow-[0_18px_36px_-30px_rgba(32,50,79,0.16)]"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {content.benefits.items.map((item, index) => (
-                        <article
-                          key={`${item.title}-${index}`}
-                          className="rounded-[24px] border border-white/85 bg-white/86 p-4 shadow-[0_20px_40px_-32px_rgba(32,50,79,0.16)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-34px_rgba(32,50,79,0.2)]"
-                        >
-                          <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-[rgba(232,248,238,0.95)] px-2.5 text-[11px] font-semibold text-[#2f9e62]">
-                            0{index + 1}
-                          </span>
-                          <h3 className="mt-3 text-[1.02rem] font-semibold tracking-[-0.03em] text-[#233750] [font-family:var(--font-outfit)]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-2 text-[13px] leading-6 text-[#607693]">
-                            {item.description}
-                          </p>
-                        </article>
-                      ))}
-                    </div>
+                  <div className="grid gap-3 lg:grid-cols-4">
+                    {content.benefits.items.map((item, index) => (
+                      <article
+                        key={`${item.title}-${index}`}
+                        className="rounded-[24px] border border-white/85 bg-white/86 p-4 shadow-[0_20px_40px_-32px_rgba(32,50,79,0.16)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-34px_rgba(32,50,79,0.2)]"
+                      >
+                        <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-[rgba(232,248,238,0.95)] px-2.5 text-[11px] font-semibold text-[#2f9e62]">
+                          0{index + 1}
+                        </span>
+                        <h3 className="mt-3 text-[1.02rem] font-semibold tracking-[-0.03em] text-[#233750] [font-family:var(--font-outfit)]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-[13px] leading-6 text-[#607693]">
+                          {item.description}
+                        </p>
+                      </article>
+                    ))}
                   </div>
                 </section>
               </Reveal>
@@ -3343,10 +3310,10 @@ export function OlovkomISrcemPage({
                 >
                   <div className="mx-auto mb-10 max-w-[48rem] text-center">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#91a3bb]">
-                      {language === "sr" ? "Kontakt" : "Contact"}
+                      {language === "sr" ? "Pitaj nas" : "Ask us"}
                     </p>
                     <h2 className="mt-2 text-[1.72rem] leading-[1.02] font-semibold tracking-[-0.055em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[2.28rem]">
-                      {language === "sr" ? "Kontakt" : "Contact"}
+                      {language === "sr" ? "Pitaj nas" : "Ask us"}
                     </h2>
                     <p className="mx-auto mt-3 max-w-[42rem] text-[0.98rem] leading-7 text-[#677b95]">
                       {language === "sr"
@@ -3375,7 +3342,7 @@ export function OlovkomISrcemPage({
                         <a href="#o-programu">O programu</a>
                         <a href="#sveske">Sveske</a>
                         <a href="#porucivanje">Porucivanje</a>
-                        <a href="#kontakt">Kontakt</a>
+                        <a href="#kontakt">{language === "sr" ? "Pitaj nas" : "Ask us"}</a>
                       </div>
                     </div>
 
@@ -3386,7 +3353,13 @@ export function OlovkomISrcemPage({
                       <div className="mt-4 grid gap-3 text-[1rem] text-[#607693]">
                         <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
                         {instagramUrl ? (
-                          <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
+                          <a
+                            href={instagramUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2"
+                          >
+                            <Instagram className="h-4 w-4" />
                             {content.brand.instagramLabel}
                           </a>
                         ) : null}
