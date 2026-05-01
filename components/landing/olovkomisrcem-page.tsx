@@ -96,7 +96,7 @@ const uiCopy = {
     packagesTitle: "Izaberi paket za poručivanje",
     packagesHint: "Prvo izaberi ponudu, zatim odaberi knjigu ili kombinaciju i ostavi podatke za porudžbinu.",
     pdfTitle: "Dopunski PDF materijali",
-    pdfHint: "Možete poručiti i dodatne PDF materijale za vežbu i štampu.",
+    pdfHint: "Možete poručiti i dopunske PDF materijale za štampu i vežbu.",
     pdfOrderHint: "",
     pdfEmailLabel: "Email adresa",
     pdfEmailPlaceholder: "ime@email.com",
@@ -113,12 +113,12 @@ const uiCopy = {
     order: "Poruči",
     choose: "Izaberi",
     groupLabel: "Ponuda",
-    pdfBadge: "PDF dodatak",
+    pdfBadge: "Dopunski PDF",
     included: "Šta dobijate",
     optionLabel: "Izaberi knjigu ili kombinaciju",
-    singleEyebrow: "Pojedinačna ponuda",
-    doubleEyebrow: "Najtraženije",
-    fullEyebrow: "Kompletna kolekcija",
+    singleEyebrow: "Mini ponuda",
+    doubleEyebrow: "Set od dve sveske",
+    fullEyebrow: "Kompletna ponuda",
     quickFactOne: "1 sveska - 2.499 RSD",
     quickFactTwo: "2 sveske - 4.499 RSD",
     quickFactThree: "3 sveske - 6.499 RSD",
@@ -267,7 +267,7 @@ export function OlovkomISrcemPage({
     () => [
       {
         id: "single",
-        label: language === "sr" ? "1 knjiga" : "1 workbook",
+        label: language === "sr" ? "Mini ponuda" : "Mini offer",
         price: singleGroup.packages[0]?.price ?? "2.499 RSD",
         selectionCount: 1,
         eyebrow: copy.singleEyebrow,
@@ -276,22 +276,22 @@ export function OlovkomISrcemPage({
       },
       {
         id: "double",
-        label: language === "sr" ? "2 knjige" : "2 workbooks",
+        label: language === "sr" ? "Set od dve sveske" : "Set of two workbooks",
         price: doubleGroup.packages[0]?.price ?? "4.499 RSD",
         selectionCount: 2,
         eyebrow: copy.doubleEyebrow,
         accent: "#84b3e7",
         tone: "rgba(230,240,255,0.94)",
-        recommended: true,
       },
       {
         id: "full",
-        label: language === "sr" ? "3 knjige" : "3 workbooks",
+        label: language === "sr" ? "Kompletna ponuda" : "Complete offer",
         price: fullGroup.packages[0]?.price ?? "6.499 RSD",
         selectionCount: 3,
         eyebrow: copy.fullEyebrow,
         accent: "#e7bc61",
         tone: "rgba(255,244,213,0.95)",
+        recommended: true,
       },
     ],
     [
@@ -400,7 +400,7 @@ export function OlovkomISrcemPage({
         ? [
             { href: "#o-programu", label: "O programu" },
             { href: "#sveske", label: "Sveske" },
-            { href: "#porucivanje", label: "PDF dodaci" },
+            { href: "#porucivanje", label: "Dopunski PDF" },
             { href: "#kontakt", label: "Kontakt" },
           ]
         : [
@@ -421,7 +421,7 @@ export function OlovkomISrcemPage({
             double:
               "Najbolji balans za roditelje koji zele konkretniju pripremu, ali i dalje jednostavan izbor.",
             full:
-              "Najpotpuniji paket za porodice koje zele zaokruzen program bez dodatnog kombinovanja.",
+              "Najpotpuniji paket za porodice koje zele celovit program bez dodatnog kombinovanja.",
           }
         : {
             single:
@@ -1029,7 +1029,7 @@ export function OlovkomISrcemPage({
           selectedPackage: `${
             language === "sr" ? "Paket" : "Package"
           }: ${selectedPackage.label}; ${language === "sr" ? "Izbor" : "Selection"}: ${summaryChoice}; ${
-            language === "sr" ? "PDF dodaci" : "PDF add-ons"
+            language === "sr" ? "Dopunski PDF materijali" : "PDF add-ons"
           }: ${workbookAddonSummary}`,
         }),
       });
@@ -1520,7 +1520,7 @@ export function OlovkomISrcemPage({
                     </span>
                     <p className="max-w-[34rem] text-[12px] leading-5 text-[#6a809d]">
                       {language === "sr"
-                        ? "Sve tri sveske pripadaju istom programu i zajedno čine zaokruženu pripremu za školu. Zavirite u prve tri strane."
+                        ? "Sve tri sveske pripadaju istom programu i zajedno čine celovitu pripremu za školu. Zavirite u prve tri strane."
                         : "All three workbooks belong to the same program and together form a complete school-readiness set."}
                     </p>
                   </div>
@@ -1534,7 +1534,7 @@ export function OlovkomISrcemPage({
                       </h2>
                       <p className="mx-auto mt-3 max-w-[42rem] text-[0.97rem] leading-7 text-[#677b95]">
                         {language === "sr"
-                          ? "Sve tri sveske pripadaju istom programu i zajedno cine zaokruzenu pripremu za skolu. Ispod mozes da prelistas i glavne sveske i dodatne PDF materijale."
+                          ? "Sve tri sveske pripadaju istom programu i zajedno cine celovitu pripremu za skolu. Ispod mozes da prelistas i glavne sveske i dopunske PDF materijale."
                           : "Browse the three main workbooks together with the extra PDF materials in one clear section."}
                       </p>
                     </div>
@@ -1667,7 +1667,7 @@ export function OlovkomISrcemPage({
                     <div className="mb-3 flex items-center justify-between gap-4">
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#91a3bb]">
-                          {language === "sr" ? "PDF dodaci" : "PDF extras"}
+                          {language === "sr" ? "Dopunski PDF materijali" : "PDF extras"}
                         </p>
                         <p className="mt-1 text-[0.96rem] leading-6 text-[#677b95]">
                           {language === "sr"
@@ -1875,11 +1875,11 @@ export function OlovkomISrcemPage({
                           <div className="flex items-end justify-between gap-4">
                             <div>
                               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
-                                {language === "sr" ? "PDF dodaci" : "PDF add-ons"}
+                                {language === "sr" ? "Dopunski PDF materijali" : "PDF add-ons"}
                               </p>
                               <h3 className="mt-2 text-[1.14rem] font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
                                 {language === "sr"
-                                  ? "Dodaj materijale koji ulaze u istu porudzbinu"
+                                  ? "Odmah dodajte i materijale koji ulaze u finalnu cenu"
                                   : "Add materials that go into the same order"}
                               </h3>
                             </div>
@@ -1942,7 +1942,7 @@ export function OlovkomISrcemPage({
                           ) : (
                             <div className="mt-4 rounded-[20px] border border-dashed border-[rgba(187,202,226,0.35)] bg-white/70 px-4 py-5 text-sm leading-6 text-[#6d83a0]">
                               {language === "sr"
-                                ? "PDF dodaci se prikazuju kada izaberes sveske iz oblasti za koje postoje dodatni materijali."
+                                ? "Dopunski PDF materijali se prikazuju kada izaberes sveske iz oblasti za koje postoje dodatni materijali."
                                 : "PDF add-ons appear after you choose workbooks from categories with extra materials."}
                             </div>
                           )}
@@ -1988,7 +1988,7 @@ export function OlovkomISrcemPage({
                               <div className="rounded-[16px] bg-white/62 px-3 py-2.5">
                                 <div className="flex items-start justify-between gap-3">
                                   <span className="text-[#7388a4]">
-                                    {language === "sr" ? "PDF dodaci" : "PDF add-ons"}
+                                    {language === "sr" ? "Dopunski PDF materijali" : "PDF add-ons"}
                                   </span>
                                   <span className="max-w-[68%] text-right font-semibold text-[#233750]">
                                     {workbookAddonSummary}
@@ -2527,11 +2527,11 @@ export function OlovkomISrcemPage({
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
-                                    {language === "sr" ? "Dodaj PDF dodatke" : "Add PDF extras"}
+                                    {language === "sr" ? "Dodaj dopunske PDF materijale" : "Add PDF extras"}
                                   </p>
                                   <p className="mt-1 text-[13px] leading-5 text-[#6d83a0]">
                                     {language === "sr"
-                                      ? "Dodajte materijale koji odmah ulaze u finalnu cenu."
+                                      ? "Odmah dodajte i materijale koji ulaze u finalnu cenu."
                                       : "Add materials that go straight into the final price."}
                                   </p>
                                 </div>
@@ -2756,7 +2756,7 @@ export function OlovkomISrcemPage({
                             <div className="rounded-[16px] bg-white/62 px-3 py-2.5">
                               <div className="flex items-start justify-between gap-3">
                                 <span className="text-[#7388a4]">
-                                  {language === "sr" ? "PDF dodaci" : "PDF add-ons"}
+                                  {language === "sr" ? "Dopunski PDF materijali" : "PDF add-ons"}
                                 </span>
                                 <div className="max-w-[68%] text-right">
                                   <span className="font-semibold text-[#233750]">

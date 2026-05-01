@@ -125,7 +125,7 @@ const singlePackagesSr: WorkbookPackage[] = [
     ],
     price: "2.499 RSD",
     ctaLabel: "Zelim ovu svesku",
-    badge: "Pocetni korak",
+    badge: "Mini ponuda",
     highlight: "#f9dbe4",
     accent: "#ec8db3",
   },
@@ -143,7 +143,7 @@ const singlePackagesSr: WorkbookPackage[] = [
     ],
     price: "2.499 RSD",
     ctaLabel: "Poruci ovu svesku",
-    badge: "Predcitanje",
+    badge: "Mini ponuda",
     highlight: "#dff1ff",
     accent: "#67aee8",
   },
@@ -161,7 +161,7 @@ const singlePackagesSr: WorkbookPackage[] = [
     ],
     price: "2.499 RSD",
     ctaLabel: "Izaberi ovu svesku",
-    badge: "Logika i rutina",
+    badge: "Mini ponuda",
     highlight: "#fff0bf",
     accent: "#e1ba4d",
   },
@@ -182,7 +182,7 @@ const doublePackagesSr: WorkbookPackage[] = [
     ],
     price: "4.499 RSD",
     ctaLabel: "Izaberi paket",
-    badge: "Najcesci izbor",
+    badge: "Set od dve sveske",
     highlight: "#f8dbe6",
     accent: "#dd87ad",
   },
@@ -200,7 +200,7 @@ const doublePackagesSr: WorkbookPackage[] = [
     ],
     price: "4.499 RSD",
     ctaLabel: "Zelim ovaj paket",
-    badge: "Mirna rutina",
+    badge: "Set od dve sveske",
     highlight: "#ddf6f0",
     accent: "#76c6ad",
   },
@@ -218,7 +218,7 @@ const doublePackagesSr: WorkbookPackage[] = [
     ],
     price: "4.499 RSD",
     ctaLabel: "Hocu ovu kombinaciju",
-    badge: "Pametan duo",
+    badge: "Set od dve sveske",
     highlight: "#e6e0ff",
     accent: "#9a88df",
   },
@@ -228,19 +228,19 @@ const fullPackageSr: WorkbookPackage[] = [
   {
     id: "kompletan-set",
     group: "full",
-    title: "Kompletan set - Sve 3 radne sveske",
-    shortTitle: "Kompletan set",
+    title: "Kompletna ponuda - Sve 3 radne sveske",
+    shortTitle: "Kompletna ponuda",
     description:
       "Najpotpunija priprema za polazak u prvi razred, osmisljena tako da dete kroz miran tempo i igru vezba kljucne predskolske vestine.",
     includes: [
       "Sve 3 radne sveske u jednom paketu",
       "Srpski jezik, Matematika i Svet oko nas",
-      "Najzaokruzeniji put kroz pripremu za skolu",
+      "Celovita priprema za skolu",
       "Idealno za roditelje koji zele kompletan materijal na jednom mestu",
     ],
     price: "6.499 RSD",
     ctaLabel: "Poruci ceo set",
-    badge: "Kompletna priprema",
+    badge: "Kompletna ponuda",
     highlight: "#ffe9d6",
     accent: "#efac6d",
   },
@@ -259,7 +259,7 @@ const workbookContentSr: WorkbookLandingContent = {
     badge: "Edukativne radne sveske",
   },
   hero: {
-    kicker: "Program „Ovo moraš da znaš“",
+    kicker: "Program „Ovo moraš da znaš”",
     title:
       "Nežan korak ka školi za male predškolce i mirnije roditelje.",
     description:
@@ -311,7 +311,7 @@ const workbookContentSr: WorkbookLandingContent = {
     groups: [
       {
         id: "single",
-        label: "Jedna radna sveska",
+        label: "Mini ponuda",
         eyebrow: "3 pojedinacne opcije",
         description:
           "Za roditelje koji zele da krenu od jedne oblasti i izaberu fokus koji detetu trenutno najvise znaci.",
@@ -319,7 +319,7 @@ const workbookContentSr: WorkbookLandingContent = {
       },
       {
         id: "double",
-        label: "2 radne sveske",
+        label: "Set od dve sveske",
         eyebrow: "3 pažljivo složene kombinacije",
         description:
           "Za malo širi obuhvat pripreme, uz kombinacije koje prate različite potrebe i tempo deteta.",
@@ -327,7 +327,7 @@ const workbookContentSr: WorkbookLandingContent = {
       },
       {
         id: "full",
-        label: "Kompletan set",
+        label: "Kompletna ponuda",
         eyebrow: "Sve 3 radne sveske",
         description:
           "Za roditelje koji žele najpotpuniju pripremu na jednom mestu, bez dodatnog razmišljanja oko kombinovanja.",
