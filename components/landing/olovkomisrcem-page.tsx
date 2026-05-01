@@ -421,7 +421,7 @@ export function OlovkomISrcemPage({
             double:
               "Najbolji balans za roditelje koji zele konkretniju pripremu, ali i dalje jednostavan izbor.",
             full:
-              "Najpotpuniji paket za porodice koje zele celovit program bez dodatnog kombinovanja.",
+              "Najpotpuniji paket za porodice koje zele celovit program bez razmisljanja oko kombinovanja.",
           }
         : {
             single:
@@ -1527,10 +1527,10 @@ export function OlovkomISrcemPage({
                   <div className="mb-10 hidden lg:block">
                     <div className="mx-auto max-w-[48rem] text-center">
                       <span className="inline-flex rounded-full border border-[rgba(47,158,98,0.16)] bg-[rgba(232,248,238,0.86)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f9e62]">
-                        {language === "sr" ? "Sveske i dodaci" : "Workbooks and extras"}
+                        {language === "sr" ? "Sveske i dopunski PDF" : "Workbooks and extras"}
                       </span>
                       <h2 className="mt-3 text-[1.72rem] leading-[1.02] font-semibold tracking-[-0.055em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[2.28rem]">
-                        {language === "sr" ? "Prelistaj sveske i dodatke" : "Preview workbooks and extras"}
+                        {language === "sr" ? "Prelistaj sveske i dopunski PDF" : "Preview workbooks and extras"}
                       </h2>
                       <p className="mx-auto mt-3 max-w-[42rem] text-[0.97rem] leading-7 text-[#677b95]">
                         {language === "sr"
@@ -1671,7 +1671,7 @@ export function OlovkomISrcemPage({
                         </p>
                         <p className="mt-1 text-[0.96rem] leading-6 text-[#677b95]">
                           {language === "sr"
-                            ? "Mali pregled dodatnih materijala koje mozes pregledati posebno."
+                            ? "Mali pregled dopunskih materijala koje mozes pregledati posebno."
                             : "A smaller swipe preview of extra materials you can browse separately."}
                         </p>
                       </div>
@@ -1942,7 +1942,7 @@ export function OlovkomISrcemPage({
                           ) : (
                             <div className="mt-4 rounded-[20px] border border-dashed border-[rgba(187,202,226,0.35)] bg-white/70 px-4 py-5 text-sm leading-6 text-[#6d83a0]">
                               {language === "sr"
-                                ? "Dopunski PDF materijali se prikazuju kada izaberes sveske iz oblasti za koje postoje dodatni materijali."
+                                ? "Dopunski PDF materijali se prikazuju kada izaberes sveske iz oblasti za koje postoje dopunski materijali."
                                 : "PDF add-ons appear after you choose workbooks from categories with extra materials."}
                             </div>
                           )}
@@ -2158,7 +2158,7 @@ export function OlovkomISrcemPage({
                             href="#pdf-dodaci"
                             className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/80 bg-white/86 px-4 text-sm font-semibold text-[#5f7899] shadow-[0_14px_28px_-22px_rgba(32,50,79,0.18)]"
                           >
-                            {language === "sr" ? "Pogledaj PDF" : "See PDF extras"}
+                            {language === "sr" ? "Pogledaj dopunski PDF" : "See PDF extras"}
                           </a>
                         </div>
 
@@ -2531,7 +2531,7 @@ export function OlovkomISrcemPage({
                                   </p>
                                   <p className="mt-1 text-[13px] leading-5 text-[#6d83a0]">
                                     {language === "sr"
-                                      ? "Odmah dodajte i materijale koji ulaze u finalnu cenu."
+                                      ? "Odmah dodajte i dopunske materijale koji ulaze u finalnu cenu."
                                       : "Add materials that go straight into the final price."}
                                   </p>
                                 </div>
@@ -3336,7 +3336,7 @@ export function OlovkomISrcemPage({
                       </h2>
                       <p className="mt-4 max-w-[30rem] text-[1rem] leading-8 text-[#607693]">
                         {language === "sr"
-                          ? "Topla i pregledna priprema za skolu kroz sveske i dodatne materijale za rad kod kuce."
+                          ? "Topla i pregledna priprema za skolu kroz sveske i dopunske materijale za rad kod kuce."
                           : "A warm and structured school-readiness program with workbooks and extra materials for home use."}
                       </p>
                     </div>

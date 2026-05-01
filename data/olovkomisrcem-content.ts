@@ -276,27 +276,27 @@ const workbookContentSr: WorkbookLandingContent = {
     label: "Zašto roditelji biraju ovaj pristup",
     title: "Materijali koji deci prijaju, a roditeljima olakšavaju pripremu.",
     description:
-      "Sadržaj je osmišljen tako da učenje bude blisko, lepo organizovano i dovoljno jasno da dete može da napreduje bez pritiska.",
+      "Sadržaj je osmišljen tako da podstiče postepeno usvajanje znanja kroz jasno struktuirane, razvojno prilagođene i metodički organizovane aktivnosti. Program je koncipiran sa ciljem da detetu omogući napredovanje bez nepotrebnog pritiska.",
     items: [
       {
-        title: "Vežbanje kroz igru",
+        title: "Učenje se pretvara u zabavu",
         description:
-          "Zadaci podstiču radoznalost i koncentraciju kroz aktivnosti koje deluju prirodno i prijatno.",
+          "Učenje se pretvara u zabavnu i podsticajnu aktivnost kroz zadatke koji razvijaju radoznalost, podstiču maštu i motivišu dete na aktivno učešće.",
       },
       {
         title: "Postepena priprema za školu",
         description:
-          "Veštine se uvode lagano, tako da dete gradi sigurnost pre prvih školskih obaveza.",
+          "Zadaci su pažljivo osmišljeni tako da prate postepen napredak - od jednostavnijih ka složenijim aktivnostima, čime dete razvija sigurnost u sopstvene sposobnosti i stiče samopouzdanje pred prve školske obaveze.",
       },
       {
         title: "Pažljivo osmišljen materijal",
         description:
-          "Svaka sveska je postavljena tako da prati razvojni ritam predškolskog uzrasta.",
+          "Svaka sveska je koncipirana tako da prati razvojni ritam predškolskog uzrasta.",
       },
       {
-        title: "Podrška i roditeljima",
+        title: "Podrška",
         description:
-          "Lak izbor paketa i pregledna struktura pomažu roditeljima da lako odaberu ono što njihovom detetu najviše odgovara.",
+          "Lak izbor paketa i pregledna struktura pomažu da lako odaberete ono što vašem detetu najviše odgovara.",
       },
     ],
   },
@@ -330,7 +330,7 @@ const workbookContentSr: WorkbookLandingContent = {
         label: "Kompletna ponuda",
         eyebrow: "Sve 3 radne sveske",
         description:
-          "Za roditelje koji žele najpotpuniju pripremu na jednom mestu, bez dodatnog razmišljanja oko kombinovanja.",
+          "Za roditelje koji žele najpotpuniju pripremu na jednom mestu, bez razmišljanja oko kombinovanja.",
         packages: fullPackageSr,
       },
     ],
@@ -349,7 +349,7 @@ const workbookContentSr: WorkbookLandingContent = {
     label: "Porudžbina / upit",
     title: "Pošaljite upit i izaberite paket koji želite.",
     description:
-      "Ako ste kliknuli na paket, on je već unapred odabran u formi. Ostavite osnovne podatke i kratku napomenu ako želite dodatne informacije pre porudžbine.",
+      "Ako ste kliknuli na paket, on je već unapred odabran u formi. Ostavite osnovne podatke i kratku napomenu ako želite dopunske informacije pre porudžbine.",
     fields: {
       parentName: "Ime roditelja",
       phone: "Telefon",
@@ -362,7 +362,7 @@ const workbookContentSr: WorkbookLandingContent = {
       phone: "npr. 06x xxx xxxx",
       email: "Opcioni email za odgovor",
       message:
-        "Napomena, pitanje ili dodatna informacija koju želite da podelite.",
+        "Napomena, pitanje ili dopunska informacija koju želite da podelite.",
       selectPackage: "Izaberite paket",
     },
     submitLabel: "Pošalji upit",
