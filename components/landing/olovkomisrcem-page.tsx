@@ -23,16 +23,16 @@ const workbookPreviewMap = {
 const workbookInsidePreviewMap = {
   srpski: [
     workbookPreviewMap.srpski,
-    encodeURI("/srpski1.jpeg"),
-    encodeURI("/srpski2.jpeg"),
-    encodeURI("/sprski3.jpeg"),
+    "/srp11.jpeg",
+    "/srp22.jpeg",
+    "/srp33.jpeg",
   ],
-  matematika: [workbookPreviewMap.matematika, "/mat1.jpeg", "/mat2.jpeg", "/mat3.jpeg"],
+  matematika: [workbookPreviewMap.matematika, "/mat11.jpeg", "/mat22.jpeg", "/mat33.jpeg"],
   svet: [
     workbookPreviewMap.svet,
-    encodeURI("/svet oko nas .jpeg"),
-    encodeURI("/svet oko nas .jpeg"),
-    encodeURI("/svet oko nas .jpeg"),
+    "/sv11.jpeg",
+    "/sv22.jpeg",
+    "/sv33.jpeg",
   ],
 } as const;
 const InstagramIcon = ({ className }: { className?: string }) => (
