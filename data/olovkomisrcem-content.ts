@@ -263,7 +263,7 @@ const workbookContentSr: WorkbookLandingContent = {
     title:
       "Nežan korak ka školi za male predškolce i mirnije roditelje.",
     description:
-      "Dobro došli na Olovkom i srcem – mesto pažljivo osmišljenih edukativnih materijala koji podržavaju dečiji razvoj, a učenje pretvaraju u zabavu",
+      "Dobro došli na Olovkom i srcem – mesto pažljivo osmišljenih edukativnih materijala koji podržavaju dečiji razvoj, a učenje pretvaraju u zabavu.",
     primaryCta: "Pogledaj pakete",
     secondaryCta: "Poruči ili pošalji upit",
     details: [

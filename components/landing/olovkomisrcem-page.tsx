@@ -516,6 +516,7 @@ export function OlovkomISrcemPage({
       }),
     [availableAddonCategories, bundlePdfFilter, pdfCards],
   );
+  const desktopStandalonePdfCards = useMemo(() => pdfCards, [pdfCards]);
   const selectedBundleAddons = useMemo(
     () => availableBundleAddons.filter((addon) => allSelectedPdfIds.includes(addon.id)),
     [allSelectedPdfIds, availableBundleAddons],
@@ -1879,13 +1880,69 @@ export function OlovkomISrcemPage({
                               </p>
                               <h3 className="mt-2 text-[1.14rem] font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
                                 {language === "sr"
-                                  ? "Odmah dodajte i materijale koji ulaze u finalnu cenu"
+                                  ? selectedBooks.length
+                                    ? "Odmah dodajte i materijale koji ulaze u finalnu cenu"
+                                    : "Poruči i samo dopunske PDF materijale"
                                   : "Add materials that go into the same order"}
                               </h3>
                             </div>
                           </div>
 
-                          {availableBundleAddons.length ? (
+                          {selectedBooks.length === 0 ? (
+                            <div className="mt-4 grid gap-3 xl:grid-cols-2">
+                              {desktopStandalonePdfCards.map((addon) => {
+                                const isSelected = allSelectedPdfIds.includes(addon.id);
+                                const categoryMeta = pdfCategoryMeta[addon.category];
+
+                                return (
+                                  <button
+                                    key={`desktop-standalone-pdf-${addon.id}`}
+                                    type="button"
+                                    onClick={() => handlePdfToggle(addon.id)}
+                                    className="flex items-center gap-3 rounded-[20px] border px-4 py-3 text-left shadow-[0_14px_28px_-24px_rgba(32,50,79,0.14)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_36px_-28px_rgba(32,50,79,0.18)]"
+                                    style={{
+                                      borderColor: isSelected ? `${selectedPdfAccent}88` : "rgba(198,211,230,0.34)",
+                                      background: isSelected
+                                        ? `linear-gradient(180deg, ${selectedPdfTone} 0%, rgba(255,255,255,0.98) 100%)`
+                                        : "rgba(255,255,255,0.86)",
+                                    }}
+                                  >
+                                    <span
+                                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                                      style={{ backgroundColor: categoryMeta.accent }}
+                                    />
+                                    <div className="min-w-0 flex-1">
+                                      <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
+                                        {addon.shortTitle}
+                                      </p>
+                                      <div className="mt-1 flex items-center justify-between gap-3">
+                                        <span className="text-[12px] text-[#6d83a0]">
+                                          {addon.priceLabel}
+                                        </span>
+                                        <span
+                                          className="rounded-full px-3 py-1 text-[10px] font-semibold"
+                                          style={{
+                                            backgroundColor: isSelected
+                                              ? `${selectedPdfAccent}16`
+                                              : "rgba(255,255,255,0.82)",
+                                            color: isSelected ? selectedPdfAccent : "#6c84a2",
+                                          }}
+                                        >
+                                          {isSelected
+                                            ? language === "sr"
+                                              ? "Ukloni"
+                                              : "Remove"
+                                            : language === "sr"
+                                              ? "Dodaj"
+                                              : "Add"}
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          ) : availableBundleAddons.length ? (
                             <div className="mt-4 grid gap-3 xl:grid-cols-2">
                               {availableBundleAddons.map((addon) => {
                                 const isSelected = allSelectedPdfIds.includes(addon.id);
@@ -1979,9 +2036,11 @@ export function OlovkomISrcemPage({
                               <span className="max-w-[65%] text-right font-semibold text-[#233750]">
                                 {selectedBookLabels.length
                                   ? selectedBookLabels.join(" + ")
+                                  : hasPdfSelection
+                                    ? currentOrderLabel
                                   : language === "sr"
-                                    ? "Odaberi sveske"
-                                    : "Choose workbooks"}
+                                    ? "Odaberi sveske ili PDF"
+                                    : "Choose workbooks or PDF"}
                               </span>
                             </div>
                             {hasPdfSelection ? (
@@ -2004,9 +2063,11 @@ export function OlovkomISrcemPage({
                               >
                                 {selectedBooks.length
                                   ? workbookTotalPriceLabel
+                                  : hasPdfSelection
+                                    ? pdfSummaryPrice
                                   : language === "sr"
-                                    ? "Izaberi sveske"
-                                    : "Choose workbooks"}
+                                    ? "Izaberi sveske ili PDF"
+                                    : "Choose workbooks or PDF"}
                               </span>
                             </div>
                           </div>
@@ -2024,10 +2085,10 @@ export function OlovkomISrcemPage({
                               </div>
                               <div className="grid gap-1">
                                 <p className="text-base font-semibold text-[#233750]">
-                                  {copy.successTitle}
+                                  {isPdfOnlyCheckout ? copy.pdfSuccessTitle : copy.successTitle}
                                 </p>
                                 <p className="text-sm leading-6 text-[#607693]">
-                                  {copy.successText}
+                                  {isPdfOnlyCheckout ? copy.pdfSuccessText : copy.successText}
                                 </p>
                               </div>
                               <button
@@ -2040,7 +2101,7 @@ export function OlovkomISrcemPage({
                             </section>
                           ) : (
                             <form
-                              onSubmit={handleInquirySubmit}
+                              onSubmit={isPdfOnlyCheckout ? handlePdfSubmit : handleInquirySubmit}
                               className="relative overflow-hidden rounded-[24px] border p-4 shadow-[0_24px_52px_-34px_rgba(32,50,79,0.16)]"
                               style={{
                                 borderColor: `${activeAccent}2c`,
@@ -2054,7 +2115,11 @@ export function OlovkomISrcemPage({
                               />
                               <div className="relative">
                                 <h3 className="text-[1.1rem] font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)]">
-                                  {language === "sr" ? "Unesi podatke i pošalji upit" : "Enter details and send inquiry"}
+                                  {language === "sr"
+                                    ? isPdfOnlyCheckout
+                                      ? "Unesi podatke i poruči PDF"
+                                      : "Unesi podatke i pošalji upit"
+                                    : "Enter details and send inquiry"}
                                 </h3>
                               </div>
 
@@ -2065,8 +2130,12 @@ export function OlovkomISrcemPage({
                                   </span>
                                   <input
                                     type="text"
-                                    value={formValues.parentName}
-                                    onChange={(event) => handleFormValueChange("parentName", event.target.value)}
+                                    value={isPdfOnlyCheckout ? pdfForm.parentName : formValues.parentName}
+                                    onChange={(event) =>
+                                      isPdfOnlyCheckout
+                                        ? handlePdfFormValueChange("parentName", event.target.value)
+                                        : handleFormValueChange("parentName", event.target.value)
+                                    }
                                     placeholder={copy.fullNamePlaceholder}
                                     className="min-h-13 rounded-[18px] border border-[rgba(198,211,230,0.34)] bg-white/88 px-4 py-3 text-sm text-[#233750] outline-none placeholder:text-[#9aaac0] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] transition focus:shadow-[0_0_0_4px_rgba(223,126,159,0.08)]"
                                     style={{ caretColor: activeAccent }}
@@ -2079,8 +2148,12 @@ export function OlovkomISrcemPage({
                                   </span>
                                   <input
                                     type="tel"
-                                    value={formValues.phone}
-                                    onChange={(event) => handleFormValueChange("phone", event.target.value)}
+                                    value={isPdfOnlyCheckout ? pdfForm.phone : formValues.phone}
+                                    onChange={(event) =>
+                                      isPdfOnlyCheckout
+                                        ? handlePdfFormValueChange("phone", event.target.value)
+                                        : handleFormValueChange("phone", event.target.value)
+                                    }
                                     placeholder={copy.phonePlaceholder}
                                     className="min-h-13 rounded-[18px] border border-[rgba(198,211,230,0.34)] bg-white/88 px-4 py-3 text-sm text-[#233750] outline-none placeholder:text-[#9aaac0] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] transition focus:shadow-[0_0_0_4px_rgba(223,126,159,0.08)]"
                                     style={{ caretColor: activeAccent }}
@@ -2093,8 +2166,12 @@ export function OlovkomISrcemPage({
                                   </span>
                                   <input
                                     type="email"
-                                    value={formValues.email}
-                                    onChange={(event) => handleFormValueChange("email", event.target.value)}
+                                    value={isPdfOnlyCheckout ? pdfForm.email : formValues.email}
+                                    onChange={(event) =>
+                                      isPdfOnlyCheckout
+                                        ? handlePdfFormValueChange("email", event.target.value)
+                                        : handleFormValueChange("email", event.target.value)
+                                    }
                                     placeholder={copy.emailPlaceholder}
                                     className="min-h-13 rounded-[18px] border border-[rgba(198,211,230,0.34)] bg-white/88 px-4 py-3 text-sm text-[#233750] outline-none placeholder:text-[#9aaac0] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] transition focus:shadow-[0_0_0_4px_rgba(223,126,159,0.08)]"
                                     style={{ caretColor: activeAccent }}
@@ -2107,28 +2184,54 @@ export function OlovkomISrcemPage({
                                   </span>
                                   <input
                                     type="text"
-                                    value={formValues.address}
-                                    onChange={(event) => handleFormValueChange("address", event.target.value)}
+                                    value={isPdfOnlyCheckout ? pdfForm.address : formValues.address}
+                                    onChange={(event) =>
+                                      isPdfOnlyCheckout
+                                        ? handlePdfFormValueChange("address", event.target.value)
+                                        : handleFormValueChange("address", event.target.value)
+                                    }
                                     placeholder={copy.addressPlaceholder}
                                     className="min-h-13 rounded-[18px] border border-[rgba(198,211,230,0.34)] bg-white/88 px-4 py-3 text-sm text-[#233750] outline-none placeholder:text-[#9aaac0] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] transition focus:shadow-[0_0_0_4px_rgba(223,126,159,0.08)]"
                                     style={{ caretColor: activeAccent }}
                                   />
                                 </label>
 
+                                <div className="rounded-[18px] border border-white/70 bg-white/68 px-4 py-3 text-center text-[14px] leading-[1.45] text-[#607693]">
+                                  {isPdfOnlyCheckout
+                                    ? language === "sr"
+                                      ? "Na email dobijate instrukcije za uplatu i QR kod. Posle potvrde uplate šaljemo PDF."
+                                      : "You will receive payment instructions and a QR code by email. After payment confirmation we send the PDF."
+                                    : language === "sr"
+                                      ? "Nakon slanja dobijate email sa instrukcijama, a zatim i potvrdu porudžbine."
+                                      : "After submitting you receive instructions by email, followed by the order confirmation."}
+                                </div>
+
                                 <button
                                   type="submit"
-                                  disabled={isSubmitting || selectedBooks.length === 0}
+                                  disabled={
+                                    isPdfOnlyCheckout
+                                      ? isPdfSubmitting
+                                      : isSubmitting || !canOpenStepThree
+                                  }
                                   className="inline-flex min-h-14 items-center justify-center rounded-full px-5 py-3 text-base font-semibold text-white shadow-[0_20px_38px_-20px_rgba(32,50,79,0.24)] transition duration-200 disabled:cursor-not-allowed disabled:opacity-75"
                                   style={{
                                     background: `linear-gradient(135deg, ${activeAccent}, #df7e9f)`,
                                   }}
                                 >
-                                  {isSubmitting ? copy.submitting : language === "sr" ? "Poruči odmah" : "Order now"}
+                                  {isPdfOnlyCheckout
+                                    ? isPdfSubmitting
+                                      ? copy.pdfSubmitting
+                                      : copy.pdfSubmit
+                                    : isSubmitting
+                                      ? copy.submitting
+                                      : language === "sr"
+                                        ? "Poruči odmah"
+                                        : "Order now"}
                                 </button>
 
-                                {submitError ? (
+                                {(isPdfOnlyCheckout ? pdfError : submitError) ? (
                                   <p className="rounded-[16px] border border-[rgba(180,35,24,0.12)] bg-[rgba(180,35,24,0.04)] px-4 py-3 text-center text-sm leading-6 text-[#b42318]">
-                                    {submitError}
+                                    {isPdfOnlyCheckout ? pdfError : submitError}
                                   </p>
                                 ) : null}
                               </div>
@@ -3336,7 +3439,7 @@ export function OlovkomISrcemPage({
                       </h2>
                       <p className="mt-4 max-w-[30rem] text-[1rem] leading-8 text-[#607693]">
                         {language === "sr"
-                          ? "Topla i pregledna priprema za školu kroz sveske i dopunske materijale za rad kod kuće."
+                          ? "Pazljivo osmišljeni edukativni materijali."
                           : "A warm and structured school-readiness program with workbooks and extra materials for home use."}
                       </p>
                     </div>
