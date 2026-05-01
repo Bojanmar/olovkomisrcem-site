@@ -417,11 +417,11 @@ export function OlovkomISrcemPage({
       language === "sr"
         ? {
             single:
-              "Idealno ako zelis da krenes od jedne oblasti i vidis sta detetu trenutno najvise prija.",
+              "Idealno ako želiš da kreneš od jedne oblasti i vidiš šta detetu trenutno najviše prija.",
             double:
-              "Najbolji balans za roditelje koji zele konkretniju pripremu, ali i dalje jednostavan izbor.",
+              "Najbolji balans za roditelje koji žele konkretniju pripremu, ali i dalje jednostavan izbor.",
             full:
-              "Najpotpuniji paket za porodice koje zele celovit program bez razmisljanja oko kombinovanja.",
+              "Najpotpuniji paket za porodice koje žele celovit program bez razmišljanja oko kombinovanja.",
           }
         : {
             single:
@@ -785,7 +785,7 @@ export function OlovkomISrcemPage({
       if (current.length >= 2) {
         setBookError(
           language === "sr"
-            ? "Za ovaj paket mozete izabrati tacno 2 knjige."
+            ? "Za ovaj paket možete izabrati tačno 2 knjige."
             : "You can select exactly 2 workbooks for this package.",
         );
         return current;
@@ -1069,7 +1069,7 @@ export function OlovkomISrcemPage({
     } catch {
       setSubmitError(
         language === "sr"
-          ? "Ne mozemo sada da posaljemo porudzbinu."
+          ? "Ne možemo sada da pošaljemo porudžbinu."
           : "We could not send your order right now.",
       );
     } finally {
@@ -1299,7 +1299,7 @@ export function OlovkomISrcemPage({
     } catch {
       setPdfError(
         language === "sr"
-          ? "Ne mozemo sada da posaljemo instrukcije za uplatu."
+          ? "Ne možemo sada da pošaljemo instrukcije za uplatu."
           : "We could not send payment instructions right now.",
       );
     } finally {
@@ -1371,7 +1371,7 @@ export function OlovkomISrcemPage({
               href={orderSectionHref}
               className="inline-flex min-h-12 items-center justify-center rounded-full bg-[linear-gradient(135deg,#e88db1,#df7e9f)] px-7 text-base font-semibold text-white shadow-[0_22px_38px_-24px_rgba(223,126,159,0.54)]"
             >
-              {language === "sr" ? "Poruci" : "Order"}
+              {language === "sr" ? "Poruči" : "Order"}
             </a>
           </div>
         </div>
@@ -1534,7 +1534,7 @@ export function OlovkomISrcemPage({
                       </h2>
                       <p className="mx-auto mt-3 max-w-[42rem] text-[0.97rem] leading-7 text-[#677b95]">
                         {language === "sr"
-                          ? "Sve tri sveske pripadaju istom programu i zajedno cine celovitu pripremu za skolu. Ispod mozes da prelistas i glavne sveske i dopunske PDF materijale."
+                          ? "Sve tri sveske i dopunski materijali pripadaju istom programu i zajedno čine celovitu pripremu za školu. Ispod možeš da prelistaš i sveske i dopunske materijale."
                           : "Browse the three main workbooks together with the extra PDF materials in one clear section."}
                       </p>
                     </div>
@@ -1671,7 +1671,7 @@ export function OlovkomISrcemPage({
                         </p>
                         <p className="mt-1 text-[0.96rem] leading-6 text-[#677b95]">
                           {language === "sr"
-                            ? "Mali pregled dopunskih materijala koje mozes pregledati posebno."
+                            ? "Mali pregled dodatnih materijala."
                             : "A smaller swipe preview of extra materials you can browse separately."}
                         </p>
                       </div>
@@ -1679,7 +1679,7 @@ export function OlovkomISrcemPage({
                         href="#porucivanje"
                         className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/80 bg-white/86 px-4 text-sm font-semibold text-[#5f7899] shadow-[0_14px_28px_-22px_rgba(32,50,79,0.18)]"
                       >
-                        {language === "sr" ? 'Dodaj u porudzbinu' : "Add to order"}
+                        {language === "sr" ? 'Dodaj u porudžbinu' : "Add to order"}
                       </a>
                     </div>
 
@@ -1728,7 +1728,7 @@ export function OlovkomISrcemPage({
                       {copy.groupLabel}
                     </p>
                     <h2 className="mt-2 text-[1.42rem] leading-[1.02] font-semibold tracking-[-0.055em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[2.28rem]">
-                      {language === "sr" ? "Poruci" : "Order"}
+                      {language === "sr" ? "Poruči" : "Order"}
                     </h2>
                     <p className="mx-auto mt-3 hidden max-w-[42rem] text-sm leading-7 text-[#677b95] lg:block">
                       {copy.packagesHint}
@@ -1942,7 +1942,7 @@ export function OlovkomISrcemPage({
                           ) : (
                             <div className="mt-4 rounded-[20px] border border-dashed border-[rgba(187,202,226,0.35)] bg-white/70 px-4 py-5 text-sm leading-6 text-[#6d83a0]">
                               {language === "sr"
-                                ? "Dopunski PDF materijali se prikazuju kada izaberes sveske iz oblasti za koje postoje dopunski materijali."
+                                ? "Dopunski PDF materijali se prikazuju kada izabereš sveske iz oblasti za koje postoje dopunski materijali."
                                 : "PDF add-ons appear after you choose workbooks from categories with extra materials."}
                             </div>
                           )}
@@ -1959,7 +1959,7 @@ export function OlovkomISrcemPage({
                           }}
                         >
                           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7d93af]">
-                            {language === "sr" ? "Tvoja porudzbina" : "Your order"}
+                            {language === "sr" ? "Tvoja porudžbina" : "Your order"}
                           </p>
                           <div className="mt-3 grid gap-2.5 text-sm text-[#4e6483]">
                             <div className="flex items-center justify-between gap-3 rounded-[16px] bg-white/76 px-3 py-2.5">
@@ -2054,7 +2054,7 @@ export function OlovkomISrcemPage({
                               />
                               <div className="relative">
                                 <h3 className="text-[1.1rem] font-semibold tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)]">
-                                  {language === "sr" ? "Unesi podatke i posalji upit" : "Enter details and send inquiry"}
+                                  {language === "sr" ? "Unesi podatke i pošalji upit" : "Enter details and send inquiry"}
                                 </h3>
                               </div>
 
@@ -2123,7 +2123,7 @@ export function OlovkomISrcemPage({
                                     background: `linear-gradient(135deg, ${activeAccent}, #df7e9f)`,
                                   }}
                                 >
-                                  {isSubmitting ? copy.submitting : language === "sr" ? "Poruci odmah" : "Order now"}
+                                  {isSubmitting ? copy.submitting : language === "sr" ? "Poruči odmah" : "Order now"}
                                 </button>
 
                                 {submitError ? (
@@ -2378,7 +2378,7 @@ export function OlovkomISrcemPage({
                               {selectedPackage.selectionCount === 3 ? (
                                 <p className="mt-1 text-[13px] leading-5 text-[#6d83a0]">
                                   {language === "sr"
-                                    ? "Sve tri knjige su vec ukljucene u ovom paketu."
+                                    ? "Sve tri knjige su već uključene u ovom paketu."
                                     : "All three books are already included in this package."}
                                 </p>
                               ) : null}
@@ -2731,7 +2731,7 @@ export function OlovkomISrcemPage({
                         }}
                       >
                         <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7d93af]">
-                          {language === "sr" ? "Tvoja porudzbina" : "Your order"}
+                          {language === "sr" ? "Tvoja porudžbina" : "Your order"}
                         </p>
                         <div className="mt-3 grid gap-2.5 text-sm text-[#4e6483]">
                           <div className="flex items-center justify-between gap-3 rounded-[16px] bg-white/76 px-3 py-2.5">
@@ -2828,13 +2828,13 @@ export function OlovkomISrcemPage({
                               {isPdfOnlyCheckout ? copy.pdfSuccessText : copy.successText}
                             </p>
                             <p className="text-[12px] font-semibold tracking-[0.02em] text-[#6d83a0]">
-                              {isPdfOnlyCheckout
-                                ? language === "sr"
-                                  ? "Sledece: proverite email i pratite instrukcije za uplatu."
-                                  : "Next: check your email and follow the payment instructions."
-                                : language === "sr"
-                                  ? "Sledece: proverite email i ocekujte potvrdu porudzbine."
-                                  : "Next: check your email and expect the order confirmation."}
+                                  {isPdfOnlyCheckout
+                                    ? language === "sr"
+                                      ? "Sledeće: proverite email i pratite instrukcije za uplatu."
+                                      : "Next: check your email and follow the payment instructions."
+                                    : language === "sr"
+                                      ? "Sledeće: proverite email i očekujte potvrdu porudžbine."
+                                      : "Next: check your email and expect the order confirmation."}
                             </p>
                           </div>
                           <button
@@ -2976,10 +2976,10 @@ export function OlovkomISrcemPage({
                             <div className="rounded-[18px] border border-white/70 bg-white/68 px-4 py-3 text-center text-[14px] leading-[1.45] text-[#607693]">
                               {isPdfOnlyCheckout
                                 ? language === "sr"
-                                  ? "Na email dobijate instrukcije za uplatu i QR kod. Posle potvrde uplate saljemo PDF."
+                                  ? "Na email dobijate instrukcije za uplatu i QR kod. Posle potvrde uplate šaljemo PDF."
                                   : "You will receive payment instructions and a QR code by email. After payment confirmation we send the PDF."
                                 : language === "sr"
-                                  ? "Nakon slanja dobijate email sa instrukcijama, a zatim i potvrdu porudzbine."
+                                  ? "Nakon slanja dobijate email sa instrukcijama, a zatim i potvrdu porudžbine."
                                   : "After submitting you receive instructions by email, followed by the order confirmation."}
                             </div>
 
@@ -3002,7 +3002,7 @@ export function OlovkomISrcemPage({
                                 : isSubmitting
                                   ? copy.submitting
                                   : language === "sr"
-                                    ? "Poruci odmah"
+                                    ? "Poruči odmah"
                                     : "Order now"}
                             </button>
 
@@ -3035,11 +3035,11 @@ export function OlovkomISrcemPage({
                         {copy.pdfHint}
                       </p>
                     </div>
-                    <p className="hidden max-w-[24rem] text-sm leading-6 text-[#6b809d] lg:block">
-                      {language === "sr"
-                        ? "Materijali su organizovani tako da se lako uporede i dodaju bez narusavanja glavne porudzbine."
-                        : "The materials are organized to be compared and added quickly without interrupting the main order flow."}
-                    </p>
+                      <p className="hidden max-w-[24rem] text-sm leading-6 text-[#6b809d] lg:block">
+                        {language === "sr"
+                          ? "Materijali su organizovani tako da se lako uporede i dodaju bez narušavanja glavne porudžbine."
+                          : "The materials are organized to be compared and added quickly without interrupting the main order flow."}
+                      </p>
                   </div>
 
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -3336,7 +3336,7 @@ export function OlovkomISrcemPage({
                       </h2>
                       <p className="mt-4 max-w-[30rem] text-[1rem] leading-8 text-[#607693]">
                         {language === "sr"
-                          ? "Topla i pregledna priprema za skolu kroz sveske i dopunske materijale za rad kod kuce."
+                          ? "Topla i pregledna priprema za školu kroz sveske i dopunske materijale za rad kod kuće."
                           : "A warm and structured school-readiness program with workbooks and extra materials for home use."}
                       </p>
                     </div>
@@ -3348,7 +3348,7 @@ export function OlovkomISrcemPage({
                       <div className="mt-4 grid gap-3 text-[1rem] text-[#607693]">
                         <a href="#o-programu">O programu</a>
                         <a href="#sveske">Sveske</a>
-                        <a href="#porucivanje">Porucivanje</a>
+                        <a href="#porucivanje">Poručivanje</a>
                         <a href="#kontakt">{language === "sr" ? "Pitaj nas" : "Ask us"}</a>
                       </div>
                     </div>

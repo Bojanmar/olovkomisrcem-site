@@ -117,14 +117,14 @@ const singlePackagesSr: WorkbookPackage[] = [
     title: "Radna sveska - Srpski jezik",
     shortTitle: "Srpski jezik",
     description:
-      "Pazljivo osmisljeni zadaci za glasove, slova, razumevanje i jezicku sigurnost pred polazak u prvi razred.",
+      "Pažljivo osmišljeni zadaci za glasove, slova, razumevanje i jezičku sigurnost pred polazak u prvi razred.",
     includes: [
       "Zadaci za slova, glasove i govor",
-      "Vezbe paznje i razumevanja",
-      "Lagane aktivnosti za rad kod kuce",
+      "Vežbe pažnje i razumevanja",
+      "Lagane aktivnosti za rad kod kuće",
     ],
     price: "2.499 RSD",
-    ctaLabel: "Zelim ovu svesku",
+    ctaLabel: "Želim ovu svesku",
     badge: "Mini ponuda",
     highlight: "#f9dbe4",
     accent: "#ec8db3",
@@ -135,14 +135,14 @@ const singlePackagesSr: WorkbookPackage[] = [
     title: "Radna sveska - Matematika",
     shortTitle: "Matematika",
     description:
-      "Topla i jasna priprema za brojanje, poredjenje, oblike i prve matematicke pojmove kroz igru.",
+      "Topla i jasna priprema za brojanje, poređenje, oblike i prve matematičke pojmove kroz igru.",
     includes: [
       "Brojevi, oblici i osnovni odnosi",
-      "Zadaci za logicko povezivanje",
-      "Vezbe prilagodjene predskolskom uzrastu",
+      "Zadaci za logičko povezivanje",
+      "Vežbe prilagođene predškolskom uzrastu",
     ],
     price: "2.499 RSD",
-    ctaLabel: "Poruci ovu svesku",
+    ctaLabel: "Poruči ovu svesku",
     badge: "Mini ponuda",
     highlight: "#dff1ff",
     accent: "#67aee8",
@@ -153,11 +153,11 @@ const singlePackagesSr: WorkbookPackage[] = [
     title: "Radna sveska - Svet oko nas",
     shortTitle: "Svet oko nas",
     description:
-      "Radoznale teme i zadaci koji pomazu detetu da upozna svet oko sebe i razvija sigurnost u razmisljanju.",
+      "Radoznale teme i zadaci koji pomažu detetu da upozna svet oko sebe i razvija sigurnost u razmišljanju.",
     includes: [
-      "Teme iz svakodnevnog okruzenja",
-      "Pitanja, uocavanje i povezivanje",
-      "Aktivnosti za radoznalost i pripremu za skolu",
+      "Teme iz svakodnevnog okruženja",
+      "Pitanja, uočavanje i povezivanje",
+      "Aktivnosti za radoznalost i pripremu za školu",
     ],
     price: "2.499 RSD",
     ctaLabel: "Izaberi ovu svesku",
@@ -174,11 +174,11 @@ const doublePackagesSr: WorkbookPackage[] = [
     title: "Paket 1 - Srpski jezik + Matematika",
     shortTitle: "Srpski + Matematika",
     description:
-      "Najprirodnija kombinacija za roditelje koji zele pripremu za jezik i prve matematicke vestine u jednom paketu.",
+      "Najprirodnija kombinacija za roditelje koji žele pripremu za jezik i prve matematičke veštine u jednom paketu.",
     includes: [
       "Radna sveska - Srpski jezik",
       "Radna sveska - Matematika",
-      "Dve kljucne oblasti pripreme za prvi razred",
+      "Dve ključne oblasti pripreme za prvi razred",
     ],
     price: "4.499 RSD",
     ctaLabel: "Izaberi paket",
@@ -192,14 +192,14 @@ const doublePackagesSr: WorkbookPackage[] = [
     title: "Paket 2 - Srpski jezik + Svet oko nas",
     shortTitle: "Srpski + Svet oko nas",
     description:
-      "Odlican izbor za dete koje kroz jezik i upoznavanje sveta gradi radoznalost, recnik i sigurnost u radu.",
+      "Odličan izbor za dete koje kroz jezik i upoznavanje sveta gradi radoznalost, rečnik i sigurnost u radu.",
     includes: [
       "Radna sveska - Srpski jezik",
       "Radna sveska - Svet oko nas",
-      "Sadrzaj za jezik, razumevanje i okolinu",
+      "Sadržaj za jezik, razumevanje i okolinu",
     ],
     price: "4.499 RSD",
-    ctaLabel: "Zelim ovaj paket",
+    ctaLabel: "Želim ovaj paket",
     badge: "Set od dve sveske",
     highlight: "#ddf6f0",
     accent: "#76c6ad",
@@ -214,10 +214,10 @@ const doublePackagesSr: WorkbookPackage[] = [
     includes: [
       "Radna sveska - Matematika",
       "Radna sveska - Svet oko nas",
-      "Logika, brojanje i istrazivanje sveta",
+      "Logika, brojanje i istraživanje sveta",
     ],
     price: "4.499 RSD",
-    ctaLabel: "Hocu ovu kombinaciju",
+    ctaLabel: "Hoću ovu kombinaciju",
     badge: "Set od dve sveske",
     highlight: "#e6e0ff",
     accent: "#9a88df",
@@ -231,15 +231,15 @@ const fullPackageSr: WorkbookPackage[] = [
     title: "Kompletna ponuda - Sve 3 radne sveske",
     shortTitle: "Kompletna ponuda",
     description:
-      "Najpotpunija priprema za polazak u prvi razred, osmisljena tako da dete kroz miran tempo i igru vezba kljucne predskolske vestine.",
+      "Najpotpunija priprema za polazak u prvi razred, osmišljena tako da dete kroz miran tempo i igru vežba ključne predškolske veštine.",
     includes: [
       "Sve 3 radne sveske u jednom paketu",
       "Srpski jezik, Matematika i Svet oko nas",
-      "Celovita priprema za skolu",
-      "Idealno za roditelje koji zele kompletan materijal na jednom mestu",
+      "Celovita priprema za školu",
+      "Idealno za roditelje koji žele kompletan materijal na jednom mestu",
     ],
     price: "6.499 RSD",
-    ctaLabel: "Poruci ceo set",
+    ctaLabel: "Poruči ceo set",
     badge: "Kompletna ponuda",
     highlight: "#ffe9d6",
     accent: "#efac6d",
@@ -312,9 +312,9 @@ const workbookContentSr: WorkbookLandingContent = {
       {
         id: "single",
         label: "Mini ponuda",
-        eyebrow: "3 pojedinacne opcije",
+        eyebrow: "3 pojedinačne opcije",
         description:
-          "Za roditelje koji zele da krenu od jedne oblasti i izaberu fokus koji detetu trenutno najvise znaci.",
+          "Za roditelje koji žele da krenu od jedne oblasti i izaberu fokus koji detetu trenutno najviše znači.",
         packages: singlePackagesSr,
       },
       {
@@ -380,34 +380,34 @@ const workbookContentSr: WorkbookLandingContent = {
     label: "Česta pitanja",
     title: "Kratki odgovori za roditelje pre porudžbine.",
     description:
-      "Sadrzaj FAQ sekcije je jednostavan za kasnije menjanje i dopunu kako ponuda bude rasla.",
+      "Sadržaj FAQ sekcije je jednostavan za kasnije menjanje i dopunu kako ponuda bude rasla.",
     items: [
       {
         question: "Za koji uzrast su namenjene radne sveske?",
         answer:
-          "Prvenstveno su namenjene predskolcima, odnosno deci koja se pripremaju za polazak u prvi razred.",
+          "Prvenstveno su namenjene predškolcima, odnosno deci koja se pripremaju za polazak u prvi razred.",
       },
       {
         question: "Da li su pogodne kao priprema za prvi razred?",
         answer:
-          "Da. Materijali su osmisljenji tako da kroz igru i vezbu podrze vestine koje su korisne pre polaska u skolu.",
+          "Da. Materijali su osmišljeni tako da kroz igru i vežbu podrže veštine koje su korisne pre polaska u školu.",
       },
       {
-        question: "Kako mogu da porucim?",
+        question: "Kako mogu da poručim?",
         answer:
-          "Potrebno je samo da izaberete paket i posaljete upit kroz formu na ovoj stranici.",
+          "Potrebno je samo da izaberete paket i pošaljete upit kroz formu na ovoj stranici.",
       },
       {
         question: "Da li mogu da uzmem samo jednu radnu svesku?",
         answer:
-          "Naravno. U sekciji sa paketima postoje tri pojedinacne radne sveske koje mozete zasebno da odaberete.",
+          "Naravno. U sekciji sa paketima postoje tri pojedinačne radne sveske koje možete zasebno da odaberete.",
       },
     ],
   },
   footerCta: {
-    title: "Izaberite paket koji najlepse prati dete u pripremi za skolu.",
+    title: "Izaberite paket koji najlepše prati dete u pripremi za školu.",
     description:
-      "Bilo da zelite jednu svesku, dve pazljivo slozene kombinacije ili ceo komplet, sve je spremno za brz i prijatan izbor.",
+      "Bilo da želite jednu svesku, dve pažljivo složene kombinacije ili ceo komplet, sve je spremno za brz i prijatan izbor.",
     button: "Vrati me na pakete",
   },
 };
