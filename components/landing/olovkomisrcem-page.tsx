@@ -95,8 +95,8 @@ const uiCopy = {
   sr: {
     packagesTitle: "Izaberi paket za poručivanje",
     packagesHint: "Prvo izaberi ponudu, zatim odaberi knjigu ili kombinaciju i ostavi podatke za porudžbinu.",
-    pdfTitle: "Dopunski PDF materijali",
-    pdfHint: "Možete poručiti i dopunske PDF materijale za štampu i vežbu.",
+    pdfTitle: "Poruči samo dopunske PDF materijale",
+    pdfHint: "Možete poručiti dopunske PDF materijale za štampu i vežbu.",
     pdfOrderHint: "",
     pdfEmailLabel: "Email adresa",
     pdfEmailPlaceholder: "ime@email.com",
