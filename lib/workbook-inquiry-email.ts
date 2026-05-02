@@ -113,7 +113,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
       recipient: olovkomPaymentConfig.recipient,
       accountNumber: olovkomPaymentConfig.accountNumber,
       amountRsd: inquiry.priceRsd,
-      purpose: "Porudžbina materijala",
+      purpose: "Kupovina edukativnih materijala",
       referenceNumber: inquiry.orderId,
     },
     inquiry.id,

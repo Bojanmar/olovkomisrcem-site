@@ -2012,7 +2012,7 @@ export function OlovkomISrcemPage({
                                 {language === "sr"
                                   ? selectedBooks.length
                                     ? "Odmah dodajte i materijale koji ulaze u finalnu cenu"
-                                    : "Poruči i samo dopunske PDF materijale"
+                                    : "Poruči samo dopunske PDF materijale"
                                   : "Add materials that go into the same order"}
                               </h3>
                             </div>
@@ -2830,7 +2830,7 @@ export function OlovkomISrcemPage({
                                   return (
                                     <div
                                       key={`bundle-addon-${addon.id}`}
-                                      className="flex flex-col gap-3 rounded-[18px] border px-3 py-3 shadow-[0_14px_28px_-24px_rgba(32,50,79,0.18)] sm:flex-row sm:items-center sm:px-3 sm:py-2.5"
+                                      className="rounded-[18px] border px-3 py-3 shadow-[0_14px_28px_-24px_rgba(32,50,79,0.18)] sm:px-3 sm:py-2.5"
                                       style={{
                                         borderColor: isSelected
                                           ? `${selectedPdfAccent}a8`
@@ -2845,33 +2845,31 @@ export function OlovkomISrcemPage({
                                     >
                                       <div className="flex items-start gap-3">
                                         <span
-                                          className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+                                          className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
                                           style={{ backgroundColor: categoryMeta.accent }}
                                         />
                                         <div className="min-w-0 flex-1">
-                                          <div className="flex flex-wrap items-start justify-between gap-2">
-                                            <p className="min-w-0 flex-1 text-[0.9rem] font-semibold leading-tight text-[#233750] sm:truncate">
-                                              {addon.shortTitle}
-                                            </p>
-                                            <div className="flex flex-wrap items-center justify-end gap-2">
-                                              {renderPdfCurriculumArea(
-                                                addon.curriculumArea,
-                                                categoryMeta.accent,
-                                                true,
-                                              )}
-                                              <span
-                                                className="rounded-full border px-2 py-0.5 text-[8px] font-medium uppercase tracking-[0.16em]"
-                                                style={{
-                                                  backgroundColor: `${categoryMeta.accent}0d`,
-                                                  borderColor: `${categoryMeta.accent}22`,
-                                                  color: `${categoryMeta.accent}dd`,
-                                                }}
-                                              >
-                                                {categoryMeta.label}
-                                              </span>
-                                            </div>
+                                          <p className="truncate text-[0.9rem] font-semibold leading-tight text-[#233750]">
+                                            {addon.shortTitle}
+                                          </p>
+                                          <div className="mt-2 flex flex-wrap items-center gap-2">
+                                            {renderPdfCurriculumArea(
+                                              addon.curriculumArea,
+                                              categoryMeta.accent,
+                                              true,
+                                            )}
+                                            <span
+                                              className="rounded-full border px-2 py-0.5 text-[8px] font-medium uppercase tracking-[0.16em]"
+                                              style={{
+                                                backgroundColor: `${categoryMeta.accent}0d`,
+                                                borderColor: `${categoryMeta.accent}22`,
+                                                color: `${categoryMeta.accent}dd`,
+                                              }}
+                                            >
+                                              {categoryMeta.label}
+                                            </span>
                                           </div>
-                                          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                                          <div className="mt-3 flex items-center justify-between gap-3">
                                             <div className="flex items-center gap-2">
                                               <span className="text-[12px] font-semibold text-[#233750]">
                                                 {addon.priceLabel}

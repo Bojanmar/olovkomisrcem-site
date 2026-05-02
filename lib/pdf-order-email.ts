@@ -81,7 +81,7 @@ export async function sendPdfPaymentInstructionsEmail(
       recipient: olovkomPaymentConfig.recipient,
       accountNumber: olovkomPaymentConfig.accountNumber,
       amountRsd: order.productPrice,
-      purpose: "PDF materijal",
+      purpose: "Kupovina edukativnih materijala",
       referenceNumber: order.orderId,
     },
     order.id,
