@@ -296,7 +296,7 @@ const workbookContentSr: WorkbookLandingContent = {
       {
         title: "Podrška",
         description:
-          "Lak izbor paketa i pregledna struktura pomažu da lako odaberete ono što vašem detetu najviše odgovara.",
+          "Lak izbor paketa i pregledna struktura pomažu da lako odaberete ono što detetu najviše odgovara.",
       },
     ],
   },

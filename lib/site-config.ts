@@ -13,7 +13,7 @@ export const siteConfig = {
   googleCalendarUrl: process.env.NEXT_PUBLIC_GOOGLE_CALENDAR_URL || "",
   paymentUrl: process.env.NEXT_PUBLIC_PAYMENT_URL || "",
   studioBookingUrl:
-    process.env.NEXT_PUBLIC_STUDIOBOOKING_URL || "https://studiobooking.rs/en",
+    process.env.NEXT_PUBLIC_STUDIOBOOKING_URL || "https://studiobooking.com",
   ogImagePath:
     process.env.NEXT_PUBLIC_OG_IMAGE_PATH || "/olovkomisrcem-logo.jpg?v=20260416",
 } as const;

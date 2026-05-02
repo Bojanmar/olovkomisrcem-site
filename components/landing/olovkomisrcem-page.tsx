@@ -3473,9 +3473,20 @@ export function OlovkomISrcemPage({
 
                   <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(11rem,0.8fr)_minmax(14rem,0.9fr)_minmax(12rem,0.8fr)]">
                     <div>
-                      <h2 className="text-[1.3rem] font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
-                        {content.brand.name}
-                      </h2>
+                      <div className="flex items-center gap-3">
+                        <div className="relative h-12 w-12 overflow-hidden rounded-[16px] border border-white/80 bg-white/90 shadow-[0_14px_28px_-22px_rgba(32,50,79,0.18)]">
+                          <Image
+                            src={logoUrl}
+                            alt={`${content.brand.name} logo`}
+                            fill
+                            className="object-cover"
+                            sizes="48px"
+                          />
+                        </div>
+                        <h2 className="text-[1.3rem] font-semibold tracking-[-0.04em] text-[#233750] [font-family:var(--font-outfit)]">
+                          {content.brand.name}
+                        </h2>
+                      </div>
                       <p className="mt-4 max-w-[30rem] text-[1rem] leading-8 text-[#607693]">
                         {language === "sr"
                           ? "Pažljivo osmišljeni edukativni materijali."
@@ -3527,9 +3538,13 @@ export function OlovkomISrcemPage({
                           rel="noopener noreferrer"
                           className="font-medium text-[#233750]"
                         >
-                          studiobooking.rs
+                          studiobooking.com
                         </a>
-                        <p>{language === "sr" ? "Sajt izradio Studio Booking." : "Website built by Studio Booking."}</p>
+                        <p>
+                          {language === "sr"
+                            ? "Websajt izradio studiobooking.com."
+                            : "Website built by studiobooking.com."}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -3553,7 +3568,7 @@ export function OlovkomISrcemPage({
                   rel="noopener noreferrer"
                   className="text-[12px] font-medium text-[#8aa0bc] transition hover:text-[#5f7899]"
                 >
-                  Web dizajn i izrada: <span className="font-semibold">studiobooking.rs</span>
+                  Web dizajn i izrada: <span className="font-semibold">studiobooking.com</span>
                 </a>
               </div>
             </div>

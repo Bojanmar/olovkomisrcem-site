@@ -50,11 +50,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.png", type: "image/png" },
-      { url: "/favicon.ico" },
+      { url: "/favicon.png?v=20260502", type: "image/png" },
+      { url: "/favicon.ico?v=20260502" },
     ],
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    shortcut: "/favicon.ico?v=20260502",
+    apple: "/apple-touch-icon.png?v=20260502",
   },
 };
 
