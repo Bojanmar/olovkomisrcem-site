@@ -3450,7 +3450,7 @@ export function OlovkomISrcemPage({
                     </h2>
                     <p className="mx-auto mt-3 max-w-[42rem] text-[0.98rem] leading-7 text-[#677b95]">
                       {language === "sr"
-                        ? "Sve vazne informacije, brzi linkovi i nacini da stupis u kontakt nalaze se na jednom mestu."
+                        ? "Sve važne informacije, brzi linkovi i načini da stupiš u kontakt nalaze se na jednom mestu."
                         : "All important links and contact details are grouped here in one clear footer section."}
                     </p>
                   </div>
@@ -3462,7 +3462,7 @@ export function OlovkomISrcemPage({
                       </h2>
                       <p className="mt-4 max-w-[30rem] text-[1rem] leading-8 text-[#607693]">
                         {language === "sr"
-                          ? "Pazljivo osmišljeni edukativni materijali."
+                          ? "Pažljivo osmišljeni edukativni materijali."
                           : "A warm and structured school-readiness program with workbooks and extra materials for home use."}
                       </p>
                     </div>
@@ -3520,7 +3520,7 @@ export function OlovkomISrcemPage({
 
                   <div className="mt-8 border-t border-[rgba(187,202,226,0.35)] pt-5 text-sm text-[#7085a0]">
                     {language === "sr"
-                      ? `Copyright ${new Date().getFullYear()} Olovkom i srcem. Sva prava zadrzana.`
+                      ? `Copyright ${new Date().getFullYear()} Olovkom i srcem. Sva prava zadržana.`
                       : `Copyright ${new Date().getFullYear()} Olovkom i srcem. All rights reserved.`}
                   </div>
                 </section>
