@@ -1686,7 +1686,7 @@ export function OlovkomISrcemPage({
                         </p>
                         <p className="mt-1 text-[0.96rem] leading-6 text-[#677b95]">
                           {language === "sr"
-                            ? "Mali pregled dodatnih materijala."
+                            ? "Mali pregled dopunskih materijala."
                             : "A smaller swipe preview of extra materials you can browse separately."}
                         </p>
                       </div>
@@ -3315,12 +3315,15 @@ export function OlovkomISrcemPage({
                                 {copy.pdfBadge}
                               </span>
                               {hasPreviewImage ? (
-                                <h3
-                                  className="mt-3 min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 lg:mt-0 lg:min-h-[3.5rem] lg:text-[1.08rem] lg:leading-[1.1]"
-                                  style={{ transform: parallaxStyle.titleTransform }}
-                                >
-                                  {card.shortTitle}
-                                </h3>
+                                <>
+                                  <span className="sr-only">{card.shortTitle}</span>
+                                  <h3
+                                    className="mt-3 hidden min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 sm:block lg:mt-0 lg:min-h-[3.5rem] lg:text-[1.08rem] lg:leading-[1.1]"
+                                    style={{ transform: parallaxStyle.titleTransform }}
+                                  >
+                                    {card.shortTitle}
+                                  </h3>
+                                </>
                               ) : (
                                 <h3
                                   className="mt-3 min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 lg:mt-0 lg:min-h-[3.5rem] lg:text-[1.08rem] lg:leading-[1.1]"
@@ -3360,10 +3363,23 @@ export function OlovkomISrcemPage({
                           </div>
                           {hasPreviewImage ? (
                             <>
-                              <p className="relative min-h-[62px] px-3 pt-2 line-clamp-3 text-[12px] leading-5 text-[#5f7390] lg:min-h-[4.8rem] lg:text-[13px] lg:leading-6">
+                              <div className="absolute inset-x-3 bottom-3 flex items-end justify-end gap-2 sm:hidden">
+                                <span
+                                  className="inline-flex min-h-9 items-center rounded-full border border-white/80 bg-white/92 px-3.5 text-[1rem] font-semibold text-[#233750] shadow-[0_10px_24px_-20px_rgba(32,50,79,0.35)] backdrop-blur-sm transition-transform duration-300"
+                                  style={{
+                                    boxShadow: isSelected
+                                      ? `0 12px 28px -22px ${card.accent}99`
+                                      : undefined,
+                                    transform: parallaxStyle.priceTransform,
+                                  }}
+                                >
+                                  {card.priceLabel}
+                                </span>
+                              </div>
+                              <p className="relative hidden min-h-[62px] px-3 pt-2 line-clamp-3 text-[12px] leading-5 text-[#5f7390] sm:block lg:min-h-[4.8rem] lg:text-[13px] lg:leading-6">
                                 {card.description}
                               </p>
-                              <div className="relative mt-3 flex items-end justify-end gap-2 px-3 pb-3">
+                              <div className="relative mt-3 hidden items-end justify-end gap-2 px-3 pb-3 sm:flex">
                                 <span
                                   className="inline-flex min-h-9 items-center rounded-full border border-white/80 bg-white/92 px-3.5 text-[1rem] font-semibold text-[#233750] shadow-[0_10px_24px_-20px_rgba(32,50,79,0.35)] backdrop-blur-sm transition-transform duration-300"
                                   style={{
