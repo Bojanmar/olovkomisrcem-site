@@ -286,7 +286,7 @@ const workbookContentSr: WorkbookLandingContent = {
       {
         title: "Postepena priprema za školu",
         description:
-          "Zadaci su pažljivo osmišljeni tako da prate postepen napredak - od jednostavnijih ka složenijim aktivnostima, čime dete razvija sigurnost u sopstvene sposobnosti i stiče samopouzdanje pred prve školske obaveze.",
+          "Zadaci su pažljivo osmišljeni tako da prate postepeni napredak - od jednostavnijih ka složenijim aktivnostima, čime dete razvija sigurnost u sopstvene sposobnosti i stiče samopouzdanje pred prve školske obaveze.",
       },
       {
         title: "Pažljivo osmišljen materijal",

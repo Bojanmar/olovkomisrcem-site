@@ -345,6 +345,9 @@ export function OlovkomISrcemPage({
   const [selectedBundleAddonIds, setSelectedBundleAddonIds] = useState<string[]>([]);
   const [pdfFilter, setPdfFilter] = useState<"all" | OlovkomPdfCategory>("all");
   const [bundlePdfFilter, setBundlePdfFilter] = useState<"all" | OlovkomPdfCategory>("all");
+  const [desktopPreviewPdfFilter, setDesktopPreviewPdfFilter] = useState<
+    "all" | OlovkomPdfCategory
+  >("all");
   const [pdfForm, setPdfForm] = useState<PdfOrderForm>({
     parentName: "",
     address: "",
@@ -367,6 +370,7 @@ export function OlovkomISrcemPage({
     svet: 0,
   });
   const pdfCarouselRef = useRef<HTMLDivElement | null>(null);
+  const desktopPdfPreviewRef = useRef<HTMLDivElement | null>(null);
   const pdfCardRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const workbookPreviewCarouselRef = useRef<HTMLDivElement | null>(null);
   const workbookPreviewCardRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -517,7 +521,13 @@ export function OlovkomISrcemPage({
       }),
     [availableAddonCategories, bundlePdfFilter, pdfCards],
   );
-  const desktopStandalonePdfCards = useMemo(() => pdfCards, [pdfCards]);
+  const desktopStandalonePdfCards = useMemo(
+    () =>
+      pdfCards.filter(
+        (card) => desktopPreviewPdfFilter === "all" || card.category === desktopPreviewPdfFilter,
+      ),
+    [desktopPreviewPdfFilter, pdfCards],
+  );
   const selectedBundleAddons = useMemo(
     () => availableBundleAddons.filter((addon) => allSelectedPdfIds.includes(addon.id)),
     [allSelectedPdfIds, availableBundleAddons],
@@ -651,6 +661,23 @@ export function OlovkomISrcemPage({
 
   const handleBundleFilterToggle = (filterValue: OlovkomPdfCategory) => {
     setBundlePdfFilter((current) => (current === filterValue ? "all" : filterValue));
+  };
+
+  const handleDesktopPreviewFilterToggle = (filterValue: OlovkomPdfCategory) => {
+    setDesktopPreviewPdfFilter((current) => (current === filterValue ? "all" : filterValue));
+  };
+
+  const scrollDesktopPdfPreview = (direction: "left" | "right") => {
+    const container = desktopPdfPreviewRef.current;
+
+    if (!container) {
+      return;
+    }
+
+    container.scrollBy({
+      left: direction === "left" ? -360 : 360,
+      behavior: "smooth",
+    });
   };
 
   const getPdfCardTransform = (productId: string) => {
@@ -1542,11 +1569,13 @@ export function OlovkomISrcemPage({
                         {language === "sr" ? "Sveske i dopunski PDF" : "Workbooks and extras"}
                       </span>
                       <h2 className="mt-3 text-[1.72rem] leading-[1.02] font-semibold tracking-[-0.055em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[2.28rem]">
-                        {language === "sr" ? "Prelistaj sveske i dopunski PDF" : "Preview workbooks and extras"}
+                        {language === "sr"
+                          ? "Prelistaj sveske i pregledaj prve strane dopunskih PDF materijala."
+                          : "Preview workbooks and the first pages of extra PDF materials."}
                       </h2>
                       <p className="mx-auto mt-3 max-w-[42rem] text-[0.97rem] leading-7 text-[#677b95]">
                         {language === "sr"
-                          ? "Sve tri sveske i dopunski materijali pripadaju istom programu i zajedno čine celovitu pripremu za školu. Ispod možeš da prelistaš i sveske i dopunske materijale."
+                          ? "Sve tri sveske i dopunski materijali pripadaju istom programu i zajedno čine celovitu pripremu za školu. Ispod možeš prelistati prvih nekoliko strana iz svake sveske."
                           : "Browse the three main workbooks together with the extra PDF materials in one clear section."}
                       </p>
                     </div>
@@ -1679,8 +1708,8 @@ export function OlovkomISrcemPage({
                     id="pdf-dodaci-desktop"
                     className="landing-anchor mt-10 hidden rounded-[26px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.88),rgba(247,250,255,0.82))] p-5 shadow-[0_22px_44px_-34px_rgba(32,50,79,0.14)] lg:block"
                   >
-                    <div className="mb-3 flex items-center justify-between gap-4">
-                      <div>
+                    <div className="mb-3 flex items-start justify-between gap-4">
+                      <div className="min-w-0">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#91a3bb]">
                           {language === "sr" ? "Dopunski PDF materijali" : "PDF extras"}
                         </p>
@@ -1690,16 +1719,96 @@ export function OlovkomISrcemPage({
                             : "A smaller swipe preview of extra materials you can browse separately."}
                         </p>
                       </div>
-                      <a
-                        href="#porucivanje"
-                        className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/80 bg-white/86 px-4 text-sm font-semibold text-[#5f7899] shadow-[0_14px_28px_-22px_rgba(32,50,79,0.18)]"
-                      >
-                        {language === "sr" ? 'Dodaj u porudžbinu' : "Add to order"}
-                      </a>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => scrollDesktopPdfPreview("left")}
+                          aria-label={language === "sr" ? "Pomeri ulevo" : "Scroll left"}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[#5f7899] shadow-[0_14px_28px_-22px_rgba(32,50,79,0.18)] transition hover:-translate-y-0.5"
+                        >
+                          <ArrowLeft className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => scrollDesktopPdfPreview("right")}
+                          aria-label={language === "sr" ? "Pomeri udesno" : "Scroll right"}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[#5f7899] shadow-[0_14px_28px_-22px_rgba(32,50,79,0.18)] transition hover:-translate-y-0.5"
+                        >
+                          <ArrowRight className="h-4 w-4" />
+                        </button>
+                        <a
+                          href="#porucivanje"
+                          className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/80 bg-white/86 px-4 text-sm font-semibold text-[#5f7899] shadow-[0_14px_28px_-22px_rgba(32,50,79,0.18)]"
+                        >
+                          {language === "sr" ? "Dodaj u porudžbinu" : "Add to order"}
+                        </a>
+                      </div>
                     </div>
 
-                    <div className="-mx-1 flex gap-3 overflow-x-auto px-1 py-2 [scrollbar-width:none] snap-x snap-mandatory [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                      {pdfCards.map((card) => (
+                    <div className="mb-4 flex justify-center">
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        {(["srpski", "matematika"] as const).map((filterValue) => {
+                          const isActive = desktopPreviewPdfFilter === filterValue;
+                          const filterLabel =
+                            filterValue === "srpski"
+                              ? language === "sr"
+                                ? "Srpski jezik"
+                                : "Serbian language"
+                              : language === "sr"
+                                ? "Matematika"
+                                : "Mathematics";
+
+                          return (
+                            <button
+                              key={`desktop-preview-filter-${filterValue}`}
+                              type="button"
+                              onClick={() => handleDesktopPreviewFilterToggle(filterValue)}
+                              className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition"
+                              style={{
+                                borderColor: isActive
+                                  ? `${pdfCategoryMeta[filterValue].accent}88`
+                                  : "rgba(160,179,204,0.42)",
+                                backgroundColor: isActive
+                                  ? `${pdfCategoryMeta[filterValue].accent}20`
+                                  : "rgba(255,255,255,0.9)",
+                                color: isActive
+                                  ? pdfCategoryMeta[filterValue].accent
+                                  : "#5e7492",
+                                boxShadow: isActive
+                                  ? `0 10px 24px -18px ${pdfCategoryMeta[filterValue].accent}88`
+                                  : "0 8px 18px -18px rgba(32,50,79,0.16)",
+                              }}
+                            >
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{
+                                  backgroundColor: isActive
+                                    ? pdfCategoryMeta[filterValue].accent
+                                    : `${pdfCategoryMeta[filterValue].accent}88`,
+                                }}
+                              />
+                              {filterLabel}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="mb-3 flex items-center justify-center gap-2 text-[11px] font-medium text-[#7b8ea8]">
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      <span>
+                        {language === "sr"
+                          ? "Prevuci ili koristi strelice za horizontalni pregled"
+                          : "Swipe or use arrows for horizontal browsing"}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </div>
+
+                    <div
+                      ref={desktopPdfPreviewRef}
+                      className="-mx-1 flex gap-3 overflow-x-auto px-1 py-2 [scrollbar-width:none] snap-x snap-mandatory [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                    >
+                      {desktopStandalonePdfCards.map((card) => (
                         <article
                           key={`desktop-pdf-preview-${card.id}`}
                           className="w-[16.5rem] shrink-0 snap-start rounded-[24px] border border-white/85 bg-white/90 p-3 shadow-[0_18px_34px_-28px_rgba(32,50,79,0.14)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-30px_rgba(32,50,79,0.18)]"
@@ -3502,7 +3611,6 @@ export function OlovkomISrcemPage({
                         <a href="#o-programu">O programu</a>
                         <a href="#sveske">Sveske</a>
                         <a href="#porucivanje">Poručivanje</a>
-                        <a href="#kontakt">{language === "sr" ? "Pitaj nas" : "Ask us"}</a>
                       </div>
                     </div>
 
