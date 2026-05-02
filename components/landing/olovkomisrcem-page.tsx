@@ -356,6 +356,7 @@ export function OlovkomISrcemPage({
   const [isPdfSuccess, setIsPdfSuccess] = useState(false);
   const [activePdfCardId, setActivePdfCardId] = useState<string>(pdfCards[0]?.id ?? "");
   const [isPdfMobileCoverflow, setIsPdfMobileCoverflow] = useState(false);
+  const [isDesktopViewport, setIsDesktopViewport] = useState(false);
   const [activeWorkbookPreviewId, setActiveWorkbookPreviewId] = useState<
     keyof typeof workbookInsidePreviewMap
   >("srpski");
@@ -400,16 +401,16 @@ export function OlovkomISrcemPage({
         ? [
             { href: "#o-programu", label: "O programu" },
             { href: "#sveske", label: "Sveske" },
-            { href: "#porucivanje", label: "Dopunski PDF" },
+            { href: isDesktopViewport ? "#pdf-dodaci-desktop" : "#pdf-dodaci", label: "Dopunski PDF" },
             { href: "#kontakt", label: "Kontakt" },
           ]
         : [
             { href: "#o-programu", label: "About program" },
             { href: "#sveske", label: "Workbooks" },
-            { href: "#porucivanje", label: "PDF extras" },
+            { href: isDesktopViewport ? "#pdf-dodaci-desktop" : "#pdf-dodaci", label: "PDF extras" },
             { href: "#kontakt", label: "Contact" },
           ],
-    [language],
+    [isDesktopViewport, language],
   );
   const orderSectionHref = "#porucivanje";
   const packageDesktopSummaries = useMemo(
@@ -538,6 +539,16 @@ export function OlovkomISrcemPage({
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 639px)");
     const updateMatch = () => setIsPdfMobileCoverflow(mediaQuery.matches);
+
+    updateMatch();
+    mediaQuery.addEventListener("change", updateMatch);
+
+    return () => mediaQuery.removeEventListener("change", updateMatch);
+  }, []);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const updateMatch = () => setIsDesktopViewport(mediaQuery.matches);
 
     updateMatch();
     mediaQuery.addEventListener("change", updateMatch);
@@ -1664,7 +1675,10 @@ export function OlovkomISrcemPage({
                     )})}
                   </div>
 
-                  <div className="mt-10 hidden rounded-[26px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.88),rgba(247,250,255,0.82))] p-5 shadow-[0_22px_44px_-34px_rgba(32,50,79,0.14)] lg:block">
+                  <div
+                    id="pdf-dodaci-desktop"
+                    className="landing-anchor mt-10 hidden rounded-[26px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.88),rgba(247,250,255,0.82))] p-5 shadow-[0_22px_44px_-34px_rgba(32,50,79,0.14)] lg:block"
+                  >
                     <div className="mb-3 flex items-center justify-between gap-4">
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#91a3bb]">
@@ -2258,7 +2272,7 @@ export function OlovkomISrcemPage({
                             </h3>
                           </div>
                           <a
-                            href="#pdf-dodaci"
+                            href={isDesktopViewport ? "#pdf-dodaci-desktop" : "#pdf-dodaci"}
                             className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/80 bg-white/86 px-4 text-sm font-semibold text-[#5f7899] shadow-[0_14px_28px_-22px_rgba(32,50,79,0.18)]"
                           >
                             {language === "sr" ? "Pogledaj dopunski PDF" : "See PDF extras"}
@@ -3301,7 +3315,12 @@ export function OlovkomISrcemPage({
                                 {copy.pdfBadge}
                               </span>
                               {hasPreviewImage ? (
-                                <span className="sr-only">{card.shortTitle}</span>
+                                <h3
+                                  className="mt-3 min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 lg:mt-0 lg:min-h-[3.5rem] lg:text-[1.08rem] lg:leading-[1.1]"
+                                  style={{ transform: parallaxStyle.titleTransform }}
+                                >
+                                  {card.shortTitle}
+                                </h3>
                               ) : (
                                 <h3
                                   className="mt-3 min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 lg:mt-0 lg:min-h-[3.5rem] lg:text-[1.08rem] lg:leading-[1.1]"
@@ -3338,8 +3357,13 @@ export function OlovkomISrcemPage({
                                     : "Add"}
                               </span>
                             </span>
-                            {hasPreviewImage ? (
-                              <div className="absolute inset-x-3 bottom-3 flex items-end justify-end gap-2">
+                          </div>
+                          {hasPreviewImage ? (
+                            <>
+                              <p className="relative min-h-[62px] px-3 pt-2 line-clamp-3 text-[12px] leading-5 text-[#5f7390] lg:min-h-[4.8rem] lg:text-[13px] lg:leading-6">
+                                {card.description}
+                              </p>
+                              <div className="relative mt-3 flex items-end justify-end gap-2 px-3 pb-3">
                                 <span
                                   className="inline-flex min-h-9 items-center rounded-full border border-white/80 bg-white/92 px-3.5 text-[1rem] font-semibold text-[#233750] shadow-[0_10px_24px_-20px_rgba(32,50,79,0.35)] backdrop-blur-sm transition-transform duration-300"
                                   style={{
@@ -3352,9 +3376,8 @@ export function OlovkomISrcemPage({
                                   {card.priceLabel}
                                 </span>
                               </div>
-                            ) : null}
-                          </div>
-                          {!hasPreviewImage ? (
+                            </>
+                          ) : (
                             <>
                               <p className="relative min-h-[62px] px-3 pt-2 line-clamp-3 text-[12px] leading-5 text-[#5f7390] lg:min-h-[4.8rem] lg:text-[13px] lg:leading-6">
                                 {card.description}
@@ -3373,7 +3396,7 @@ export function OlovkomISrcemPage({
                                 </span>
                               </div>
                             </>
-                          ) : null}
+                          )}
                         </button>
                       )})}
                   </div>
