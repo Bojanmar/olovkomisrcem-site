@@ -328,6 +328,30 @@ export function OlovkomISrcemPage({
       .replace(/^Dopunski PDF\s*/i, "")
       .replace(/^PDF uz\s*/i, "");
   };
+  const renderPdfCurriculumArea = (
+    areaLabel: string | undefined,
+    accent: string,
+    compact = false,
+  ) => {
+    if (!areaLabel) {
+      return null;
+    }
+
+    return (
+      <span
+        className={`inline-flex items-center rounded-full border font-semibold tracking-[0.12em] uppercase ${
+          compact ? "px-2 py-0.5 text-[8px]" : "px-2.5 py-1 text-[9px]"
+        }`}
+        style={{
+          backgroundColor: `${accent}12`,
+          borderColor: `${accent}24`,
+          color: accent,
+        }}
+      >
+        {areaLabel}
+      </span>
+    );
+  };
   const [selectedPackageId, setSelectedPackageId] = useState<PackageChoice["id"] | null>(null);
   const [selectedBooks, setSelectedBooks] = useState<string[]>([]);
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
@@ -1077,26 +1101,6 @@ export function OlovkomISrcemPage({
         throw new Error("Failed to send inquiry");
       }
 
-      if (hasPdfSelection) {
-        const pdfResponse = await fetch("/api/pdf-order", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            parentName: payload.parentName,
-            address: payload.address,
-            email: payload.email,
-            phone: payload.phone,
-            productIds: allSelectedPdfIds,
-          }),
-        });
-
-        if (!pdfResponse.ok) {
-          throw new Error("Failed to submit related PDF order");
-        }
-      }
-
       setIsSuccess(true);
       setCurrentStep(3);
       setFormValues({
@@ -1570,7 +1574,7 @@ export function OlovkomISrcemPage({
                       </span>
                       <h2 className="mt-3 text-[1.72rem] leading-[1.02] font-semibold tracking-[-0.055em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[2.28rem]">
                         {language === "sr"
-                          ? "Prelistaj sveske i pregledaj prve strane dopunskih PDF materijala."
+                          ? "Prelistaj sveske i pregledaj dopunske PDF materijale."
                           : "Preview workbooks and the first pages of extra PDF materials."}
                       </h2>
                       <p className="mx-auto mt-3 max-w-[42rem] text-[0.97rem] leading-7 text-[#677b95]">
@@ -1823,9 +1827,12 @@ export function OlovkomISrcemPage({
                           />
                           <div className="mt-3 flex items-start justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
-                                {card.shortTitle}
-                              </p>
+                              <div className="flex items-start gap-2">
+                                <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
+                                  {card.shortTitle}
+                                </p>
+                                {renderPdfCurriculumArea(card.curriculumArea, card.accent, true)}
+                              </div>
                               <p className="mt-1 text-[12px] text-[#6d83a0]">{card.priceLabel}</p>
                             </div>
                             <span
@@ -2035,9 +2042,16 @@ export function OlovkomISrcemPage({
                                       style={{ backgroundColor: categoryMeta.accent }}
                                     />
                                     <div className="min-w-0 flex-1">
-                                      <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
-                                        {addon.shortTitle}
-                                      </p>
+                                      <div className="flex items-start gap-2">
+                                        <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
+                                          {addon.shortTitle}
+                                        </p>
+                                        {renderPdfCurriculumArea(
+                                          addon.curriculumArea,
+                                          categoryMeta.accent,
+                                          true,
+                                        )}
+                                      </div>
                                       <div className="mt-1 flex items-center justify-between gap-3">
                                         <span className="text-[12px] text-[#6d83a0]">
                                           {addon.priceLabel}
@@ -2089,9 +2103,16 @@ export function OlovkomISrcemPage({
                                       style={{ backgroundColor: categoryMeta.accent }}
                                     />
                                     <div className="min-w-0 flex-1">
-                                      <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
-                                        {addon.shortTitle}
-                                      </p>
+                                      <div className="flex items-start gap-2">
+                                        <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
+                                          {addon.shortTitle}
+                                        </p>
+                                        {renderPdfCurriculumArea(
+                                          addon.curriculumArea,
+                                          categoryMeta.accent,
+                                          true,
+                                        )}
+                                      </div>
                                       <div className="mt-1 flex items-center justify-between gap-3">
                                         <span className="text-[12px] text-[#6d83a0]">
                                           {addon.priceLabel}
@@ -2831,6 +2852,11 @@ export function OlovkomISrcemPage({
                                           <p className="truncate text-[0.9rem] font-semibold leading-tight text-[#233750]">
                                             {addon.shortTitle}
                                           </p>
+                                          {renderPdfCurriculumArea(
+                                            addon.curriculumArea,
+                                            categoryMeta.accent,
+                                            true,
+                                          )}
                                         </div>
                                         <div className="mt-1 flex items-center justify-between gap-2">
                                           <div className="flex items-center gap-2">
@@ -3426,20 +3452,30 @@ export function OlovkomISrcemPage({
                               {hasPreviewImage ? (
                                 <>
                                   <span className="sr-only">{card.shortTitle}</span>
-                                  <h3
-                                    className="mt-3 hidden min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 sm:block lg:mt-0 lg:min-h-[3.5rem] lg:text-[1.08rem] lg:leading-[1.1]"
+                                  <div
+                                    className="mt-3 hidden min-h-[56px] sm:block lg:mt-0 lg:min-h-[3.5rem]"
                                     style={{ transform: parallaxStyle.titleTransform }}
                                   >
-                                    {card.shortTitle}
-                                  </h3>
+                                    <h3 className="text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[1.08rem] lg:leading-[1.1]">
+                                      {card.shortTitle}
+                                    </h3>
+                                    <div className="mt-1">
+                                      {renderPdfCurriculumArea(card.curriculumArea, card.accent)}
+                                    </div>
+                                  </div>
                                 </>
                               ) : (
-                                <h3
-                                  className="mt-3 min-h-[56px] text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] transition-transform duration-300 lg:mt-0 lg:min-h-[3.5rem] lg:text-[1.08rem] lg:leading-[1.1]"
+                                <div
+                                  className="mt-3 min-h-[56px] lg:mt-0 lg:min-h-[3.5rem]"
                                   style={{ transform: parallaxStyle.titleTransform }}
                                 >
-                                  {card.shortTitle}
-                                </h3>
+                                  <h3 className="text-[0.96rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[1.08rem] lg:leading-[1.1]">
+                                    {card.shortTitle}
+                                  </h3>
+                                  <div className="mt-1">
+                                    {renderPdfCurriculumArea(card.curriculumArea, card.accent)}
+                                  </div>
+                                </div>
                               )}
                             </div>
                             <span

@@ -73,7 +73,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
       recipient: olovkomPaymentConfig.recipient,
       accountNumber: olovkomPaymentConfig.accountNumber,
       amountRsd: inquiry.priceRsd,
-      purpose: "Radne sveske",
+      purpose: "Porudžbina materijala",
       referenceNumber: inquiry.orderId,
     },
     inquiry.id,
@@ -84,7 +84,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
     eyebrow: "Olovkom i srcem",
     title: "Instrukcije za uplatu",
     intro:
-      "Hvala vam na porudzbini. U nastavku su podaci za uplatu i IPS QR kod za vase radne sveske.",
+      "Hvala vam na porudžbini. U nastavku su podaci za uplatu i IPS QR kod za celu porudžbinu.",
     footerBrand: "Olovkom i srcem",
     logoUrl: `cid:${logoAttachment.cid}`,
     logoAlt: "Olovkom i srcem",
@@ -100,7 +100,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
         olovkomEmailTheme,
       )}
       <div style="padding:20px 0 8px;text-align:center;">
-        <img src="cid:${qrCid}" alt="IPS QR kod za uplatu radnih svezaka" style="display:block;margin:0 auto;max-width:220px;width:100%;height:auto;border-radius:24px;border:1px solid rgba(171,191,220,0.22);background:#ffffff;padding:10px;" />
+        <img src="cid:${qrCid}" alt="IPS QR kod za uplatu porudžbine" style="display:block;margin:0 auto;max-width:220px;width:100%;height:auto;border-radius:24px;border:1px solid rgba(171,191,220,0.22);background:#ffffff;padding:10px;" />
       </div>
       ${renderSoftNote(
         "Podaci za uplatu",
@@ -116,7 +116,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
       ${renderSoftNote(
         "Sta dalje",
         [
-          "Nakon sto uplata bude evidentirana, stize novi email sa potvrdom da je porudzbina prihvacena i da paket krece ka vama.",
+          "Nakon što uplata bude evidentirana, stiže novi email sa potvrdom da je porudžbina prihvaćena i da paket kreće ka vama.",
           "Ako zelite da ubrzate proveru, mozete odgovoriti na ovaj email sa potvrdom o uplati.",
         ],
         olovkomEmailTheme,
@@ -131,13 +131,13 @@ export async function sendWorkbookPaymentInstructionsEmail(
     `Paket: ${inquiry.selectedPackage}`,
     `Iznos: ${formatCurrencyRsd(inquiry.priceRsd)}`,
     "",
-    "Uplatu mozete izvrsiti skeniranjem QR koda ili unosom podataka ispod:",
+    "Uplatu možete izvršiti skeniranjem QR koda ili unosom podataka ispod:",
     olovkomPaymentConfig.recipient,
     olovkomPaymentConfig.accountNumber,
     olovkomPaymentConfig.address,
     `Poziv na broj: ${inquiry.orderId}`,
     "",
-    "Nakon evidentirane uplate stize potvrda i obavestenje da paket ide na slanje.",
+    "Nakon evidentirane uplate stiže potvrda i obaveštenje da paket ide na slanje.",
   ].join("\n");
 
   await transporter.sendMail({
