@@ -38,6 +38,45 @@ function formatCurrencyRsd(amount: number) {
   return `${amount.toLocaleString("sr-RS")} RSD`;
 }
 
+function getWorkbookSelectionRows(selectedPackage: string) {
+  const normalizedParts = selectedPackage
+    .split(";")
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  if (!normalizedParts.length) {
+    return [{ label: "Paket", value: selectedPackage || "-" }];
+  }
+
+  return normalizedParts.map((part, index) => {
+    const separatorIndex = part.indexOf(":");
+
+    if (separatorIndex === -1) {
+      return {
+        label: index === 0 ? "Paket" : `Stavka ${index + 1}`,
+        value: part,
+      };
+    }
+
+    const rawLabel = part.slice(0, separatorIndex).trim();
+    const value = part.slice(separatorIndex + 1).trim() || "-";
+
+    const labelMap: Record<string, string> = {
+      Paket: "Paket",
+      Package: "Paket",
+      Izbor: "Izbor",
+      Selection: "Izbor",
+      "Dopunski PDF materijali": "Dopunski PDF",
+      "PDF add-ons": "Dopunski PDF",
+    };
+
+    return {
+      label: labelMap[rawLabel] || rawLabel,
+      value,
+    };
+  });
+}
+
 function getWorkbookReviewUrl(token: string) {
   return `${siteConfig.siteUrl}/review-workbook/approve/${token}`;
 }
@@ -68,6 +107,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
   const transporter = createTransporter();
   const config = getEmailConfig();
   const logoAttachment = await getBrandLogoAttachment();
+  const selectionRows = getWorkbookSelectionRows(inquiry.selectedPackage);
   const qrAttachment = await createIpsQrCodePngFromDetails(
     {
       recipient: olovkomPaymentConfig.recipient,
@@ -93,7 +133,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
       ${renderDetailsCard(
         [
           { label: "Porudzbina", value: inquiry.orderId },
-          { label: "Paket", value: inquiry.selectedPackage },
+          ...selectionRows,
           { label: "Iznos", value: formatCurrencyRsd(inquiry.priceRsd) },
           { label: "Status", value: "Ceka uplatu" },
         ],
@@ -128,7 +168,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
     "Instrukcije za uplatu",
     "",
     `Porudzbina: ${inquiry.orderId}`,
-    `Paket: ${inquiry.selectedPackage}`,
+    ...selectionRows.map((row) => `${row.label}: ${row.value}`),
     `Iznos: ${formatCurrencyRsd(inquiry.priceRsd)}`,
     "",
     "Uplatu možete izvršiti skeniranjem QR koda ili unosom podataka ispod:",
@@ -176,6 +216,7 @@ export async function sendWorkbookAdminNotification(
   const config = getEmailConfig();
   const logoAttachment = await getBrandLogoAttachment();
   const approveLink = getWorkbookReviewUrl(inquiry.approvalToken);
+  const selectionRows = getWorkbookSelectionRows(inquiry.selectedPackage);
 
   const html = renderEmailShell({
     eyebrow: "Nova porudzbina",
@@ -194,7 +235,7 @@ export async function sendWorkbookAdminNotification(
           { label: "Telefon", value: inquiry.phone },
           { label: "Email", value: inquiry.email || "-" },
           { label: "Adresa", value: inquiry.address },
-          { label: "Paket", value: inquiry.selectedPackage },
+          ...selectionRows,
           { label: "Cena", value: formatCurrencyRsd(inquiry.priceRsd) },
           { label: "Status", value: "Ceka uplatu" },
         ],
@@ -226,7 +267,7 @@ export async function sendWorkbookAdminNotification(
     `Telefon: ${inquiry.phone}`,
     `Email: ${inquiry.email || "-"}`,
     `Adresa: ${inquiry.address}`,
-    `Paket: ${inquiry.selectedPackage}`,
+    ...selectionRows.map((row) => `${row.label}: ${row.value}`),
     `Cena: ${formatCurrencyRsd(inquiry.priceRsd)}`,
     `Potvrda uplate: ${approveLink}`,
   ].join("\n");
@@ -261,6 +302,7 @@ export async function sendWorkbookConfirmedEmail(
   const transporter = createTransporter();
   const config = getEmailConfig();
   const logoAttachment = await getBrandLogoAttachment();
+  const selectionRows = getWorkbookSelectionRows(inquiry.selectedPackage);
 
   const html = renderEmailShell({
     eyebrow: "Olovkom i srcem",
@@ -275,7 +317,7 @@ export async function sendWorkbookConfirmedEmail(
       ${renderDetailsCard(
         [
           { label: "Porudzbina", value: inquiry.orderId },
-          { label: "Paket", value: inquiry.selectedPackage },
+          ...selectionRows,
           { label: "Iznos", value: formatCurrencyRsd(inquiry.priceRsd) },
           { label: "Status", value: "Potvrdjeno / paket stize" },
         ],
@@ -296,7 +338,7 @@ export async function sendWorkbookConfirmedEmail(
     "Uplata je potvrdjena",
     "",
     `Porudzbina: ${inquiry.orderId}`,
-    `Paket: ${inquiry.selectedPackage}`,
+    ...selectionRows.map((row) => `${row.label}: ${row.value}`),
     `Iznos: ${formatCurrencyRsd(inquiry.priceRsd)}`,
     "",
     "Uplata je evidentirana i paket je spreman za slanje.",

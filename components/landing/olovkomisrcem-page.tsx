@@ -1574,7 +1574,7 @@ export function OlovkomISrcemPage({
                       </span>
                       <h2 className="mt-3 text-[1.72rem] leading-[1.02] font-semibold tracking-[-0.055em] text-[#233750] [font-family:var(--font-outfit)] lg:text-[2.28rem]">
                         {language === "sr"
-                          ? "Prelistaj sveske i pregledaj dopunske PDF materijale."
+                          ? "Prelistaj sveske i pregledaj dopunske PDF materijale"
                           : "Preview workbooks and the first pages of extra PDF materials."}
                       </h2>
                       <p className="mx-auto mt-3 max-w-[42rem] text-[0.97rem] leading-7 text-[#677b95]">
@@ -2042,38 +2042,38 @@ export function OlovkomISrcemPage({
                                       style={{ backgroundColor: categoryMeta.accent }}
                                     />
                                     <div className="min-w-0 flex-1">
-                                      <div className="flex items-start gap-2">
-                                        <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
-                                          {addon.shortTitle}
-                                        </p>
-                                        {renderPdfCurriculumArea(
-                                          addon.curriculumArea,
-                                          categoryMeta.accent,
-                                          true,
-                                        )}
-                                      </div>
+                                      <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
+                                        {addon.shortTitle}
+                                      </p>
                                       <div className="mt-1 flex items-center justify-between gap-3">
                                         <span className="text-[12px] text-[#6d83a0]">
                                           {addon.priceLabel}
                                         </span>
-                                        <span
-                                          className="rounded-full px-3 py-1 text-[10px] font-semibold"
-                                          style={{
-                                            backgroundColor: isSelected
-                                              ? `${selectedPdfAccent}16`
-                                              : "rgba(255,255,255,0.82)",
-                                            color: isSelected ? selectedPdfAccent : "#6c84a2",
-                                          }}
-                                        >
-                                          {isSelected
-                                            ? language === "sr"
-                                              ? "Ukloni"
-                                              : "Remove"
-                                            : language === "sr"
-                                              ? "Dodaj"
-                                              : "Add"}
-                                        </span>
                                       </div>
+                                    </div>
+                                    <div className="flex shrink-0 flex-col items-end gap-2 self-start">
+                                      {renderPdfCurriculumArea(
+                                        addon.curriculumArea,
+                                        categoryMeta.accent,
+                                        true,
+                                      )}
+                                      <span
+                                        className="rounded-full px-3 py-1 text-[10px] font-semibold"
+                                        style={{
+                                          backgroundColor: isSelected
+                                            ? `${selectedPdfAccent}16`
+                                            : "rgba(255,255,255,0.82)",
+                                          color: isSelected ? selectedPdfAccent : "#6c84a2",
+                                        }}
+                                      >
+                                        {isSelected
+                                          ? language === "sr"
+                                            ? "Ukloni"
+                                            : "Remove"
+                                          : language === "sr"
+                                            ? "Dodaj"
+                                            : "Add"}
+                                      </span>
                                     </div>
                                   </button>
                                 );
@@ -2103,38 +2103,38 @@ export function OlovkomISrcemPage({
                                       style={{ backgroundColor: categoryMeta.accent }}
                                     />
                                     <div className="min-w-0 flex-1">
-                                      <div className="flex items-start gap-2">
-                                        <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
-                                          {addon.shortTitle}
-                                        </p>
-                                        {renderPdfCurriculumArea(
-                                          addon.curriculumArea,
-                                          categoryMeta.accent,
-                                          true,
-                                        )}
-                                      </div>
+                                      <p className="truncate text-[0.95rem] font-semibold text-[#233750]">
+                                        {addon.shortTitle}
+                                      </p>
                                       <div className="mt-1 flex items-center justify-between gap-3">
                                         <span className="text-[12px] text-[#6d83a0]">
                                           {addon.priceLabel}
                                         </span>
-                                        <span
-                                          className="rounded-full px-3 py-1 text-[10px] font-semibold"
-                                          style={{
-                                            backgroundColor: isSelected
-                                              ? `${selectedPdfAccent}16`
-                                              : "rgba(255,255,255,0.82)",
-                                            color: isSelected ? selectedPdfAccent : "#6c84a2",
-                                          }}
-                                        >
-                                          {isSelected
-                                            ? language === "sr"
-                                              ? "Ukloni"
-                                              : "Remove"
-                                            : language === "sr"
-                                              ? "Dodaj"
-                                              : "Add"}
-                                        </span>
                                       </div>
+                                    </div>
+                                    <div className="flex shrink-0 flex-col items-end gap-2 self-start">
+                                      {renderPdfCurriculumArea(
+                                        addon.curriculumArea,
+                                        categoryMeta.accent,
+                                        true,
+                                      )}
+                                      <span
+                                        className="rounded-full px-3 py-1 text-[10px] font-semibold"
+                                        style={{
+                                          backgroundColor: isSelected
+                                            ? `${selectedPdfAccent}16`
+                                            : "rgba(255,255,255,0.82)",
+                                          color: isSelected ? selectedPdfAccent : "#6c84a2",
+                                        }}
+                                      >
+                                        {isSelected
+                                          ? language === "sr"
+                                            ? "Ukloni"
+                                            : "Remove"
+                                          : language === "sr"
+                                            ? "Dodaj"
+                                            : "Add"}
+                                      </span>
                                     </div>
                                   </button>
                                 );
@@ -2830,7 +2830,7 @@ export function OlovkomISrcemPage({
                                   return (
                                     <div
                                       key={`bundle-addon-${addon.id}`}
-                                      className="flex items-center gap-3 rounded-[18px] border px-3 py-2.5 shadow-[0_14px_28px_-24px_rgba(32,50,79,0.18)]"
+                                      className="flex flex-col gap-3 rounded-[18px] border px-3 py-3 shadow-[0_14px_28px_-24px_rgba(32,50,79,0.18)] sm:flex-row sm:items-center sm:px-3 sm:py-2.5"
                                       style={{
                                         borderColor: isSelected
                                           ? `${selectedPdfAccent}a8`
@@ -2843,26 +2843,54 @@ export function OlovkomISrcemPage({
                                           : "0 14px 28px -24px rgba(32,50,79,0.18)",
                                       }}
                                     >
-                                      <span
-                                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                                        style={{ backgroundColor: categoryMeta.accent }}
-                                      />
-                                      <div className="min-w-0 flex-1">
-                                        <div className="flex items-center gap-2">
-                                          <p className="truncate text-[0.9rem] font-semibold leading-tight text-[#233750]">
-                                            {addon.shortTitle}
-                                          </p>
-                                          {renderPdfCurriculumArea(
-                                            addon.curriculumArea,
-                                            categoryMeta.accent,
-                                            true,
-                                          )}
-                                        </div>
-                                        <div className="mt-1 flex items-center justify-between gap-2">
-                                          <div className="flex items-center gap-2">
-                                            <span className="text-[12px] font-semibold text-[#233750]">
-                                              {addon.priceLabel}
-                                            </span>
+                                      <div className="flex items-start gap-3">
+                                        <span
+                                          className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+                                          style={{ backgroundColor: categoryMeta.accent }}
+                                        />
+                                        <div className="min-w-0 flex-1">
+                                          <div className="flex flex-wrap items-start justify-between gap-2">
+                                            <p className="min-w-0 flex-1 text-[0.9rem] font-semibold leading-tight text-[#233750] sm:truncate">
+                                              {addon.shortTitle}
+                                            </p>
+                                            <div className="flex flex-wrap items-center justify-end gap-2">
+                                              {renderPdfCurriculumArea(
+                                                addon.curriculumArea,
+                                                categoryMeta.accent,
+                                                true,
+                                              )}
+                                              <span
+                                                className="rounded-full border px-2 py-0.5 text-[8px] font-medium uppercase tracking-[0.16em]"
+                                                style={{
+                                                  backgroundColor: `${categoryMeta.accent}0d`,
+                                                  borderColor: `${categoryMeta.accent}22`,
+                                                  color: `${categoryMeta.accent}dd`,
+                                                }}
+                                              >
+                                                {categoryMeta.label}
+                                              </span>
+                                            </div>
+                                          </div>
+                                          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                                            <div className="flex items-center gap-2">
+                                              <span className="text-[12px] font-semibold text-[#233750]">
+                                                {addon.priceLabel}
+                                              </span>
+                                              {isSelected ? (
+                                                <span
+                                                  className="inline-flex h-5 w-5 items-center justify-center rounded-full border"
+                                                  style={{
+                                                    backgroundColor: `${selectedPdfAccent}14`,
+                                                    borderColor: `${selectedPdfAccent}4f`,
+                                                    color: selectedPdfAccent,
+                                                  }}
+                                                  aria-label={copy.selected}
+                                                  title={copy.selected}
+                                                >
+                                                  <Check className="h-3 w-3" />
+                                                </span>
+                                              ) : null}
+                                            </div>
                                             <button
                                               type="button"
                                               onClick={() => handleBundleAddonToggle(addon.id)}
@@ -2890,32 +2918,6 @@ export function OlovkomISrcemPage({
                                                   ? "Dodaj"
                                                   : "Add"}
                                             </button>
-                                          </div>
-                                          <div className="flex items-center gap-2">
-                                            {isSelected ? (
-                                              <span
-                                                className="inline-flex h-5 w-5 items-center justify-center rounded-full border"
-                                                style={{
-                                                  backgroundColor: `${selectedPdfAccent}14`,
-                                                  borderColor: `${selectedPdfAccent}4f`,
-                                                  color: selectedPdfAccent,
-                                                }}
-                                                aria-label={copy.selected}
-                                                title={copy.selected}
-                                              >
-                                                <Check className="h-3 w-3" />
-                                              </span>
-                                            ) : null}
-                                            <span
-                                              className="rounded-full border px-2 py-0.5 text-[8px] font-medium uppercase tracking-[0.16em]"
-                                              style={{
-                                                backgroundColor: `${categoryMeta.accent}0d`,
-                                                borderColor: `${categoryMeta.accent}22`,
-                                                color: `${categoryMeta.accent}dd`,
-                                              }}
-                                            >
-                                              {categoryMeta.label}
-                                            </span>
                                           </div>
                                         </div>
                                       </div>
