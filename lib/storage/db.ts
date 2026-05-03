@@ -36,6 +36,8 @@ function mapPdfOrderRow(row: Record<string, unknown>): PdfOrderRecord {
     id: String(row.id),
     orderId: String(row.order_code || ""),
     brandSlug: String(row.brand_slug),
+    source:
+      String(row.source || "website") === "manual" ? "manual" : "website",
     linkedWorkbookInquiryId: row.linked_workbook_inquiry_id
       ? String(row.linked_workbook_inquiry_id)
       : null,
@@ -65,6 +67,8 @@ function mapWorkbookInquiryRow(
     id: String(row.id),
     brandSlug: String(row.brand_slug),
     brandName: String(row.brand_name),
+    source:
+      String(row.source || "website") === "manual" ? "manual" : "website",
     parentName: String(row.parent_name),
     address: String(row.address),
     phone: String(row.phone),
@@ -99,6 +103,7 @@ export async function ensurePostgresSchema() {
           id TEXT PRIMARY KEY,
           order_code BIGINT UNIQUE,
           brand_slug TEXT NOT NULL,
+          source TEXT NOT NULL DEFAULT 'website',
           linked_workbook_inquiry_id TEXT NULL,
           customer_name TEXT NOT NULL DEFAULT '',
           customer_email TEXT NOT NULL,
@@ -115,6 +120,10 @@ export async function ensurePostgresSchema() {
           created_at TIMESTAMPTZ NOT NULL,
           updated_at TIMESTAMPTZ NOT NULL
         )
+      `;
+      await sql`
+        ALTER TABLE pdf_orders
+        ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'website'
       `;
       await sql`
         ALTER TABLE pdf_orders
@@ -167,6 +176,7 @@ export async function ensurePostgresSchema() {
           order_code BIGINT UNIQUE,
           brand_slug TEXT NOT NULL,
           brand_name TEXT NOT NULL,
+          source TEXT NOT NULL DEFAULT 'website',
           parent_name TEXT NOT NULL,
           address TEXT NOT NULL,
           phone TEXT NOT NULL,
@@ -181,6 +191,10 @@ export async function ensurePostgresSchema() {
           created_at TIMESTAMPTZ NOT NULL,
           updated_at TIMESTAMPTZ NOT NULL
         )
+      `;
+      await sql`
+        ALTER TABLE workbook_inquiries
+        ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'website'
       `;
       await sql`
         ALTER TABLE workbook_inquiries

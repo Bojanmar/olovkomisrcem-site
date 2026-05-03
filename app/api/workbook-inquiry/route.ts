@@ -42,6 +42,7 @@ export async function POST(request: Request) {
     const inquiry = await createWorkbookInquiry({
       brandSlug: "olovkomisrcem",
       brandName: payload.brandName,
+      source: "website",
       parentName: payload.parentName,
       address: payload.address,
       phone: payload.phone,
@@ -60,6 +61,7 @@ export async function POST(request: Request) {
       addonProducts.map((product) =>
         createPdfOrder({
           brandSlug: "olovkomisrcem",
+          source: "website",
           linkedWorkbookInquiryId: inquiry.id,
           customerName: payload.parentName,
           customerEmail: payload.email || "",

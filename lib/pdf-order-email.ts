@@ -338,3 +338,126 @@ export async function sendPdfDeliveryEmail(order: PdfOrderRecord) {
 
   return { customerSent: true };
 }
+
+export async function sendPdfDeliveryBundleEmail(orders: PdfOrderRecord[]) {
+  if (!isEmailConfigured() || !orders.length) {
+    return { customerSent: false };
+  }
+
+  if (!hasR2Config()) {
+    throw new Error("Cloudflare R2 credentials are not configured.");
+  }
+
+  const preparedDeliveries: Array<{
+    title: string;
+    price: number;
+    customerName: string;
+    orderId: string;
+    deliveryLink: string;
+    expiresAt: string | null;
+  }> = [];
+
+  for (const order of orders) {
+    const objectKey = getPdfProductDeliveryObjectKey(order);
+
+    if (!objectKey) {
+      continue;
+    }
+
+    await ensureR2ObjectExists(objectKey);
+    const deliveryOrder = order.deliveryExpiresAt
+      ? order
+      : await activatePdfDeliveryAccess(order.id, getPdfDeliveryValidityDays());
+
+    if (!deliveryOrder?.deliveryToken) {
+      continue;
+    }
+
+    preparedDeliveries.push({
+      title: deliveryOrder.productTitle,
+      price: deliveryOrder.productPrice,
+      customerName: deliveryOrder.customerName || "Kupac",
+      orderId: deliveryOrder.orderId,
+      deliveryLink: getPdfDeliveryLink(deliveryOrder.deliveryToken),
+      expiresAt: deliveryOrder.deliveryExpiresAt,
+    });
+  }
+
+  if (!preparedDeliveries.length) {
+    throw new Error("Nijedan PDF pristup nije mogao da bude pripremljen.");
+  }
+
+  const transporter = createTransporter();
+  const config = getEmailConfig();
+  const totalAmount = preparedDeliveries.reduce((sum, delivery) => sum + delivery.price, 0);
+  const customerEmail = orders[0].customerEmail;
+  const customerName = preparedDeliveries[0]?.customerName || "Kupac";
+
+  const html = renderEmailShell({
+    eyebrow: "Olovkom i srcem",
+    title: "Vaši PDF materijali su spremni",
+    intro:
+      "Uplata je potvrđena i omogućili smo vam zaštićen pristup PDF materijalima preko dugmadi ispod.",
+    footerBrand: "Olovkom i srcem",
+    logoUrl: getBrandLogoUrl(),
+    logoAlt: "Olovkom i srcem",
+    theme: olovkomEmailTheme,
+    body: `
+      ${renderDetailsCard(
+        [
+          { label: "Kupac", value: customerName },
+          { label: "Email", value: customerEmail },
+          { label: "Broj materijala", value: String(preparedDeliveries.length) },
+          { label: "Ukupan iznos", value: formatCurrencyRsd(totalAmount) },
+          { label: "Status", value: "Poslato" },
+        ],
+        olovkomEmailTheme,
+      )}
+      ${renderSoftNote(
+        "PDF pristup",
+        [
+          `Linkovi važe ${getPdfDeliveryValidityDays()} dana od trenutka potvrde uplate.`,
+          "Na stranici za pristup možete pregledati materijal i otvoriti verziju za štampu.",
+        ],
+        olovkomEmailTheme,
+      )}
+      <div style="padding:16px 0 0;text-align:center;">
+        ${preparedDeliveries
+          .map(
+            (delivery) => `
+              <div style="padding:0 0 12px;">
+                ${renderPrimaryButton(
+                  `Otvori PDF: ${escapeHtml(delivery.title)}`,
+                  delivery.deliveryLink,
+                  olovkomEmailTheme,
+                )}
+              </div>
+            `,
+          )
+          .join("")}
+      </div>
+    `,
+  });
+
+  const text = [
+    "Vaši PDF materijali su spremni",
+    "",
+    `Kupac: ${customerName}`,
+    `Email: ${customerEmail}`,
+    `Broj materijala: ${preparedDeliveries.length}`,
+    `Ukupan iznos: ${formatCurrencyRsd(totalAmount)}`,
+    `Linkovi važe ${getPdfDeliveryValidityDays()} dana.`,
+    "",
+    ...preparedDeliveries.map((delivery) => `${delivery.title}: ${delivery.deliveryLink}`),
+  ].join("\n");
+
+  await transporter.sendMail({
+    from: `"${config.fromName}" <${config.from}>`,
+    to: customerEmail,
+    subject: "Olovkom i srcem | PDF materijali",
+    html,
+    text,
+  });
+
+  return { customerSent: true, count: preparedDeliveries.length };
+}

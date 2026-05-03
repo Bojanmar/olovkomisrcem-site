@@ -66,6 +66,7 @@ export async function POST(request: Request) {
       products.map((product) =>
         createPdfOrder({
           brandSlug: "olovkomisrcem",
+          source: "website",
           customerName: parentName,
           customerEmail: email,
           productId: product.id,

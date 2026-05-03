@@ -6,6 +6,7 @@ import type { PdfOrderRecord, PdfOrderStatus } from "@/lib/storage/types";
 
 type PdfOrderInput = {
   brandSlug: string;
+  source?: "website" | "manual";
   linkedWorkbookInquiryId?: string | null;
   customerName: string;
   customerEmail: string;
@@ -36,6 +37,7 @@ export async function createPdfOrder(input: PdfOrderInput) {
           id,
           order_code,
           brand_slug,
+          source,
           linked_workbook_inquiry_id,
           customer_name,
           customer_email,
@@ -55,6 +57,7 @@ export async function createPdfOrder(input: PdfOrderInput) {
           ${randomUUID()},
           nextval('pdf_order_code_seq'),
           ${input.brandSlug},
+          ${input.source || "website"},
           ${input.linkedWorkbookInquiryId || null},
           ${input.customerName.trim()},
           ${input.customerEmail.trim()},
@@ -84,6 +87,7 @@ export async function createPdfOrder(input: PdfOrderInput) {
       id: randomUUID(),
       orderId: getNextPdfOrderId(database.pdfOrders),
       brandSlug: input.brandSlug,
+      source: input.source || "website",
       linkedWorkbookInquiryId: input.linkedWorkbookInquiryId || null,
       customerName: input.customerName.trim(),
       customerEmail: input.customerEmail.trim(),

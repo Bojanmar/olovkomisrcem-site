@@ -10,6 +10,7 @@ export type PdfOrderRecord = {
   id: string;
   orderId: string;
   brandSlug: string;
+  source: "website" | "manual";
   linkedWorkbookInquiryId: string | null;
   customerName: string;
   customerEmail: string;
@@ -31,6 +32,7 @@ export type WorkbookInquiryRecord = {
   id: string;
   brandSlug: string;
   brandName: string;
+  source: "website" | "manual";
   parentName: string;
   address: string;
   phone: string;

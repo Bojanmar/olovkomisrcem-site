@@ -28,6 +28,8 @@ export async function readDatabase(): Promise<DatabaseShape> {
       pdfOrders: Array.isArray(parsed.pdfOrders)
         ? parsed.pdfOrders.map((order, index) => ({
             ...(order as PdfOrderRecord),
+            source:
+              (order as PdfOrderRecord).source === "manual" ? "manual" : "website",
             linkedWorkbookInquiryId:
               (order as PdfOrderRecord).linkedWorkbookInquiryId || null,
             customerName: (order as PdfOrderRecord).customerName || "",
@@ -44,6 +46,8 @@ export async function readDatabase(): Promise<DatabaseShape> {
       workbookInquiries: Array.isArray(parsed.workbookInquiries)
         ? parsed.workbookInquiries.map((inquiry, index) => ({
             ...(inquiry as WorkbookInquiryRecord),
+            source:
+              (inquiry as WorkbookInquiryRecord).source === "manual" ? "manual" : "website",
             orderId:
               (inquiry as WorkbookInquiryRecord).orderId || String(70001 + index),
             priceRsd: (inquiry as WorkbookInquiryRecord).priceRsd || 0,

@@ -10,6 +10,7 @@ import type {
 type WorkbookInquiryInput = {
   brandSlug: string;
   brandName: string;
+  source?: "website" | "manual";
   parentName: string;
   address: string;
   phone: string;
@@ -40,6 +41,7 @@ export async function createWorkbookInquiry(input: WorkbookInquiryInput) {
           order_code,
           brand_slug,
           brand_name,
+          source,
           parent_name,
           address,
           phone,
@@ -58,6 +60,7 @@ export async function createWorkbookInquiry(input: WorkbookInquiryInput) {
           nextval('workbook_order_code_seq'),
           ${input.brandSlug},
           ${input.brandName},
+          ${input.source || "website"},
           ${input.parentName.trim()},
           ${input.address.trim()},
           ${input.phone.trim()},
@@ -85,6 +88,7 @@ export async function createWorkbookInquiry(input: WorkbookInquiryInput) {
       id: randomUUID(),
       brandSlug: input.brandSlug,
       brandName: input.brandName,
+      source: input.source || "website",
       parentName: input.parentName.trim(),
       address: input.address.trim(),
       phone: input.phone.trim(),

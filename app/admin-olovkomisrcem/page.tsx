@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 
 import { AdminClient } from "./admin-client";
-import { listWorkbookInquiries } from "@/lib/workbook-inquiries";
 import { listPdfOrders } from "@/lib/pdf-orders";
+import { getWorkbookProducts } from "@/lib/workbook-products";
+import { listWorkbookInquiries } from "@/lib/workbook-inquiries";
 import { olovkomPdfProducts } from "@/lib/olovkomisrcem-pdf-products";
 
 export const dynamic = "force-dynamic";
@@ -38,22 +39,49 @@ export default async function AdminOlovkomISrcemPage({
               Olovkom i srcem porudžbine
             </h1>
             <p className="mx-auto mt-3 max-w-[44rem] text-sm leading-7 text-[#6b7f9d] sm:text-[15px]">
-              Pregled svih porudžbina i ručno slanje zaštićenog PDF pristupa za kupce koji su poručili
-              preko Instagram DM, Vibera ili telefona.
+              Pregled svih porudžbina na jednom mestu, plus ručni unos za Instagram DM, Viber
+              i telefonske kupce.
             </p>
           </div>
 
           <div className="mt-8">
             <AdminClient
               adminKey={key}
+              workbookProducts={getWorkbookProducts().map((product) => ({
+                id: product.id,
+                title: product.title,
+                shortTitle: product.shortTitle,
+                priceLabel: product.priceLabel,
+              }))}
               pdfProducts={olovkomPdfProducts.map((product) => ({
                 id: product.id,
                 title: product.title,
                 category: product.category,
+                curriculumArea: product.curriculumArea,
                 priceLabel: product.priceLabel,
               }))}
-              workbookInquiries={workbookInquiries}
-              pdfOrders={pdfOrders}
+              workbookInquiries={workbookInquiries.map((inquiry) => ({
+                id: inquiry.id,
+                orderId: inquiry.orderId,
+                parentName: inquiry.parentName,
+                email: inquiry.email,
+                phone: inquiry.phone,
+                selectedPackage: inquiry.selectedPackage,
+                source: inquiry.source,
+                status: inquiry.status,
+                createdAt: inquiry.createdAt,
+              }))}
+              pdfOrders={pdfOrders.map((order) => ({
+                id: order.id,
+                orderId: order.orderId,
+                customerName: order.customerName,
+                customerEmail: order.customerEmail,
+                productTitle: order.productTitle,
+                source: order.source,
+                status: order.status,
+                linkedWorkbookInquiryId: order.linkedWorkbookInquiryId,
+                createdAt: order.createdAt,
+              }))}
             />
           </div>
         </section>

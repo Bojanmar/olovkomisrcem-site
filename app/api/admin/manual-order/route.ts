@@ -1,0 +1,195 @@
+import { NextResponse } from "next/server";
+
+import { getOlovkomPdfProductById } from "@/lib/olovkomisrcem-pdf-products";
+import {
+  createPdfOrder,
+  markPdfOrderAsSent,
+} from "@/lib/pdf-orders";
+import { sendPdfDeliveryBundleEmail } from "@/lib/pdf-order-email";
+import {
+  createWorkbookInquiry,
+  updateWorkbookInquiryStatus,
+} from "@/lib/workbook-inquiries";
+import { sendWorkbookConfirmedEmail } from "@/lib/workbook-inquiry-email";
+import {
+  buildWorkbookSelectedPackage,
+  getWorkbookPriceTotal,
+  getWorkbookProductsByIds,
+} from "@/lib/workbook-products";
+
+type ManualOrderPayload = {
+  key?: string;
+  customerName?: string;
+  customerEmail?: string;
+  customerPhone?: string;
+  customerAddress?: string;
+  workbookIds?: string[];
+  pdfIds?: string[];
+};
+
+function isAuthorized(key?: string) {
+  return Boolean(process.env.ADMIN_PANEL_SECRET) && key === process.env.ADMIN_PANEL_SECRET;
+}
+
+function normalizeIdArray(input: unknown) {
+  if (!Array.isArray(input)) {
+    return [];
+  }
+
+  return Array.from(
+    new Set(
+      input
+        .filter((value): value is string => typeof value === "string")
+        .map((value) => value.trim())
+        .filter(Boolean),
+    ),
+  );
+}
+
+export async function POST(request: Request) {
+  try {
+    const payload = (await request.json()) as ManualOrderPayload;
+
+    if (!isAuthorized(payload.key)) {
+      return NextResponse.json({ ok: false, message: "Unauthorized" }, { status: 401 });
+    }
+
+    const customerName = payload.customerName?.trim() || "";
+    const customerEmail = payload.customerEmail?.trim() || "";
+    const customerPhone = payload.customerPhone?.trim() || "";
+    const customerAddress = payload.customerAddress?.trim() || "";
+    const workbookIds = normalizeIdArray(payload.workbookIds);
+    const pdfIds = normalizeIdArray(payload.pdfIds);
+
+    if (!customerName || !customerEmail) {
+      return NextResponse.json(
+        { ok: false, message: "Ime i email adresa su obavezni." },
+        { status: 400 },
+      );
+    }
+
+    if (!workbookIds.length && !pdfIds.length) {
+      return NextResponse.json(
+        { ok: false, message: "Izaberi makar jednu stavku za porudžbinu." },
+        { status: 400 },
+      );
+    }
+
+    const selectedWorkbooks = getWorkbookProductsByIds(workbookIds);
+    const selectedPdfs = pdfIds
+      .map((productId) => getOlovkomPdfProductById(productId))
+      .filter((product): product is NonNullable<typeof product> => Boolean(product));
+
+    if (workbookIds.length && !selectedWorkbooks.length) {
+      return NextResponse.json(
+        { ok: false, message: "Izabrane sveske nisu pronađene." },
+        { status: 404 },
+      );
+    }
+
+    if (pdfIds.length && !selectedPdfs.length) {
+      return NextResponse.json(
+        { ok: false, message: "Izabrani PDF materijali nisu pronađeni." },
+        { status: 404 },
+      );
+    }
+
+    if (selectedWorkbooks.length && (!customerPhone || !customerAddress)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message: "Za slanje svesaka potrebno je da uneseš i telefon i adresu kupca.",
+        },
+        { status: 400 },
+      );
+    }
+
+    if (selectedWorkbooks.length) {
+      const pdfTitles = selectedPdfs.map((product) => product.title);
+      const inquiry = await createWorkbookInquiry({
+        brandSlug: "olovkomisrcem",
+        brandName: "Olovkom i srcem",
+        source: "manual",
+        parentName: customerName,
+        address: customerAddress,
+        phone: customerPhone,
+        email: customerEmail,
+        selectedPackage: buildWorkbookSelectedPackage({
+          workbookIds: selectedWorkbooks.map((product) => product.id),
+          pdfTitles,
+        }),
+        priceRsd:
+          getWorkbookPriceTotal(selectedWorkbooks.map((product) => product.id)) +
+          selectedPdfs.reduce((sum, product) => sum + product.priceRsd, 0),
+        message: "Ručna porudžbina kreirana iz admin panela.",
+      });
+
+      for (const pdfProduct of selectedPdfs) {
+        await createPdfOrder({
+          brandSlug: "olovkomisrcem",
+          source: "manual",
+          linkedWorkbookInquiryId: inquiry.id,
+          customerName,
+          customerEmail,
+          productId: pdfProduct.id,
+          productTitle: pdfProduct.title,
+          productPrice: pdfProduct.priceRsd,
+          productFilePath: pdfProduct.filePath,
+          status: "paid",
+        });
+      }
+
+      const confirmedInquiry = await updateWorkbookInquiryStatus(inquiry.id, "confirmed");
+
+      if (!confirmedInquiry) {
+        throw new Error("Nije moguće potvrditi ručnu workbook porudžbinu.");
+      }
+
+      await sendWorkbookConfirmedEmail(confirmedInquiry);
+
+      return NextResponse.json({
+        ok: true,
+        mode: selectedPdfs.length ? "combined" : "workbooks",
+        orderId: confirmedInquiry.orderId,
+        workbookCount: selectedWorkbooks.length,
+        pdfCount: selectedPdfs.length,
+      });
+    }
+
+    const orders = [];
+
+    for (const pdfProduct of selectedPdfs) {
+      const order = await createPdfOrder({
+        brandSlug: "olovkomisrcem",
+        source: "manual",
+        customerName,
+        customerEmail,
+        productId: pdfProduct.id,
+        productTitle: pdfProduct.title,
+        productPrice: pdfProduct.priceRsd,
+        productFilePath: pdfProduct.filePath,
+        status: "paid",
+      });
+
+      orders.push(order);
+    }
+
+    await sendPdfDeliveryBundleEmail(orders);
+    await Promise.all(orders.map((order) => markPdfOrderAsSent(order.id)));
+
+    return NextResponse.json({
+      ok: true,
+      mode: "pdf",
+      orderIds: orders.map((order) => order.orderId),
+      pdfCount: orders.length,
+      workbookCount: 0,
+    });
+  } catch (error) {
+    console.error("Manual order delivery failed", error);
+
+    return NextResponse.json(
+      { ok: false, message: "Ručno kreiranje porudžbine nije uspelo." },
+      { status: 500 },
+    );
+  }
+}
