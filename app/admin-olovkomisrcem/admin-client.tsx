@@ -276,6 +276,7 @@ export function AdminClient({
         mode?: "workbooks" | "pdf" | "combined";
         workbookCount?: number;
         pdfCount?: number;
+        status?: string;
       };
 
       if (!response.ok || !payload.ok) {
@@ -288,10 +289,10 @@ export function AdminClient({
       setMessageTone("success");
       setMessage(
         payload.mode === "pdf"
-          ? `Kupcu je poslat PDF pristup za ${pdfCount} materijala. Kreirane porudžbine: ${(payload.orderIds || []).join(", ")}.`
+          ? `Kupcu su poslati mailovi sa instrukcijama za uplatu za ${pdfCount} PDF materijala. Kreirane porudžbine: ${(payload.orderIds || []).join(", ")}.`
           : payload.mode === "combined"
-            ? `Kombinovana porudžbina ${payload.orderId} je kreirana i kupcu je poslat email sa sveskama i PDF pristupom.`
-            : `Porudžbina ${payload.orderId} je kreirana i kupcu je poslat email za ${workbookCount} sveske.`,
+            ? `Kombinovana porudžbina ${payload.orderId} je kreirana. Kupcu je poslat mail sa instrukcijama za uplatu, a potvrda ide nakon evidentirane uplate.`
+            : `Porudžbina ${payload.orderId} je kreirana. Kupcu je poslat prvi mail sa instrukcijama za uplatu za ${workbookCount} sveske.`,
       );
 
       setCustomerName("");

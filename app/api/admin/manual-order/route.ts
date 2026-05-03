@@ -3,17 +3,22 @@ import { NextResponse } from "next/server";
 
 import { hasAdminSessionCookie, isAdminSecretKeyValid } from "@/lib/admin-auth";
 import { getOlovkomPdfProductById } from "@/lib/olovkomisrcem-pdf-products";
-import { sendPdfDeliveryBundleEmail } from "@/lib/pdf-order-email";
-import { createPdfOrder, markPdfOrderAsSent } from "@/lib/pdf-orders";
+import {
+  sendPdfOrderAdminNotification,
+  sendPdfPaymentInstructionsEmail,
+} from "@/lib/pdf-order-email";
+import { createPdfOrder } from "@/lib/pdf-orders";
 import {
   buildWorkbookSelectedPackage,
   getWorkbookPriceTotal,
   getWorkbookProductsByIds,
 } from "@/lib/workbook-products";
-import { sendWorkbookConfirmedEmail } from "@/lib/workbook-inquiry-email";
+import {
+  sendWorkbookAdminNotification,
+  sendWorkbookPaymentInstructionsEmail,
+} from "@/lib/workbook-inquiry-email";
 import {
   createWorkbookInquiry,
-  updateWorkbookInquiryStatus,
 } from "@/lib/workbook-inquiries";
 
 type ManualOrderPayload = {
@@ -139,24 +144,21 @@ export async function POST(request: Request) {
           productTitle: pdfProduct.title,
           productPrice: pdfProduct.priceRsd,
           productFilePath: pdfProduct.filePath,
-          status: "paid",
+          status: "pending_payment",
         });
       }
-
-      const confirmedInquiry = await updateWorkbookInquiryStatus(inquiry.id, "confirmed");
-
-      if (!confirmedInquiry) {
-        throw new Error("Nije moguće potvrditi ručnu workbook porudžbinu.");
-      }
-
-      await sendWorkbookConfirmedEmail(confirmedInquiry);
+      await Promise.all([
+        sendWorkbookAdminNotification(inquiry),
+        sendWorkbookPaymentInstructionsEmail(inquiry),
+      ]);
 
       return NextResponse.json({
         ok: true,
         mode: selectedPdfs.length ? "combined" : "workbooks",
-        orderId: confirmedInquiry.orderId,
+        orderId: inquiry.orderId,
         workbookCount: selectedWorkbooks.length,
         pdfCount: selectedPdfs.length,
+        status: "pending_payment",
       });
     }
 
@@ -172,14 +174,26 @@ export async function POST(request: Request) {
         productTitle: pdfProduct.title,
         productPrice: pdfProduct.priceRsd,
         productFilePath: pdfProduct.filePath,
-        status: "paid",
+        status: "pending_payment",
       });
 
       orders.push(order);
     }
 
-    await sendPdfDeliveryBundleEmail(orders);
-    await Promise.all(orders.map((order) => markPdfOrderAsSent(order.id)));
+    await Promise.all(
+      orders.flatMap((order) => [
+        sendPdfPaymentInstructionsEmail(order, {
+          parentName: customerName,
+          address: customerAddress,
+          phone: customerPhone,
+        }),
+        sendPdfOrderAdminNotification(order, {
+          parentName: customerName,
+          address: customerAddress,
+          phone: customerPhone,
+        }),
+      ]),
+    );
 
     return NextResponse.json({
       ok: true,
@@ -187,6 +201,7 @@ export async function POST(request: Request) {
       orderIds: orders.map((order) => order.orderId),
       pdfCount: orders.length,
       workbookCount: 0,
+      status: "pending_payment",
     });
   } catch (error) {
     console.error("Manual order delivery failed", error);
