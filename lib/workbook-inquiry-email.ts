@@ -132,10 +132,10 @@ export async function sendWorkbookPaymentInstructionsEmail(
     body: `
       ${renderDetailsCard(
         [
-          { label: "Porudzbina", value: inquiry.orderId },
+          { label: "Porudžbina", value: inquiry.orderId },
           ...selectionRows,
           { label: "Iznos", value: formatCurrencyRsd(inquiry.priceRsd) },
-          { label: "Status", value: "Ceka uplatu" },
+          { label: "Status", value: "Čeka uplatu" },
         ],
         olovkomEmailTheme,
       )}
@@ -145,7 +145,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
       ${renderSoftNote(
         "Podaci za uplatu",
         [
-          "Uplatu mozete izvrsiti skeniranjem QR koda ili unosom podataka ispod.",
+          "Uplatu možete izvršiti skeniranjem QR koda ili unosom podataka ispod.",
           olovkomPaymentConfig.recipient,
           olovkomPaymentConfig.accountNumber,
           olovkomPaymentConfig.address,
@@ -154,10 +154,10 @@ export async function sendWorkbookPaymentInstructionsEmail(
         olovkomEmailTheme,
       )}
       ${renderSoftNote(
-        "Sta dalje",
+        "Šta dalje",
         [
           "Nakon što uplata bude evidentirana, stiže novi email sa potvrdom da je porudžbina prihvaćena i da paket kreće ka vama.",
-          "Ako zelite da ubrzate proveru, mozete odgovoriti na ovaj email sa potvrdom o uplati.",
+          "Ako želite da ubrzate proveru, možete odgovoriti na ovaj email sa potvrdom o uplati.",
         ],
         olovkomEmailTheme,
       )}
@@ -167,7 +167,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
   const text = [
     "Instrukcije za uplatu",
     "",
-    `Porudzbina: ${inquiry.orderId}`,
+    `Porudžbina: ${inquiry.orderId}`,
     ...selectionRows.map((row) => `${row.label}: ${row.value}`),
     `Iznos: ${formatCurrencyRsd(inquiry.priceRsd)}`,
     "",
@@ -219,10 +219,10 @@ export async function sendWorkbookAdminNotification(
   const selectionRows = getWorkbookSelectionRows(inquiry.selectedPackage);
 
   const html = renderEmailShell({
-    eyebrow: "Nova porudzbina",
+    eyebrow: "Nova porudžbina",
     title: "Olovkom i srcem",
     intro:
-      "Stigla je nova porudzbina sa landing stranice. Kada uplata legne, potvrdite je preko dugmeta ispod.",
+      "Stigla je nova porudžbina sa landing stranice. Kada uplata legne, potvrdite je preko dugmeta ispod.",
     footerBrand: "Olovkom i srcem",
     logoUrl: `cid:${logoAttachment.cid}`,
     logoAlt: "Olovkom i srcem",
@@ -230,28 +230,28 @@ export async function sendWorkbookAdminNotification(
     body: `
       ${renderDetailsCard(
         [
-          { label: "Porudzbina", value: inquiry.orderId },
+          { label: "Porudžbina", value: inquiry.orderId },
           { label: "Ime i prezime", value: inquiry.parentName },
           { label: "Telefon", value: inquiry.phone },
           { label: "Email", value: inquiry.email || "-" },
           { label: "Adresa", value: inquiry.address },
           ...selectionRows,
           { label: "Cena", value: formatCurrencyRsd(inquiry.priceRsd) },
-          { label: "Status", value: "Ceka uplatu" },
+          { label: "Status", value: "Čeka uplatu" },
         ],
         olovkomEmailTheme,
       )}
       ${renderSoftNote(
-        "Sledeci korak",
+        "Sledeći korak",
         [
           "Kada uplata bude evidentirana, kliknite na dugme ispod.",
-          "Sistem ce oznaciti porudzbinu kao potvrdjenu i automatski poslati kupcu email da paket stize.",
+          "Sistem će označiti porudžbinu kao potvrđenu i automatski poslati kupcu email da paket stiže.",
         ],
         olovkomEmailTheme,
       )}
       <div style="padding:22px 0 8px;text-align:center;">
         ${renderPrimaryButton(
-          "Potvrdi uplatu i posalji potvrdu",
+          "Potvrdi uplatu i pošalji potvrdu",
           approveLink,
           olovkomEmailTheme,
         )}
@@ -260,9 +260,9 @@ export async function sendWorkbookAdminNotification(
   });
 
   const text = [
-    "Nova porudzbina - Olovkom i srcem",
+    "Nova porudžbina - Olovkom i srcem",
     "",
-    `Porudzbina: ${inquiry.orderId}`,
+    `Porudžbina: ${inquiry.orderId}`,
     `Ime i prezime: ${inquiry.parentName}`,
     `Telefon: ${inquiry.phone}`,
     `Email: ${inquiry.email || "-"}`,
@@ -276,7 +276,7 @@ export async function sendWorkbookAdminNotification(
     from: `"${config.fromName}" <${config.from}>`,
     to: olovkomTestRecipient,
     replyTo: inquiry.email || undefined,
-    subject: "Olovkom i srcem | Nova porudzbina",
+    subject: "Olovkom i srcem | Nova porudžbina",
     html,
     text,
     attachments: [
@@ -306,9 +306,9 @@ export async function sendWorkbookConfirmedEmail(
 
   const html = renderEmailShell({
     eyebrow: "Olovkom i srcem",
-    title: "Uplata je potvrdjena",
+    title: "Uplata je potvrđena",
     intro:
-      "Hvala vam. Uplata je uspesno evidentirana i paket je spreman za slanje.",
+      "Hvala vam. Uplata je uspešno evidentirana i paket je spreman za slanje.",
     footerBrand: "Olovkom i srcem",
     logoUrl: `cid:${logoAttachment.cid}`,
     logoAlt: "Olovkom i srcem",
@@ -316,18 +316,18 @@ export async function sendWorkbookConfirmedEmail(
     body: `
       ${renderDetailsCard(
         [
-          { label: "Porudzbina", value: inquiry.orderId },
+          { label: "Porudžbina", value: inquiry.orderId },
           ...selectionRows,
           { label: "Iznos", value: formatCurrencyRsd(inquiry.priceRsd) },
-          { label: "Status", value: "Potvrdjeno / paket stize" },
+          { label: "Status", value: "Potvrđeno / paket stiže" },
         ],
         olovkomEmailTheme,
       )}
       ${renderSoftNote(
         "Dalji tok",
         [
-          "Paket je potvrdjen i bice poslat na adresu koju ste ostavili.",
-          "Ako vam zatreba dodatna pomoc, odgovorite na ovaj email.",
+          "Paket je potvrđen i biće poslat na adresu koju ste ostavili.",
+          "Ako vam zatreba dodatna pomoć, odgovorite na ovaj email.",
         ],
         olovkomEmailTheme,
       )}
@@ -335,9 +335,9 @@ export async function sendWorkbookConfirmedEmail(
   });
 
   const text = [
-    "Uplata je potvrdjena",
+    "Uplata je potvrđena",
     "",
-    `Porudzbina: ${inquiry.orderId}`,
+    `Porudžbina: ${inquiry.orderId}`,
     ...selectionRows.map((row) => `${row.label}: ${row.value}`),
     `Iznos: ${formatCurrencyRsd(inquiry.priceRsd)}`,
     "",
@@ -347,7 +347,7 @@ export async function sendWorkbookConfirmedEmail(
   await transporter.sendMail({
     from: `"${config.fromName}" <${config.from}>`,
     to: inquiry.email,
-    subject: "Olovkom i srcem | Uplata potvrdjena",
+    subject: "Olovkom i srcem | Uplata potvrđena",
     html,
     text,
     attachments: [

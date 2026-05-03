@@ -36,6 +36,7 @@ function mapPdfOrderRow(row: Record<string, unknown>): PdfOrderRecord {
     id: String(row.id),
     orderId: String(row.order_code || ""),
     brandSlug: String(row.brand_slug),
+    customerName: String(row.customer_name || ""),
     customerEmail: String(row.customer_email),
     productId: String(row.product_id),
     productTitle: String(row.product_title),
@@ -43,6 +44,10 @@ function mapPdfOrderRow(row: Record<string, unknown>): PdfOrderRecord {
     productFilePath: String(row.product_file_path),
     status: String(row.status) as PdfOrderRecord["status"],
     approvalToken: String(row.approval_token || ""),
+    deliveryToken: String(row.delivery_token || ""),
+    deliveryExpiresAt: row.delivery_expires_at
+      ? new Date(String(row.delivery_expires_at)).toISOString()
+      : null,
     createdAt: new Date(String(row.created_at)).toISOString(),
     updatedAt: new Date(String(row.updated_at)).toISOString(),
     paidAt: row.paid_at ? new Date(String(row.paid_at)).toISOString() : null,
@@ -91,6 +96,7 @@ export async function ensurePostgresSchema() {
           id TEXT PRIMARY KEY,
           order_code BIGINT UNIQUE,
           brand_slug TEXT NOT NULL,
+          customer_name TEXT NOT NULL DEFAULT '',
           customer_email TEXT NOT NULL,
           product_id TEXT NOT NULL,
           product_title TEXT NOT NULL,
@@ -98,6 +104,8 @@ export async function ensurePostgresSchema() {
           product_file_path TEXT NOT NULL,
           status TEXT NOT NULL,
           approval_token TEXT NOT NULL,
+          delivery_token TEXT NOT NULL DEFAULT '',
+          delivery_expires_at TIMESTAMPTZ NULL,
           paid_at TIMESTAMPTZ NULL,
           sent_at TIMESTAMPTZ NULL,
           created_at TIMESTAMPTZ NOT NULL,
@@ -106,7 +114,19 @@ export async function ensurePostgresSchema() {
       `;
       await sql`
         ALTER TABLE pdf_orders
+        ADD COLUMN IF NOT EXISTS customer_name TEXT NOT NULL DEFAULT ''
+      `;
+      await sql`
+        ALTER TABLE pdf_orders
         ADD COLUMN IF NOT EXISTS order_code BIGINT
+      `;
+      await sql`
+        ALTER TABLE pdf_orders
+        ADD COLUMN IF NOT EXISTS delivery_token TEXT NOT NULL DEFAULT ''
+      `;
+      await sql`
+        ALTER TABLE pdf_orders
+        ADD COLUMN IF NOT EXISTS delivery_expires_at TIMESTAMPTZ NULL
       `;
       await sql`
         ALTER TABLE pdf_orders

@@ -2778,7 +2778,7 @@ export function OlovkomISrcemPage({
                                   </p>
                                   <p className="mt-1 text-[13px] leading-5 text-[#6d83a0]">
                                     {language === "sr"
-                                      ? "Odmah dodajte i dopunske materijale koji ulaze u finalnu cenu."
+                                      ? "Odmah dodajte dopunske materijale koji ulaze u finalnu cenu."
                                       : "Add materials that go straight into the final price."}
                                   </p>
                                 </div>

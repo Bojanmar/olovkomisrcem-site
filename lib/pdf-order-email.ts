@@ -1,17 +1,21 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-
+import { activatePdfDeliveryAccess } from "@/lib/pdf-orders";
+import {
+  getPdfDeliveryLink,
+  getPdfDeliveryValidityDays,
+  getPdfProductDeliveryObjectKey,
+} from "@/lib/pdf-delivery";
+import { ensureR2ObjectExists, hasR2Config } from "@/lib/r2";
 import { siteConfig } from "@/lib/site-config";
 import type { PdfOrderRecord } from "@/lib/storage/types";
 import {
   createTransporter,
+  escapeHtml,
   getEmailConfig,
   isEmailConfigured,
   renderDetailsCard,
   renderEmailShell,
   renderPrimaryButton,
   renderSoftNote,
-  escapeHtml,
   type EmailTheme,
 } from "@/lib/email";
 import { createIpsQrCodePngFromDetails } from "@/lib/ips";
@@ -52,20 +56,6 @@ function getBrandLogoUrl() {
   return `${siteConfig.siteUrl}/olovkomisrcem-logo.jpg`;
 }
 
-async function getPdfAttachment(order: PdfOrderRecord) {
-  const absolutePath = path.join(
-    /*turbopackIgnore: true*/ process.cwd(),
-    order.productFilePath,
-  );
-  const content = await fs.readFile(absolutePath);
-
-  return {
-    filename: path.basename(order.productFilePath),
-    content,
-    contentType: "application/pdf",
-  };
-}
-
 export async function sendPdfPaymentInstructionsEmail(
   order: PdfOrderRecord,
   details?: PdfCustomerDetails,
@@ -92,7 +82,7 @@ export async function sendPdfPaymentInstructionsEmail(
     eyebrow: "Olovkom i srcem",
     title: "Instrukcije za uplatu",
     intro:
-      "Hvala vam na porudzbini. U nastavku su podaci za uplatu i IPS QR kod za vas PDF materijal.",
+      "Hvala vam na porudžbini. U nastavku su podaci za uplatu i IPS QR kod za vaš PDF materijal.",
     footerBrand: "Olovkom i srcem",
     logoUrl: getBrandLogoUrl(),
     logoAlt: "Olovkom i srcem",
@@ -103,7 +93,7 @@ export async function sendPdfPaymentInstructionsEmail(
           { label: "Materijal", value: order.productTitle },
           { label: "Iznos", value: formatCurrencyRsd(order.productPrice) },
           { label: "Poziv na broj", value: order.orderId },
-          { label: "Status", value: "Ceka uplatu" },
+          { label: "Status", value: "Čeka uplatu" },
           ...(details ? [{ label: "Kupac", value: details.parentName }] : []),
         ],
         olovkomEmailTheme,
@@ -114,7 +104,7 @@ export async function sendPdfPaymentInstructionsEmail(
       ${renderSoftNote(
         "Podaci za uplatu",
         [
-          "Uplatu mozete izvrsiti skeniranjem QR koda ili unosom podataka ispod.",
+          "Uplatu možete izvršiti skeniranjem QR koda ili unosom podataka ispod.",
           olovkomPaymentConfig.recipient,
           olovkomPaymentConfig.accountNumber,
           olovkomPaymentConfig.address,
@@ -123,10 +113,10 @@ export async function sendPdfPaymentInstructionsEmail(
         olovkomEmailTheme,
       )}
       ${renderSoftNote(
-        "Vazno",
+        "Važno",
         [
-          "Kada uplata bude evidentirana, PDF materijal stize na ovu email adresu.",
-          "Ako zelite da ubrzate proveru, mozete odgovoriti na ovaj email sa potvrdom o uplati.",
+          "Kada uplata bude evidentirana, PDF materijal stiže na ovu email adresu.",
+          "Ako želite da ubrzate proveru, možete odgovoriti na ovaj email sa potvrdom o uplati.",
         ],
         olovkomEmailTheme,
       )}
@@ -140,13 +130,13 @@ export async function sendPdfPaymentInstructionsEmail(
     `Iznos: ${formatCurrencyRsd(order.productPrice)}`,
     `Poziv na broj: ${order.orderId}`,
     "",
-    "Uplatu mozete izvrsiti skeniranjem QR koda ili unosom podataka ispod:",
+    "Uplatu možete izvršiti skeniranjem QR koda ili unosom podataka ispod:",
     olovkomPaymentConfig.recipient,
     olovkomPaymentConfig.accountNumber,
     olovkomPaymentConfig.address,
     `Poziv na broj: ${order.orderId}`,
     "",
-    "Kada uplata bude evidentirana, PDF materijal stize na ovu email adresu.",
+    "Kada uplata bude evidentirana, PDF materijal stiže na ovu email adresu.",
   ].join("\n");
 
   await transporter.sendMail({
@@ -181,7 +171,7 @@ export async function sendPdfOrderAdminNotification(
   const approveLink = getPdfReviewUrl(order.approvalToken);
 
   const html = renderEmailShell({
-    eyebrow: "Nova PDF porudzbina",
+    eyebrow: "Nova PDF porudžbina",
     title: "Olovkom i srcem",
     intro:
       "Stigao je novi zahtev za PDF materijal. Kada uplata bude evidentirana, potvrdite slanje direktno iz ovog emaila ili admin panela.",
@@ -202,21 +192,21 @@ export async function sendPdfOrderAdminNotification(
             : []),
           { label: "Materijal", value: order.productTitle },
           { label: "Cena", value: formatCurrencyRsd(order.productPrice) },
-          { label: "Porudzbina", value: order.orderId },
-          { label: "Status", value: "Ceka uplatu" },
+          { label: "Porudžbina", value: order.orderId },
+          { label: "Status", value: "Čeka uplatu" },
         ],
         olovkomEmailTheme,
       )}
       ${renderSoftNote(
-        "Sledeci korak",
+        "Sledeći korak",
         [
-          "Kada uplata legne, kliknite na dugme ispod i sistem ce automatski poslati odgovarajuci PDF fajl kupcu.",
+          "Kada uplata legne, kliknite na dugme ispod i sistem će automatski poslati odgovarajući PDF fajl kupcu.",
         ],
         olovkomEmailTheme,
       )}
       <div style="padding:22px 0 8px;text-align:center;">
         ${renderPrimaryButton(
-          "Potvrdi uplatu i posalji PDF",
+          "Potvrdi uplatu i pošalji PDF",
           approveLink,
           olovkomEmailTheme,
         )}
@@ -225,7 +215,7 @@ export async function sendPdfOrderAdminNotification(
   });
 
   const text = [
-    "Nova PDF porudzbina",
+    "Nova PDF porudžbina",
     "",
     `Email kupca: ${order.customerEmail}`,
     ...(details
@@ -237,7 +227,7 @@ export async function sendPdfOrderAdminNotification(
       : []),
     `Materijal: ${order.productTitle}`,
     `Cena: ${formatCurrencyRsd(order.productPrice)}`,
-    `Porudzbina: ${order.orderId}`,
+    `Porudžbina: ${order.orderId}`,
     `Potvrda: ${approveLink}`,
   ].join("\n");
 
@@ -245,7 +235,7 @@ export async function sendPdfOrderAdminNotification(
     from: `"${config.fromName}" <${config.from}>`,
     to: olovkomTestRecipient,
     replyTo: order.customerEmail,
-    subject: "Olovkom i srcem | Nova PDF porudzbina",
+    subject: "Olovkom i srcem | Nova PDF porudžbina",
     html,
     text,
   });
@@ -258,15 +248,34 @@ export async function sendPdfDeliveryEmail(order: PdfOrderRecord) {
     return { customerSent: false };
   }
 
+  if (!hasR2Config()) {
+    throw new Error("Cloudflare R2 credentials are not configured.");
+  }
+
+  const objectKey = getPdfProductDeliveryObjectKey(order);
+
+  if (!objectKey) {
+    throw new Error(`R2 delivery object key is not configured for "${order.productTitle}".`);
+  }
+
+  await ensureR2ObjectExists(objectKey);
+  const deliveryOrder = order.deliveryExpiresAt
+    ? order
+    : await activatePdfDeliveryAccess(order.id, getPdfDeliveryValidityDays());
+
+  if (!deliveryOrder?.deliveryToken) {
+    throw new Error("Unable to activate PDF delivery access.");
+  }
+
   const transporter = createTransporter();
   const config = getEmailConfig();
-  const pdfAttachment = await getPdfAttachment(order);
+  const deliveryLink = getPdfDeliveryLink(deliveryOrder.deliveryToken);
 
   const html = renderEmailShell({
     eyebrow: "Olovkom i srcem",
-    title: "Vas PDF materijal je spreman",
+    title: "Vaš PDF materijal je spreman",
     intro:
-      "Uplata je potvrdena i odgovarajuci PDF materijal saljemo u prilogu ovog emaila.",
+      "Uplata je potvrđena i omogućili smo vam zaštićen pristup PDF materijalu preko linka ispod.",
     footerBrand: "Olovkom i srcem",
     logoUrl: getBrandLogoUrl(),
     logoAlt: "Olovkom i srcem",
@@ -274,18 +283,33 @@ export async function sendPdfDeliveryEmail(order: PdfOrderRecord) {
     body: `
       ${renderDetailsCard(
         [
-          { label: "Materijal", value: order.productTitle },
-          { label: "Cena", value: formatCurrencyRsd(order.productPrice) },
-          { label: "Porudzbina", value: order.orderId },
+          { label: "Materijal", value: deliveryOrder.productTitle },
+          { label: "Cena", value: formatCurrencyRsd(deliveryOrder.productPrice) },
+          { label: "Porudžbina", value: deliveryOrder.orderId },
+          { label: "Kupac", value: deliveryOrder.customerName || "-" },
           { label: "Status", value: "Poslato" },
+          {
+            label: "Pristup važi do",
+            value: deliveryOrder.deliveryExpiresAt
+              ? new Date(deliveryOrder.deliveryExpiresAt).toLocaleString("sr-RS")
+              : "-",
+          },
         ],
         olovkomEmailTheme,
       )}
+      <div style="padding:22px 0 8px;text-align:center;">
+        ${renderPrimaryButton(
+          "Otvori PDF za pregled i štampu",
+          deliveryLink,
+          olovkomEmailTheme,
+        )}
+      </div>
       ${renderSoftNote(
-        "U prilogu",
+        "Pristup materijalu",
         [
-          "PDF fajl je dodat kao attachment u ovom emailu.",
-          "Ako vam zatreba pomoc ili ponovni slanje, odgovorite na ovaj email.",
+          `Link važi ${getPdfDeliveryValidityDays()} dana od trenutka potvrde uplate.`,
+          "Na stranici za pristup možete pregledati materijal i otvoriti verziju za štampu.",
+          "Ako vam zatreba pomoć ili ponovni pristup, odgovorite na ovaj email.",
         ],
         olovkomEmailTheme,
       )}
@@ -293,13 +317,15 @@ export async function sendPdfDeliveryEmail(order: PdfOrderRecord) {
   });
 
   const text = [
-    "Vas PDF materijal je spreman",
+    "Vaš PDF materijal je spreman",
     "",
-    `Materijal: ${order.productTitle}`,
-    `Cena: ${formatCurrencyRsd(order.productPrice)}`,
-    `Porudzbina: ${order.orderId}`,
+    `Materijal: ${deliveryOrder.productTitle}`,
+    `Cena: ${formatCurrencyRsd(deliveryOrder.productPrice)}`,
+    `Porudžbina: ${deliveryOrder.orderId}`,
+    `Kupac: ${deliveryOrder.customerName || "-"}`,
+    `Link važi ${getPdfDeliveryValidityDays()} dana.`,
     "",
-    "PDF fajl je dodat kao attachment u ovom emailu.",
+    `Pristupni link: ${deliveryLink}`,
   ].join("\n");
 
   await transporter.sendMail({
@@ -308,7 +334,6 @@ export async function sendPdfDeliveryEmail(order: PdfOrderRecord) {
     subject: "Olovkom i srcem | PDF materijal",
     html,
     text,
-    attachments: [pdfAttachment],
   });
 
   return { customerSent: true };

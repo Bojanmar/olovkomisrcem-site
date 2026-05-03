@@ -28,9 +28,13 @@ export async function readDatabase(): Promise<DatabaseShape> {
       pdfOrders: Array.isArray(parsed.pdfOrders)
         ? parsed.pdfOrders.map((order, index) => ({
             ...(order as PdfOrderRecord),
+            customerName: (order as PdfOrderRecord).customerName || "",
             approvalToken:
               (order as PdfOrderRecord).approvalToken || randomBytes(18).toString("hex"),
+            deliveryToken:
+              (order as PdfOrderRecord).deliveryToken || randomBytes(24).toString("hex"),
             orderId: (order as PdfOrderRecord).orderId || String(50001 + index),
+            deliveryExpiresAt: (order as PdfOrderRecord).deliveryExpiresAt || null,
             paidAt: (order as PdfOrderRecord).paidAt || null,
             sentAt: (order as PdfOrderRecord).sentAt || null,
           }))

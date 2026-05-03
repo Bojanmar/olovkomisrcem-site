@@ -10,6 +10,7 @@ export type PdfOrderRecord = {
   id: string;
   orderId: string;
   brandSlug: string;
+  customerName: string;
   customerEmail: string;
   productId: string;
   productTitle: string;
@@ -17,6 +18,8 @@ export type PdfOrderRecord = {
   productFilePath: string;
   status: PdfOrderStatus;
   approvalToken: string;
+  deliveryToken: string;
+  deliveryExpiresAt: string | null;
   createdAt: string;
   updatedAt: string;
   paidAt: string | null;

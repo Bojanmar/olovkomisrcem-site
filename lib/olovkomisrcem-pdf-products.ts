@@ -10,6 +10,7 @@ export type OlovkomPdfProduct = {
   priceRsd: number;
   priceLabel: string;
   filePath: string;
+  deliveryObjectKey?: string;
   previewImagePath?: string;
 };
 
@@ -35,6 +36,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Grafomotoričke vežbe.",
     priceRsd: 1000,
     filePath: srpskiPlaceholderFile,
+    deliveryObjectKey: "PDFs/Tvoj trag.pdf",
     previewImagePath: "/srp3.jpeg",
   },
   {
@@ -47,6 +49,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Razvijanje fonološke svesti.",
     priceRsd: 600,
     filePath: srpskiPlaceholderFile,
+    deliveryObjectKey: "PDFs/Na slovo na slovo.pdf",
     previewImagePath: "/srp2.jpeg",
   },
   {
@@ -59,6 +62,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Početno pisanje.",
     priceRsd: 700,
     filePath: srpskiPlaceholderFile,
+    deliveryObjectKey: "PDFs/Prepoznajem i pisem sva slova.pdf",
     previewImagePath: "/srp4.jpeg",
   },
   {
@@ -71,6 +75,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Bogaćenje rečnika.",
     priceRsd: 350,
     filePath: srpskiPlaceholderFile,
+    deliveryObjectKey: "PDFs/Moj recnik sa mnogo reci.pdf",
     previewImagePath: "/srp5.jpeg",
   },
   {
@@ -83,6 +88,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Pišem, govorim i čitam.",
     priceRsd: 350,
     filePath: srpskiPlaceholderFile,
+    deliveryObjectKey: "PDFs/Znam sta je rec a sta recenica.pdf",
     previewImagePath: "/srp6.jpeg",
   },
   {
@@ -95,6 +101,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Jezička spretnost i mišljenje.",
     priceRsd: 150,
     filePath: srpskiPlaceholderFile,
+    deliveryObjectKey: "PDFs/Knjizevnost.pdf",
     previewImagePath: "/srp1.jpeg",
   },
   {
@@ -107,6 +114,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Opažanje, prepoznavanje i crtanje.",
     priceRsd: 250,
     filePath: matematikaPlaceholderFile,
+    deliveryObjectKey: "PDFs/Tacna, linija, oblik i telo.pdf",
     previewImagePath: "/matdod1.jpeg",
   },
   {
@@ -119,6 +127,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Prostorni odnosi.",
     priceRsd: 170,
     filePath: matematikaPlaceholderFile,
+    deliveryObjectKey: "PDFs/Hajde da trazimo.pdf",
     previewImagePath: "/matdod2.jpeg",
   },
   {
@@ -131,6 +140,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Uočavam da se predmeti razlikuju.",
     priceRsd: 700,
     filePath: matematikaPlaceholderFile,
+    deliveryObjectKey: "PDFs/Vršim poredjenja.pdf",
     previewImagePath: "/matdod4.jpeg",
   },
   {
@@ -143,6 +153,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Skupovi.",
     priceRsd: 300,
     filePath: matematikaPlaceholderFile,
+    deliveryObjectKey: "PDFs/Gde ja pripadam skupovi.pdf",
     previewImagePath: "/matdod3.jpeg",
   },
   {
@@ -155,6 +166,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Pišem brojeve.",
     priceRsd: 250,
     filePath: matematikaPlaceholderFile,
+    deliveryObjectKey: "PDFs/Pisanje brojeva.pdf",
     previewImagePath: "/matdod5.jpeg",
   },
   {
@@ -167,6 +179,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Brojim broj.",
     priceRsd: 350,
     filePath: matematikaPlaceholderFile,
+    deliveryObjectKey: "PDFs/Zadaci brojevi.pdf",
     previewImagePath: "/matdod6.jpeg",
   },
   {
@@ -179,6 +192,7 @@ const olovkomPdfProductDefinitions: OlovkomPdfProductDefinition[] = [
     description: "Sabiranje i oduzimanje.",
     priceRsd: 250,
     filePath: matematikaPlaceholderFile,
+    deliveryObjectKey: "PDFs/Operacije.pdf",
     previewImagePath: "/matdod7.jpeg",
   },
 ];

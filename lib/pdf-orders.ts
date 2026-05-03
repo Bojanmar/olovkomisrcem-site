@@ -6,6 +6,7 @@ import type { PdfOrderRecord, PdfOrderStatus } from "@/lib/storage/types";
 
 type PdfOrderInput = {
   brandSlug: string;
+  customerName: string;
   customerEmail: string;
   productId: string;
   productTitle: string;
@@ -34,6 +35,7 @@ export async function createPdfOrder(input: PdfOrderInput) {
           id,
           order_code,
           brand_slug,
+          customer_name,
           customer_email,
           product_id,
           product_title,
@@ -41,6 +43,8 @@ export async function createPdfOrder(input: PdfOrderInput) {
           product_file_path,
           status,
           approval_token,
+          delivery_token,
+          delivery_expires_at,
           paid_at,
           sent_at,
           created_at,
@@ -49,6 +53,7 @@ export async function createPdfOrder(input: PdfOrderInput) {
           ${randomUUID()},
           nextval('pdf_order_code_seq'),
           ${input.brandSlug},
+          ${input.customerName.trim()},
           ${input.customerEmail.trim()},
           ${input.productId},
           ${input.productTitle},
@@ -56,6 +61,8 @@ export async function createPdfOrder(input: PdfOrderInput) {
           ${input.productFilePath},
           ${input.status || "pending_payment"},
           ${randomBytes(18).toString("hex")},
+          ${randomBytes(24).toString("hex")},
+          ${null},
           ${null},
           ${null},
           ${now},
@@ -74,6 +81,7 @@ export async function createPdfOrder(input: PdfOrderInput) {
       id: randomUUID(),
       orderId: getNextPdfOrderId(database.pdfOrders),
       brandSlug: input.brandSlug,
+      customerName: input.customerName.trim(),
       customerEmail: input.customerEmail.trim(),
       productId: input.productId,
       productTitle: input.productTitle,
@@ -81,6 +89,8 @@ export async function createPdfOrder(input: PdfOrderInput) {
       productFilePath: input.productFilePath,
       status: input.status || "pending_payment",
       approvalToken: randomBytes(18).toString("hex"),
+      deliveryToken: randomBytes(24).toString("hex"),
+      deliveryExpiresAt: null,
       createdAt: now,
       updatedAt: now,
       paidAt: null,
@@ -110,6 +120,27 @@ export async function getPdfOrderByApprovalToken(token: string) {
 
   return withDatabase((database) =>
     database.pdfOrders.find((order) => order.approvalToken === token) ?? null,
+  );
+}
+
+export async function getPdfOrderByDeliveryToken(token: string) {
+  if (hasPostgresStorage()) {
+    const database = await ensurePostgresSchema();
+
+    if (database) {
+      const rows = await database.sql`
+        SELECT *
+        FROM pdf_orders
+        WHERE delivery_token = ${token}
+        LIMIT 1
+      `;
+
+      return rows[0] ? database.mapPdfOrderRow(rows[0]) : null;
+    }
+  }
+
+  return withDatabase((database) =>
+    database.pdfOrders.find((order) => order.deliveryToken === token) ?? null,
   );
 }
 
@@ -186,6 +217,40 @@ export async function markPdfOrderAsSent(orderId: string) {
     order.paidAt = order.paidAt || sentAt;
     order.sentAt = sentAt;
     order.updatedAt = sentAt;
+    return order;
+  });
+}
+
+export async function activatePdfDeliveryAccess(orderId: string, daysValid = 7) {
+  const expiresAt = new Date(Date.now() + daysValid * 24 * 60 * 60 * 1000).toISOString();
+  const updatedAt = new Date().toISOString();
+
+  if (hasPostgresStorage()) {
+    const database = await ensurePostgresSchema();
+
+    if (database) {
+      const rows = await database.sql`
+        UPDATE pdf_orders
+        SET
+          delivery_expires_at = ${expiresAt},
+          updated_at = ${updatedAt}
+        WHERE id = ${orderId}
+        RETURNING *
+      `;
+
+      return rows[0] ? database.mapPdfOrderRow(rows[0]) : null;
+    }
+  }
+
+  return withDatabase((database) => {
+    const order = database.pdfOrders.find((item) => item.id === orderId);
+
+    if (!order) {
+      return null;
+    }
+
+    order.deliveryExpiresAt = expiresAt;
+    order.updatedAt = updatedAt;
     return order;
   });
 }
