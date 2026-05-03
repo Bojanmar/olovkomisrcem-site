@@ -1439,14 +1439,14 @@ export function OlovkomISrcemPage({
                   <div className="pointer-events-none absolute -right-8 top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(103,171,232,0.24),rgba(255,255,255,0))]" />
 
                   <div className="relative grid gap-5 lg:grid-cols-[minmax(25rem,34rem)_minmax(0,1fr)] lg:items-center lg:gap-10">
-                    <div className="relative mx-auto flex h-30 w-30 items-center justify-center rounded-[34px] border border-white/90 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.9))] p-3.5 shadow-[0_22px_46px_-28px_rgba(32,50,79,0.32)] lg:h-[23.5rem] lg:w-full lg:max-w-[33.5rem] lg:items-start lg:justify-start lg:rounded-[40px] lg:p-4.5 lg:shadow-[0_34px_60px_-34px_rgba(32,50,79,0.34)]">
+                    <div className="relative mx-auto flex h-30 w-30 items-center justify-center rounded-[34px] border border-white/90 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.9))] p-3.5 shadow-[0_22px_46px_-28px_rgba(32,50,79,0.32)] lg:h-[23.5rem] lg:w-full lg:max-w-[33.5rem] lg:items-center lg:justify-center lg:rounded-[40px] lg:p-4.5 lg:shadow-[0_34px_60px_-34px_rgba(32,50,79,0.34)]">
                       <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-[linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.9),rgba(255,255,255,0))]" />
                       <div
                         className="h-full w-full rounded-[26px] bg-contain bg-center bg-no-repeat lg:hidden lg:rounded-[32px]"
                         style={{ backgroundImage: `url("${logoUrl}")` }}
                         aria-label={content.brand.name}
                       />
-                      <div className="hidden h-full lg:flex lg:flex-col lg:items-center">
+                      <div className="hidden h-full w-full lg:flex lg:flex-col lg:items-center lg:justify-center">
                         <div className="inline-flex items-center justify-center gap-3 rounded-full border border-white/80 bg-white/86 px-4 py-2 text-center shadow-[0_18px_40px_-30px_rgba(32,50,79,0.2)]">
                           <span
                             className="h-12 w-12 rounded-full border border-white/80 bg-cover bg-center bg-no-repeat"

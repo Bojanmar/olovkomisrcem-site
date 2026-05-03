@@ -12,12 +12,16 @@ function formatIpsAmount(amountRsd: number) {
   return `RSD${amountRsd.toFixed(2).replace(".", ",")}`;
 }
 
+function normalizeIpsAccountNumber(accountNumber: string) {
+  return accountNumber.replace(/\D/g, "");
+}
+
 export function buildIpsQrPayloadFromDetails(details: IpsPaymentDetails) {
   return [
     "K:PR",
     "V:01",
     "C:1",
-    `R:${details.accountNumber}`,
+    `R:${normalizeIpsAccountNumber(details.accountNumber)}`,
     `N:${details.recipient}`,
     `I:${formatIpsAmount(details.amountRsd)}`,
     "SF:289",
