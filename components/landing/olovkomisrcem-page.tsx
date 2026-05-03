@@ -1456,8 +1456,8 @@ export function OlovkomISrcemPage({
                             {content.brand.badge}
                           </span>
                         </div>
-                        <div className="relative mt-3 h-[21.5rem] w-full max-w-[32.5rem]">
-                          <div className="absolute left-[1%] top-[12%] w-[72%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
+                        <div className="relative mt-3 h-[17.25rem] w-full max-w-[26rem]">
+                          <div className="absolute left-[1%] top-[12%] w-[72%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
                             <Image
                               src={workbookPreviewMap.srpski}
                               alt={language === "sr" ? "Naslovnica sveske srpski jezik" : "Serbian workbook cover"}
@@ -1467,7 +1467,7 @@ export function OlovkomISrcemPage({
                               priority
                             />
                           </div>
-                          <div className="absolute left-1/2 top-0 z-10 w-[79%] -translate-x-1/2 rounded-[32px] border border-white/85 bg-white/96 p-4 shadow-[0_36px_62px_-30px_rgba(32,50,79,0.28)]">
+                          <div className="absolute left-1/2 top-0 z-10 w-[79%] -translate-x-1/2 rounded-[32px] border border-white/85 bg-white/96 p-3.5 shadow-[0_36px_62px_-30px_rgba(32,50,79,0.28)]">
                             <Image
                               src={workbookPreviewMap.matematika}
                               alt={language === "sr" ? "Naslovnica sveske matematika" : "Math workbook cover"}
@@ -1477,7 +1477,7 @@ export function OlovkomISrcemPage({
                               priority
                             />
                           </div>
-                          <div className="absolute right-[1%] top-[12%] w-[72%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3.5 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
+                          <div className="absolute right-[1%] top-[12%] w-[72%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
                             <Image
                               src={workbookPreviewMap.svet}
                               alt={language === "sr" ? "Naslovnica sveske svet oko nas" : "World around us workbook cover"}
