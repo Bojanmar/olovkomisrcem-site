@@ -36,6 +36,9 @@ function mapPdfOrderRow(row: Record<string, unknown>): PdfOrderRecord {
     id: String(row.id),
     orderId: String(row.order_code || ""),
     brandSlug: String(row.brand_slug),
+    linkedWorkbookInquiryId: row.linked_workbook_inquiry_id
+      ? String(row.linked_workbook_inquiry_id)
+      : null,
     customerName: String(row.customer_name || ""),
     customerEmail: String(row.customer_email),
     productId: String(row.product_id),
@@ -96,6 +99,7 @@ export async function ensurePostgresSchema() {
           id TEXT PRIMARY KEY,
           order_code BIGINT UNIQUE,
           brand_slug TEXT NOT NULL,
+          linked_workbook_inquiry_id TEXT NULL,
           customer_name TEXT NOT NULL DEFAULT '',
           customer_email TEXT NOT NULL,
           product_id TEXT NOT NULL,
@@ -111,6 +115,10 @@ export async function ensurePostgresSchema() {
           created_at TIMESTAMPTZ NOT NULL,
           updated_at TIMESTAMPTZ NOT NULL
         )
+      `;
+      await sql`
+        ALTER TABLE pdf_orders
+        ADD COLUMN IF NOT EXISTS linked_workbook_inquiry_id TEXT NULL
       `;
       await sql`
         ALTER TABLE pdf_orders
@@ -146,6 +154,10 @@ export async function ensurePostgresSchema() {
       await sql`
         CREATE INDEX IF NOT EXISTS idx_pdf_orders_status_created
         ON pdf_orders(status, created_at DESC)
+      `;
+      await sql`
+        CREATE INDEX IF NOT EXISTS idx_pdf_orders_linked_workbook
+        ON pdf_orders(linked_workbook_inquiry_id)
       `;
 
       await sql`CREATE SEQUENCE IF NOT EXISTS workbook_order_code_seq START 70001`;

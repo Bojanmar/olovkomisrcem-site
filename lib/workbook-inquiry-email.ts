@@ -16,6 +16,18 @@ import {
 } from "@/lib/email";
 import { createIpsQrCodePngFromDetails } from "@/lib/ips";
 import { olovkomPaymentConfig } from "@/lib/olovkomisrcem-payment";
+import {
+  activatePdfDeliveryAccess,
+  getPdfOrdersByLinkedWorkbookInquiryId,
+  markPdfOrderAsSent,
+} from "@/lib/pdf-orders";
+import {
+  getPdfDeliveryLink,
+  getPdfDeliveryValidityDays,
+  getPdfProductDeliveryObjectKey,
+} from "@/lib/pdf-delivery";
+import { ensureR2ObjectExists, hasR2Config } from "@/lib/r2";
+import { parseWorkbookSelectionRows } from "@/lib/workbook-selection";
 
 const olovkomTestRecipient =
   process.env.WORKBOOK_INQUIRY_EMAIL || "info@olovkomisrcem.com";
@@ -38,45 +50,6 @@ function formatCurrencyRsd(amount: number) {
   return `${amount.toLocaleString("sr-RS")} RSD`;
 }
 
-function getWorkbookSelectionRows(selectedPackage: string) {
-  const normalizedParts = selectedPackage
-    .split(";")
-    .map((part) => part.trim())
-    .filter(Boolean);
-
-  if (!normalizedParts.length) {
-    return [{ label: "Paket", value: selectedPackage || "-" }];
-  }
-
-  return normalizedParts.map((part, index) => {
-    const separatorIndex = part.indexOf(":");
-
-    if (separatorIndex === -1) {
-      return {
-        label: index === 0 ? "Paket" : `Stavka ${index + 1}`,
-        value: part,
-      };
-    }
-
-    const rawLabel = part.slice(0, separatorIndex).trim();
-    const value = part.slice(separatorIndex + 1).trim() || "-";
-
-    const labelMap: Record<string, string> = {
-      Paket: "Paket",
-      Package: "Paket",
-      Izbor: "Izbor",
-      Selection: "Izbor",
-      "Dopunski PDF materijali": "Dopunski PDF",
-      "PDF add-ons": "Dopunski PDF",
-    };
-
-    return {
-      label: labelMap[rawLabel] || rawLabel,
-      value,
-    };
-  });
-}
-
 function getWorkbookReviewUrl(token: string) {
   return `${siteConfig.siteUrl}/review-workbook/approve/${token}`;
 }
@@ -97,6 +70,51 @@ async function getBrandLogoAttachment() {
   };
 }
 
+async function prepareLinkedPdfDeliveries(workbookInquiryId: string) {
+  if (!hasR2Config()) {
+    return [];
+  }
+
+  const orders = await getPdfOrdersByLinkedWorkbookInquiryId(workbookInquiryId);
+  const preparedDeliveries: Array<{ title: string; link: string }> = [];
+
+  for (const order of orders) {
+    const objectKey = getPdfProductDeliveryObjectKey(order);
+
+    if (!objectKey) {
+      continue;
+    }
+
+    try {
+      await ensureR2ObjectExists(objectKey);
+      const deliveryOrder = order.deliveryExpiresAt
+        ? order
+        : await activatePdfDeliveryAccess(order.id, getPdfDeliveryValidityDays());
+
+      if (!deliveryOrder?.deliveryToken) {
+        continue;
+      }
+
+      if (order.status !== "sent") {
+        await markPdfOrderAsSent(order.id);
+      }
+
+      preparedDeliveries.push({
+        title: order.productTitle,
+        link: getPdfDeliveryLink(deliveryOrder.deliveryToken),
+      });
+    } catch (error) {
+      console.error("Failed to prepare linked PDF delivery", {
+        workbookInquiryId,
+        pdfOrderId: order.id,
+        error,
+      });
+    }
+  }
+
+  return preparedDeliveries;
+}
+
 export async function sendWorkbookPaymentInstructionsEmail(
   inquiry: WorkbookInquiryRecord,
 ) {
@@ -107,7 +125,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
   const transporter = createTransporter();
   const config = getEmailConfig();
   const logoAttachment = await getBrandLogoAttachment();
-  const selectionRows = getWorkbookSelectionRows(inquiry.selectedPackage);
+  const selectionRows = parseWorkbookSelectionRows(inquiry.selectedPackage);
   const qrAttachment = await createIpsQrCodePngFromDetails(
     {
       recipient: olovkomPaymentConfig.recipient,
@@ -216,7 +234,7 @@ export async function sendWorkbookAdminNotification(
   const config = getEmailConfig();
   const logoAttachment = await getBrandLogoAttachment();
   const approveLink = getWorkbookReviewUrl(inquiry.approvalToken);
-  const selectionRows = getWorkbookSelectionRows(inquiry.selectedPackage);
+  const selectionRows = parseWorkbookSelectionRows(inquiry.selectedPackage);
 
   const html = renderEmailShell({
     eyebrow: "Nova porudžbina",
@@ -302,7 +320,39 @@ export async function sendWorkbookConfirmedEmail(
   const transporter = createTransporter();
   const config = getEmailConfig();
   const logoAttachment = await getBrandLogoAttachment();
-  const selectionRows = getWorkbookSelectionRows(inquiry.selectedPackage);
+  const selectionRows = parseWorkbookSelectionRows(inquiry.selectedPackage);
+  const linkedPdfDeliveries = await prepareLinkedPdfDeliveries(inquiry.id);
+
+  const pdfAccessSection =
+    linkedPdfDeliveries.length > 0
+      ? `
+      <div style="padding:18px 0 6px;">
+        ${renderSoftNote(
+          "PDF pristup",
+          [
+            "Dopunski PDF materijali iz vaše porudžbine su spremni za pregled i štampu.",
+            `Pristup važi ${getPdfDeliveryValidityDays()} dana od potvrde uplate.`,
+          ],
+          olovkomEmailTheme,
+        )}
+        <div style="padding:14px 0 0;text-align:center;">
+          ${linkedPdfDeliveries
+            .map(
+              (delivery) => `
+                <div style="padding:0 0 12px;">
+                  ${renderPrimaryButton(
+                    `Otvori PDF: ${escapeHtml(delivery.title)}`,
+                    delivery.link,
+                    olovkomEmailTheme,
+                  )}
+                </div>
+              `,
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+      : "";
 
   const html = renderEmailShell({
     eyebrow: "Olovkom i srcem",
@@ -319,7 +369,13 @@ export async function sendWorkbookConfirmedEmail(
           { label: "Porudžbina", value: inquiry.orderId },
           ...selectionRows,
           { label: "Iznos", value: formatCurrencyRsd(inquiry.priceRsd) },
-          { label: "Status", value: "Potvrđeno / paket stiže" },
+          {
+            label: "Status",
+            value:
+              linkedPdfDeliveries.length > 0
+                ? "Potvrđeno / paket stiže / PDF pristup spreman"
+                : "Potvrđeno / paket stiže",
+          },
         ],
         olovkomEmailTheme,
       )}
@@ -331,6 +387,7 @@ export async function sendWorkbookConfirmedEmail(
         ],
         olovkomEmailTheme,
       )}
+      ${pdfAccessSection}
     `,
   });
 
@@ -342,6 +399,13 @@ export async function sendWorkbookConfirmedEmail(
     `Iznos: ${formatCurrencyRsd(inquiry.priceRsd)}`,
     "",
     "Uplata je evidentirana i paket je spreman za slanje.",
+    ...(linkedPdfDeliveries.length > 0
+      ? [
+          "",
+          `PDF pristup važi ${getPdfDeliveryValidityDays()} dana:`,
+          ...linkedPdfDeliveries.map((delivery) => `${delivery.title}: ${delivery.link}`),
+        ]
+      : []),
   ].join("\n");
 
   await transporter.sendMail({
@@ -360,5 +424,5 @@ export async function sendWorkbookConfirmedEmail(
     ],
   });
 
-  return { customerSent: true };
+  return { customerSent: true, linkedPdfCount: linkedPdfDeliveries.length };
 }

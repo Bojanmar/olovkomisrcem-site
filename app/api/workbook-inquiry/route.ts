@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 
+import { olovkomPdfProducts } from "@/lib/olovkomisrcem-pdf-products";
+import { createPdfOrder } from "@/lib/pdf-orders";
 import { createWorkbookInquiry } from "@/lib/workbook-inquiries";
 import {
   sendWorkbookAdminNotification,
   sendWorkbookPaymentInstructionsEmail,
 } from "@/lib/workbook-inquiry-email";
+import { extractWorkbookAddonTitles } from "@/lib/workbook-selection";
 
 type WorkbookInquiryPayload = {
   locale: "en" | "sr";
@@ -47,6 +50,27 @@ export async function POST(request: Request) {
       priceRsd,
       message: payload.message,
     });
+
+    const addonTitles = extractWorkbookAddonTitles(inquiry.selectedPackage);
+    const addonProducts = addonTitles
+      .map((title) => olovkomPdfProducts.find((product) => product.title === title))
+      .filter((product): product is NonNullable<typeof product> => Boolean(product));
+
+    await Promise.all(
+      addonProducts.map((product) =>
+        createPdfOrder({
+          brandSlug: "olovkomisrcem",
+          linkedWorkbookInquiryId: inquiry.id,
+          customerName: payload.parentName,
+          customerEmail: payload.email || "",
+          productId: product.id,
+          productTitle: product.title,
+          productPrice: product.priceRsd,
+          productFilePath: product.filePath,
+          status: "pending_payment",
+        }),
+      ),
+    );
 
     await Promise.all([
       sendWorkbookAdminNotification(inquiry),

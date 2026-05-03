@@ -181,3 +181,27 @@ export async function updateWorkbookInquiryStatus(
     return inquiry;
   });
 }
+
+export async function listWorkbookInquiries() {
+  if (hasPostgresStorage()) {
+    const database = await ensurePostgresSchema();
+
+    if (database) {
+      const rows = await database.sql`
+        SELECT *
+        FROM workbook_inquiries
+        ORDER BY created_at DESC
+      `;
+
+      return rows.map((row) => database.mapWorkbookInquiryRow(row));
+    }
+  }
+
+  return withDatabase((database) =>
+    database.workbookInquiries
+      .slice()
+      .sort((firstInquiry, secondInquiry) =>
+        secondInquiry.createdAt.localeCompare(firstInquiry.createdAt),
+      ),
+  );
+}

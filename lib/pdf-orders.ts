@@ -6,6 +6,7 @@ import type { PdfOrderRecord, PdfOrderStatus } from "@/lib/storage/types";
 
 type PdfOrderInput = {
   brandSlug: string;
+  linkedWorkbookInquiryId?: string | null;
   customerName: string;
   customerEmail: string;
   productId: string;
@@ -35,6 +36,7 @@ export async function createPdfOrder(input: PdfOrderInput) {
           id,
           order_code,
           brand_slug,
+          linked_workbook_inquiry_id,
           customer_name,
           customer_email,
           product_id,
@@ -53,6 +55,7 @@ export async function createPdfOrder(input: PdfOrderInput) {
           ${randomUUID()},
           nextval('pdf_order_code_seq'),
           ${input.brandSlug},
+          ${input.linkedWorkbookInquiryId || null},
           ${input.customerName.trim()},
           ${input.customerEmail.trim()},
           ${input.productId},
@@ -81,6 +84,7 @@ export async function createPdfOrder(input: PdfOrderInput) {
       id: randomUUID(),
       orderId: getNextPdfOrderId(database.pdfOrders),
       brandSlug: input.brandSlug,
+      linkedWorkbookInquiryId: input.linkedWorkbookInquiryId || null,
       customerName: input.customerName.trim(),
       customerEmail: input.customerEmail.trim(),
       productId: input.productId,
@@ -100,6 +104,51 @@ export async function createPdfOrder(input: PdfOrderInput) {
     database.pdfOrders.push(nextRecord);
     return nextRecord;
   });
+}
+
+export async function getPdfOrdersByLinkedWorkbookInquiryId(workbookInquiryId: string) {
+  if (hasPostgresStorage()) {
+    const database = await ensurePostgresSchema();
+
+    if (database) {
+      const rows = await database.sql`
+        SELECT *
+        FROM pdf_orders
+        WHERE linked_workbook_inquiry_id = ${workbookInquiryId}
+        ORDER BY created_at ASC
+      `;
+
+      return rows.map((row) => database.mapPdfOrderRow(row));
+    }
+  }
+
+  return withDatabase((database) =>
+    database.pdfOrders
+      .filter((order) => order.linkedWorkbookInquiryId === workbookInquiryId)
+      .sort((firstOrder, secondOrder) => firstOrder.createdAt.localeCompare(secondOrder.createdAt)),
+  );
+}
+
+export async function listPdfOrders() {
+  if (hasPostgresStorage()) {
+    const database = await ensurePostgresSchema();
+
+    if (database) {
+      const rows = await database.sql`
+        SELECT *
+        FROM pdf_orders
+        ORDER BY created_at DESC
+      `;
+
+      return rows.map((row) => database.mapPdfOrderRow(row));
+    }
+  }
+
+  return withDatabase((database) =>
+    database.pdfOrders
+      .slice()
+      .sort((firstOrder, secondOrder) => secondOrder.createdAt.localeCompare(firstOrder.createdAt)),
+  );
 }
 
 export async function getPdfOrderByApprovalToken(token: string) {

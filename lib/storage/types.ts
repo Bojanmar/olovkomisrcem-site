@@ -10,6 +10,7 @@ export type PdfOrderRecord = {
   id: string;
   orderId: string;
   brandSlug: string;
+  linkedWorkbookInquiryId: string | null;
   customerName: string;
   customerEmail: string;
   productId: string;

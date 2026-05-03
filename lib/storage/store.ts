@@ -28,6 +28,8 @@ export async function readDatabase(): Promise<DatabaseShape> {
       pdfOrders: Array.isArray(parsed.pdfOrders)
         ? parsed.pdfOrders.map((order, index) => ({
             ...(order as PdfOrderRecord),
+            linkedWorkbookInquiryId:
+              (order as PdfOrderRecord).linkedWorkbookInquiryId || null,
             customerName: (order as PdfOrderRecord).customerName || "",
             approvalToken:
               (order as PdfOrderRecord).approvalToken || randomBytes(18).toString("hex"),
