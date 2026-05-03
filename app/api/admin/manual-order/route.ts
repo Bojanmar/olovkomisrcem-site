@@ -1,21 +1,20 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
+import { hasAdminSessionCookie, isAdminSecretKeyValid } from "@/lib/admin-auth";
 import { getOlovkomPdfProductById } from "@/lib/olovkomisrcem-pdf-products";
-import {
-  createPdfOrder,
-  markPdfOrderAsSent,
-} from "@/lib/pdf-orders";
 import { sendPdfDeliveryBundleEmail } from "@/lib/pdf-order-email";
-import {
-  createWorkbookInquiry,
-  updateWorkbookInquiryStatus,
-} from "@/lib/workbook-inquiries";
-import { sendWorkbookConfirmedEmail } from "@/lib/workbook-inquiry-email";
+import { createPdfOrder, markPdfOrderAsSent } from "@/lib/pdf-orders";
 import {
   buildWorkbookSelectedPackage,
   getWorkbookPriceTotal,
   getWorkbookProductsByIds,
 } from "@/lib/workbook-products";
+import { sendWorkbookConfirmedEmail } from "@/lib/workbook-inquiry-email";
+import {
+  createWorkbookInquiry,
+  updateWorkbookInquiryStatus,
+} from "@/lib/workbook-inquiries";
 
 type ManualOrderPayload = {
   key?: string;
@@ -27,8 +26,13 @@ type ManualOrderPayload = {
   pdfIds?: string[];
 };
 
-function isAuthorized(key?: string) {
-  return Boolean(process.env.ADMIN_PANEL_SECRET) && key === process.env.ADMIN_PANEL_SECRET;
+async function isAuthorized(key?: string) {
+  if (isAdminSecretKeyValid(key)) {
+    return true;
+  }
+
+  const cookieStore = await cookies();
+  return hasAdminSessionCookie(cookieStore);
 }
 
 function normalizeIdArray(input: unknown) {
@@ -50,7 +54,7 @@ export async function POST(request: Request) {
   try {
     const payload = (await request.json()) as ManualOrderPayload;
 
-    if (!isAuthorized(payload.key)) {
+    if (!(await isAuthorized(payload.key))) {
       return NextResponse.json({ ok: false, message: "Unauthorized" }, { status: 401 });
     }
 

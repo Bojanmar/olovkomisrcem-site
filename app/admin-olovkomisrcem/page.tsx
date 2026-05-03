@@ -1,6 +1,8 @@
-import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 import { AdminClient } from "./admin-client";
+import { hasAdminSessionCookie, isAdminSecretKeyValid } from "@/lib/admin-auth";
 import { listPdfOrders } from "@/lib/pdf-orders";
 import { getWorkbookProducts } from "@/lib/workbook-products";
 import { listWorkbookInquiries } from "@/lib/workbook-inquiries";
@@ -16,10 +18,12 @@ export default async function AdminOlovkomISrcemPage({
   searchParams,
 }: AdminPageProps) {
   const { key = "" } = await searchParams;
-  const secret = process.env.ADMIN_PANEL_SECRET || "";
+  const cookieStore = await cookies();
+  const hasSession = hasAdminSessionCookie(cookieStore);
+  const hasValidKey = isAdminSecretKeyValid(key);
 
-  if (!secret || key !== secret) {
-    notFound();
+  if (!hasSession && !hasValidKey) {
+    redirect("/admin-olovkomisrcem/login");
   }
 
   const [workbookInquiries, pdfOrders] = await Promise.all([
@@ -46,7 +50,7 @@ export default async function AdminOlovkomISrcemPage({
 
           <div className="mt-8">
             <AdminClient
-              adminKey={key}
+              adminKey={hasValidKey ? key : ""}
               workbookProducts={getWorkbookProducts().map((product) => ({
                 id: product.id,
                 title: product.title,

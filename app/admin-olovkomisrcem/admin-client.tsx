@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 
 type WorkbookProductOption = {
   id: string;
@@ -142,6 +143,7 @@ export function AdminClient({
   workbookInquiries,
   pdfOrders,
 }: AdminClientProps) {
+  const router = useRouter();
   const [customerName, setCustomerName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
@@ -238,6 +240,12 @@ export function AdminClient({
     );
   }
 
+  async function handleLogout() {
+    await fetch("/api/admin/logout", { method: "POST" });
+    router.push("/admin-olovkomisrcem/login");
+    router.refresh();
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitting(true);
@@ -302,6 +310,16 @@ export function AdminClient({
 
   return (
     <div className="space-y-8">
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="rounded-full border border-[rgba(187,202,226,0.42)] bg-white px-4 py-2 text-sm font-medium text-[#5f7694] transition hover:border-[rgba(223,126,159,0.28)] hover:text-[#c05a84]"
+        >
+          Odjavi se
+        </button>
+      </div>
+
       <section className="rounded-[28px] border border-[rgba(187,202,226,0.32)] bg-white/90 p-6 shadow-[0_24px_48px_-36px_rgba(32,50,79,0.22)]">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
           Ručna porudžbina

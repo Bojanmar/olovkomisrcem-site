@@ -1,12 +1,14 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
+import { hasAdminSessionCookie, isAdminSecretKeyValid } from "@/lib/admin-auth";
 import { getOlovkomPdfProductById } from "@/lib/olovkomisrcem-pdf-products";
+import { sendPdfDeliveryEmail } from "@/lib/pdf-order-email";
 import {
   createPdfOrder,
   markPdfOrderAsSent,
   updatePdfOrderStatus,
 } from "@/lib/pdf-orders";
-import { sendPdfDeliveryEmail } from "@/lib/pdf-order-email";
 
 type ManualPdfDeliveryPayload = {
   key?: string;
@@ -15,15 +17,20 @@ type ManualPdfDeliveryPayload = {
   productId?: string;
 };
 
-function isAuthorized(key?: string) {
-  return Boolean(process.env.ADMIN_PANEL_SECRET) && key === process.env.ADMIN_PANEL_SECRET;
+async function isAuthorized(key?: string) {
+  if (isAdminSecretKeyValid(key)) {
+    return true;
+  }
+
+  const cookieStore = await cookies();
+  return hasAdminSessionCookie(cookieStore);
 }
 
 export async function POST(request: Request) {
   try {
     const payload = (await request.json()) as ManualPdfDeliveryPayload;
 
-    if (!isAuthorized(payload.key)) {
+    if (!(await isAuthorized(payload.key))) {
       return NextResponse.json({ ok: false, message: "Unauthorized" }, { status: 401 });
     }
 
@@ -49,6 +56,7 @@ export async function POST(request: Request) {
 
     const order = await createPdfOrder({
       brandSlug: "olovkomisrcem",
+      source: "manual",
       customerName,
       customerEmail,
       productId: product.id,

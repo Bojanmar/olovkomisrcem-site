@@ -34,7 +34,5 @@ export function canAccessPdfDelivery(order: PdfOrderRecord) {
 }
 
 export function buildPdfWatermark(order: PdfOrderRecord) {
-  const safeName = order.customerName || "Kupac";
-
-  return `${safeName} • ${order.customerEmail} • ${order.orderId}`;
+  return order.customerName || "Kupac";
 }
