@@ -1439,14 +1439,14 @@ export function OlovkomISrcemPage({
                   <div className="pointer-events-none absolute -right-8 top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(103,171,232,0.24),rgba(255,255,255,0))]" />
 
                   <div className="relative grid gap-5 lg:grid-cols-[minmax(25rem,34rem)_minmax(0,1fr)] lg:items-center lg:gap-10">
-                    <div className="relative mx-auto flex h-30 w-30 items-center justify-center rounded-[34px] border border-white/90 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.9))] p-3.5 shadow-[0_22px_46px_-28px_rgba(32,50,79,0.32)] lg:h-[23.5rem] lg:w-full lg:max-w-[33.5rem] lg:items-center lg:justify-center lg:rounded-[40px] lg:p-4.5 lg:shadow-[0_34px_60px_-34px_rgba(32,50,79,0.34)]">
+                    <div className="relative mx-auto flex h-30 w-30 items-center justify-center rounded-[34px] border border-white/90 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.9))] p-3.5 shadow-[0_22px_46px_-28px_rgba(32,50,79,0.32)] lg:h-[23.5rem] lg:w-full lg:max-w-[33.5rem] lg:items-center lg:justify-center lg:overflow-hidden lg:rounded-[40px] lg:p-4.5 lg:shadow-[0_34px_60px_-34px_rgba(32,50,79,0.34)]">
                       <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-[linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.9),rgba(255,255,255,0))]" />
                       <div
                         className="h-full w-full rounded-[26px] bg-contain bg-center bg-no-repeat lg:hidden lg:rounded-[32px]"
                         style={{ backgroundImage: `url("${logoUrl}")` }}
                         aria-label={content.brand.name}
                       />
-                      <div className="hidden h-full w-full lg:flex lg:flex-col lg:items-center lg:justify-center lg:pt-5">
+                      <div className="hidden h-full w-full lg:flex lg:flex-col lg:items-center lg:justify-start lg:pt-4">
                         <div className="inline-flex items-center justify-center gap-3 rounded-full border border-white/80 bg-white/86 px-4 py-2 text-center shadow-[0_18px_40px_-30px_rgba(32,50,79,0.2)]">
                           <span
                             className="h-12 w-12 rounded-full border border-white/80 bg-cover bg-center bg-no-repeat"
@@ -1456,34 +1456,34 @@ export function OlovkomISrcemPage({
                             {content.brand.badge}
                           </span>
                         </div>
-                        <div className="relative mt-5 h-[17.25rem] w-full max-w-[26rem] translate-y-2">
-                          <div className="absolute left-[3%] top-[14%] w-[70%] rotate-[-8deg] rounded-[28px] border border-white/80 bg-white/94 p-3 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
+                        <div className="relative mt-4 h-[14.25rem] w-full max-w-[22rem]">
+                          <div className="absolute left-[4%] top-[16%] w-[66%] rotate-[-8deg] rounded-[24px] border border-white/80 bg-white/94 p-2.5 shadow-[0_28px_48px_-28px_rgba(32,50,79,0.24)]">
                             <Image
                               src={workbookPreviewMap.srpski}
                               alt={language === "sr" ? "Naslovnica sveske srpski jezik" : "Serbian workbook cover"}
                               width={720}
                               height={920}
-                              className="block h-auto w-full rounded-[22px] object-cover object-center"
+                              className="block h-auto w-full rounded-[18px] object-cover object-center"
                               priority
                             />
                           </div>
-                          <div className="absolute left-1/2 top-[2%] z-10 w-[76%] -translate-x-1/2 rounded-[32px] border border-white/85 bg-white/96 p-3.5 shadow-[0_36px_62px_-30px_rgba(32,50,79,0.28)]">
+                          <div className="absolute left-1/2 top-[2%] z-10 w-[72%] -translate-x-1/2 rounded-[28px] border border-white/85 bg-white/96 p-3 shadow-[0_30px_54px_-30px_rgba(32,50,79,0.26)]">
                             <Image
                               src={workbookPreviewMap.matematika}
                               alt={language === "sr" ? "Naslovnica sveske matematika" : "Math workbook cover"}
                               width={720}
                               height={920}
-                              className="block h-auto w-full rounded-[24px] object-cover object-center"
+                              className="block h-auto w-full rounded-[20px] object-cover object-center"
                               priority
                             />
                           </div>
-                          <div className="absolute right-[3%] top-[14%] w-[70%] rotate-[8deg] rounded-[28px] border border-white/80 bg-white/94 p-3 shadow-[0_32px_56px_-28px_rgba(32,50,79,0.26)]">
+                          <div className="absolute right-[4%] top-[16%] w-[66%] rotate-[8deg] rounded-[24px] border border-white/80 bg-white/94 p-2.5 shadow-[0_28px_48px_-28px_rgba(32,50,79,0.24)]">
                             <Image
                               src={workbookPreviewMap.svet}
                               alt={language === "sr" ? "Naslovnica sveske svet oko nas" : "World around us workbook cover"}
                               width={720}
                               height={920}
-                              className="block h-auto w-full rounded-[22px] object-cover object-center"
+                              className="block h-auto w-full rounded-[18px] object-cover object-center"
                               priority
                             />
                           </div>
