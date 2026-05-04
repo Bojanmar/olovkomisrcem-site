@@ -2,11 +2,16 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
 
-import type { PdfOrderRecord, WorkbookInquiryRecord } from "@/lib/storage/types";
+import type {
+  PdfOrderRecord,
+  SiteVisitDailyRecord,
+  WorkbookInquiryRecord,
+} from "@/lib/storage/types";
 
 type DatabaseShape = {
   pdfOrders: PdfOrderRecord[];
   workbookInquiries: WorkbookInquiryRecord[];
+  visitCounts: SiteVisitDailyRecord[];
 };
 
 const runtimeDirectory = path.join(process.cwd(), "data", "runtime");
@@ -16,6 +21,7 @@ function createFallbackDatabase(): DatabaseShape {
   return {
     pdfOrders: [],
     workbookInquiries: [],
+    visitCounts: [],
   };
 }
 
@@ -62,6 +68,18 @@ export async function readDatabase(): Promise<DatabaseShape> {
               (inquiry as WorkbookInquiryRecord).createdAt,
             paidAt: (inquiry as WorkbookInquiryRecord).paidAt || null,
             confirmedAt: (inquiry as WorkbookInquiryRecord).confirmedAt || null,
+          }))
+        : [],
+      visitCounts: Array.isArray(parsed.visitCounts)
+        ? parsed.visitCounts.map((visit, index) => ({
+            id:
+              (visit as SiteVisitDailyRecord).id ||
+              `${(visit as SiteVisitDailyRecord).date || "visit"}-${index}`,
+            date: (visit as SiteVisitDailyRecord).date,
+            count: Number((visit as SiteVisitDailyRecord).count || 0),
+            updatedAt:
+              (visit as SiteVisitDailyRecord).updatedAt ||
+              new Date().toISOString(),
           }))
         : [],
     };

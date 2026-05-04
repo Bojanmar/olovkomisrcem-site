@@ -48,3 +48,10 @@ export type WorkbookInquiryRecord = {
   paidAt: string | null;
   confirmedAt: string | null;
 };
+
+export type SiteVisitDailyRecord = {
+  id: string;
+  date: string;
+  count: number;
+  updatedAt: string;
+};

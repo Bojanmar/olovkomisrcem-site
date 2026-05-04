@@ -48,6 +48,10 @@ type AdminClientProps = {
   pdfProducts: PdfProductOption[];
   workbookInquiries: WorkbookInquirySummary[];
   pdfOrders: PdfOrderSummary[];
+  visitCounts: Array<{
+    date: string;
+    count: number;
+  }>;
 };
 
 type OrderFilter = "all" | "workbooks" | "pdf" | "combined";
@@ -67,6 +71,38 @@ type UnifiedOrderRow = {
 };
 
 const PAGE_SIZE = 5;
+
+function formatDateKey(date: Date) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Budapest",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
+function getStartOfWeekKey() {
+  const now = new Date();
+  const day = now.getDay();
+  const diff = day === 0 ? 6 : day - 1;
+  const start = new Date(now);
+  start.setDate(now.getDate() - diff);
+  return formatDateKey(start);
+}
+
+function sumVisitCounts(
+  visitCounts: Array<{ date: string; count: number }>,
+  from: string,
+  to: string,
+) {
+  return visitCounts.reduce((sum, visit) => {
+    if (visit.date >= from && visit.date <= to) {
+      return sum + visit.count;
+    }
+
+    return sum;
+  }, 0);
+}
 
 function normalizeWorkbookStatus(status: string) {
   if (status === "confirmed") {
@@ -142,6 +178,7 @@ export function AdminClient({
   pdfProducts,
   workbookInquiries,
   pdfOrders,
+  visitCounts,
 }: AdminClientProps) {
   const router = useRouter();
   const [customerName, setCustomerName] = useState("");
@@ -155,6 +192,8 @@ export function AdminClient({
   const [messageTone, setMessageTone] = useState<"idle" | "success" | "error">("idle");
   const [activeFilter, setActiveFilter] = useState<OrderFilter>("all");
   const [page, setPage] = useState(1);
+  const [rangeFrom, setRangeFrom] = useState(getStartOfWeekKey);
+  const [rangeTo, setRangeTo] = useState(() => formatDateKey(new Date()));
 
   const unifiedOrders = useMemo<UnifiedOrderRow[]>(() => {
     const workbookRows: UnifiedOrderRow[] = workbookInquiries.map((inquiry) => {
@@ -220,6 +259,13 @@ export function AdminClient({
   }, [page, totalPages]);
 
   const paginatedOrders = filteredOrders.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const todayKey = formatDateKey(new Date());
+  const visitsToday = sumVisitCounts(visitCounts, todayKey, todayKey);
+  const visitsThisWeek = sumVisitCounts(visitCounts, getStartOfWeekKey(), todayKey);
+  const visitsSelectedPeriod =
+    rangeFrom && rangeTo && rangeFrom <= rangeTo
+      ? sumVisitCounts(visitCounts, rangeFrom, rangeTo)
+      : 0;
 
   const selectedWorkbookLabels = workbookProducts
     .filter((product) => selectedWorkbookIds.includes(product.id))
@@ -320,6 +366,69 @@ export function AdminClient({
           Odjavi se
         </button>
       </div>
+
+      <section className="rounded-[28px] border border-[rgba(187,202,226,0.32)] bg-white/90 p-6 shadow-[0_24px_48px_-36px_rgba(32,50,79,0.22)]">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">
+              Posete
+            </p>
+            <h2 className="mt-2 text-[1.65rem] font-semibold tracking-[-0.05em] text-[#233750]">
+              Brzi pregled posećenosti
+            </h2>
+            <p className="mt-2 max-w-[42rem] text-sm leading-7 text-[#6b7f9d]">
+              Broje se posete javnom delu sajta i ovde ih admin može pratiti po danu, nedelji i
+              izabranom periodu.
+            </p>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="space-y-2">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8ea3be]">
+                Od
+              </span>
+              <input
+                type="date"
+                value={rangeFrom}
+                onChange={(event) => setRangeFrom(event.target.value)}
+                className="min-h-11 rounded-[16px] border border-[rgba(187,202,226,0.42)] bg-white px-4 text-sm text-[#233750] outline-none transition focus:border-[#df7e9f]"
+              />
+            </label>
+            <label className="space-y-2">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8ea3be]">
+                Do
+              </span>
+              <input
+                type="date"
+                value={rangeTo}
+                onChange={(event) => setRangeTo(event.target.value)}
+                className="min-h-11 rounded-[16px] border border-[rgba(187,202,226,0.42)] bg-white px-4 text-sm text-[#233750] outline-none transition focus:border-[#df7e9f]"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {[
+            { label: "Danas", value: visitsToday },
+            { label: "Ove nedelje", value: visitsThisWeek },
+            { label: "Izabrani period", value: visitsSelectedPeriod },
+          ].map((card) => (
+            <article
+              key={card.label}
+              className="rounded-[22px] border border-[rgba(187,202,226,0.32)] bg-[linear-gradient(180deg,rgba(255,255,255,0.95),rgba(248,251,255,0.92))] px-5 py-5"
+            >
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8ea3be]">
+                {card.label}
+              </p>
+              <p className="mt-3 text-[2rem] font-semibold tracking-[-0.05em] text-[#233750]">
+                {card.value}
+              </p>
+              <p className="mt-2 text-sm text-[#6b7f9d]">Ukupan broj zabeleženih poseta</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="rounded-[28px] border border-[rgba(187,202,226,0.32)] bg-white/90 p-6 shadow-[0_24px_48px_-36px_rgba(32,50,79,0.22)]">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8ea3be]">

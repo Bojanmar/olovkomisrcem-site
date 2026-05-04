@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
+import { SiteVisitTracker } from "@/components/analytics/site-visit-tracker";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
@@ -68,6 +69,7 @@ export default function RootLayout({
     <html lang="sr" className={`${inter.variable} h-full scroll-smooth`}>
       <body className="min-h-full bg-[var(--background)] font-sans text-[var(--foreground)] antialiased">
         {children}
+        <SiteVisitTracker />
         <Analytics />
       </body>
     </html>

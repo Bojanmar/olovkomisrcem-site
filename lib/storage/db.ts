@@ -1,6 +1,10 @@
 import postgres, { type Sql } from "postgres";
 
-import type { PdfOrderRecord, WorkbookInquiryRecord } from "@/lib/storage/types";
+import type {
+  PdfOrderRecord,
+  SiteVisitDailyRecord,
+  WorkbookInquiryRecord,
+} from "@/lib/storage/types";
 
 declare global {
   var __olovkomSql__: Sql | undefined;
@@ -85,6 +89,15 @@ function mapWorkbookInquiryRow(
     confirmedAt: row.confirmed_at
       ? new Date(String(row.confirmed_at)).toISOString()
       : null,
+  };
+}
+
+function mapSiteVisitDailyRow(row: Record<string, unknown>): SiteVisitDailyRecord {
+  return {
+    id: String(row.id || row.date),
+    date: String(row.date),
+    count: Number(row.count || 0),
+    updatedAt: new Date(String(row.updated_at)).toISOString(),
   };
 }
 
@@ -236,6 +249,18 @@ export async function ensurePostgresSchema() {
         CREATE INDEX IF NOT EXISTS idx_workbook_inquiries_status_created
         ON workbook_inquiries(status, created_at DESC)
       `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS site_visit_counts (
+          id TEXT PRIMARY KEY,
+          date TEXT NOT NULL UNIQUE,
+          count INTEGER NOT NULL DEFAULT 0,
+          updated_at TIMESTAMPTZ NOT NULL
+        )
+      `;
+      await sql`
+        CREATE INDEX IF NOT EXISTS idx_site_visit_counts_date
+        ON site_visit_counts(date DESC)
+      `;
     })();
   }
 
@@ -244,6 +269,7 @@ export async function ensurePostgresSchema() {
   return {
     sql,
     mapPdfOrderRow,
+    mapSiteVisitDailyRow,
     mapWorkbookInquiryRow,
   };
 }

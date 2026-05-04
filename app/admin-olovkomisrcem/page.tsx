@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { AdminClient } from "./admin-client";
 import { hasAdminSessionCookie, isAdminSecretKeyValid } from "@/lib/admin-auth";
 import { listPdfOrders } from "@/lib/pdf-orders";
+import { listSiteVisitCounts } from "@/lib/site-visits";
 import { getWorkbookProducts } from "@/lib/workbook-products";
 import { listWorkbookInquiries } from "@/lib/workbook-inquiries";
 import { olovkomPdfProducts } from "@/lib/olovkomisrcem-pdf-products";
@@ -26,9 +27,10 @@ export default async function AdminOlovkomISrcemPage({
     redirect("/admin-olovkomisrcem/login");
   }
 
-  const [workbookInquiries, pdfOrders] = await Promise.all([
+  const [workbookInquiries, pdfOrders, visitCounts] = await Promise.all([
     listWorkbookInquiries(),
     listPdfOrders(),
+    listSiteVisitCounts(),
   ]);
 
   return (
@@ -85,6 +87,10 @@ export default async function AdminOlovkomISrcemPage({
                 status: order.status,
                 linkedWorkbookInquiryId: order.linkedWorkbookInquiryId,
                 createdAt: order.createdAt,
+              }))}
+              visitCounts={visitCounts.map((visit) => ({
+                date: visit.date,
+                count: visit.count,
               }))}
             />
           </div>
