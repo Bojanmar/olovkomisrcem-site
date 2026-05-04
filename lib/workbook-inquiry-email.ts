@@ -176,6 +176,7 @@ export async function sendWorkbookPaymentInstructionsEmail(
         [
           "Nakon što uplata bude evidentirana, stiže novi email sa potvrdom da je porudžbina prihvaćena i da paket kreće ka vama.",
           "Ako želite da ubrzate proveru, možete odgovoriti na ovaj email sa potvrdom o uplati.",
+          "Napomena: Troškovi dostave nisu uključeni u cenu porudžbine i plaća ih kupac prema cenovniku kurirske službe.",
         ],
         olovkomEmailTheme,
       )}
@@ -194,6 +195,8 @@ export async function sendWorkbookPaymentInstructionsEmail(
     olovkomPaymentConfig.accountNumber,
     olovkomPaymentConfig.address,
     `Poziv na broj: ${inquiry.orderId}`,
+    "",
+    "Napomena: Troškove dostave snosi kupac prema cenovniku kurirske službe.",
     "",
     "Nakon evidentirane uplate stiže potvrda i obaveštenje da paket ide na slanje.",
   ].join("\n");
@@ -383,6 +386,7 @@ export async function sendWorkbookConfirmedEmail(
         "Dalji tok",
         [
           "Paket je potvrđen i biće poslat na adresu koju ste ostavili.",
+          "Troškovi dostave obračunavaju se odvojeno i snosi ih kupac.",
           "Ako vam zatreba dodatna pomoć, odgovorite na ovaj email.",
         ],
         olovkomEmailTheme,
@@ -399,6 +403,7 @@ export async function sendWorkbookConfirmedEmail(
     `Iznos: ${formatCurrencyRsd(inquiry.priceRsd)}`,
     "",
     "Uplata je evidentirana i paket je spreman za slanje.",
+    "Troškovi dostave obračunavaju se odvojeno i snosi ih kupac.",
     ...(linkedPdfDeliveries.length > 0
       ? [
           "",

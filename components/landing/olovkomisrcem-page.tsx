@@ -2348,6 +2348,20 @@ export function OlovkomISrcemPage({
                                     : language === "sr"
                                       ? "Nakon slanja dobijate email sa instrukcijama, a zatim i potvrdu porudžbine."
                                       : "After submitting you receive instructions by email, followed by the order confirmation."}
+                                  {!isPdfOnlyCheckout ? (
+                                    <p className="mt-2 text-[12px] leading-5 text-[#8aa0bc]">
+                                      {language === "sr"
+                                        ? "Tro?kove dostave snosi kupac i oni se obra?unavaju dodatno prema cenovniku kurirske slu?be."
+                                        : "Shipping costs are covered by the customer and charged separately according to the courier price list."}
+                                    </p>
+                                  ) : null}
+                                  {!isPdfOnlyCheckout ? (
+                                    <p className="mt-2 text-[12px] leading-5 text-[#8aa0bc]">
+                                      {language === "sr"
+                                        ? "Tro?kove dostave snosi kupac i oni se obra?unavaju dodatno prema cenovniku kurirske slu?be."
+                                        : "Shipping costs are covered by the customer and charged separately according to the courier price list."}
+                                    </p>
+                                  ) : null}
                                 </div>
 
                                 <button
